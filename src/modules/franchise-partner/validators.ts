@@ -2,7 +2,7 @@
 
 import type { Primitive, Validator } from '../../core/types';
 import { isEmail, isIsoDate, isPhone, isUrl } from '../../core/format';
-import { STATUS_OPTIONS, REGION_OPTIONS, PRIORITY_OPTIONS, CATEGORY_OPTIONS, SERVICE_TYPE_OPTIONS } from './types';
+import { STATUS_OPTIONS, REGION_OPTIONS, PRIORITY_OPTIONS, OWNERSHIP_OPTIONS, CATEGORY_OPTIONS } from './types';
 
 export function validateName(value: unknown): string | null {
   if (value === undefined || value === null || value === '') {
@@ -77,6 +77,47 @@ export function validateCreatedOn(value: unknown): string | null {
   return null;
 }
 
+export function validateSetupCostInr(value: unknown): string | null {
+  if (value === undefined || value === null || value === '') {
+    return null;
+  }
+  if (typeof value !== 'number' || Number.isNaN(value)) return 'Setup cost must be a number';
+  if (value < 50000) return 'Setup cost cannot be below 50000';
+  if (value > 5000000) return 'Setup cost cannot be above 5000000';
+  return null;
+}
+
+export function validateHeadcount(value: unknown): string | null {
+  if (value === undefined || value === null || value === '') {
+    return null;
+  }
+  if (typeof value !== 'number' || Number.isNaN(value)) return 'Team size must be a number';
+  if (value < 1) return 'Team size cannot be below 1';
+  if (value > 60) return 'Team size cannot be above 60';
+  return null;
+}
+
+export function validateOwnership(value: unknown): string | null {
+  if (value === undefined || value === null || value === '') {
+    return 'Ownership is required';
+  }
+  if (typeof value !== 'string' || !(OWNERSHIP_OPTIONS as readonly string[]).includes(value)) {
+    return 'Choose a valid ownership';
+  }
+  return null;
+}
+
+export function validateCity(value: unknown): string | null {
+  if (value === undefined || value === null || value === '') {
+    return null;
+  }
+  if (typeof value !== 'string') return 'City must be text';
+  const trimmed = value.trim();
+  if (trimmed.length < 2) return 'City must be at least 2 characters';
+  if (trimmed.length > 120) return 'City must be at most 120 characters';
+  return null;
+}
+
 export function validateTurnaroundHrs(value: unknown): string | null {
   if (value === undefined || value === null || value === '') {
     return null;
@@ -145,47 +186,6 @@ export function validateContactEmail(value: unknown): string | null {
   return null;
 }
 
-export function validateModel(value: unknown): string | null {
-  if (value === undefined || value === null || value === '') {
-    return null;
-  }
-  if (typeof value !== 'string') return 'Model must be text';
-  const trimmed = value.trim();
-  if (trimmed.length < 2) return 'Model must be at least 2 characters';
-  if (trimmed.length > 120) return 'Model must be at most 120 characters';
-  return null;
-}
-
-export function validateServiceType(value: unknown): string | null {
-  if (value === undefined || value === null || value === '') {
-    return 'Service type is required';
-  }
-  if (typeof value !== 'string' || !(SERVICE_TYPE_OPTIONS as readonly string[]).includes(value)) {
-    return 'Choose a valid service type';
-  }
-  return null;
-}
-
-export function validateWaitTimeMin(value: unknown): string | null {
-  if (value === undefined || value === null || value === '') {
-    return null;
-  }
-  if (typeof value !== 'number' || Number.isNaN(value)) return 'Wait time must be a number';
-  if (value < 0) return 'Wait time cannot be below 0';
-  if (value > 240) return 'Wait time cannot be above 240';
-  return null;
-}
-
-export function validateRepeatVisitPct(value: unknown): string | null {
-  if (value === undefined || value === null || value === '') {
-    return null;
-  }
-  if (typeof value !== 'number' || Number.isNaN(value)) return 'Repeat visit rate must be a number';
-  if (value < 0) return 'Repeat visit rate cannot be below 0';
-  if (value > 60) return 'Repeat visit rate cannot be above 60';
-  return null;
-}
-
 export function validateNotes(value: unknown): string | null {
   if (value === undefined || value === null || value === '') {
     return null;
@@ -204,6 +204,10 @@ export const validators: Record<string, Validator> = {
   priority: validatePriority,
   owner: validateOwner,
   createdOn: validateCreatedOn,
+  setupCostInr: validateSetupCostInr,
+  headcount: validateHeadcount,
+  ownership: validateOwnership,
+  city: validateCity,
   turnaroundHrs: validateTurnaroundHrs,
   totalInr: validateTotalInr,
   scorePct: validateScorePct,
@@ -211,10 +215,6 @@ export const validators: Record<string, Validator> = {
   urgent: validateUrgent,
   category: validateCategory,
   contactEmail: validateContactEmail,
-  model: validateModel,
-  serviceType: validateServiceType,
-  waitTimeMin: validateWaitTimeMin,
-  repeatVisitPct: validateRepeatVisitPct,
   notes: validateNotes,
 };
 

@@ -118,12 +118,80 @@ export const colCreatedOn: Column<FranchisePartnerRecord> = {
   }
 };
 
+export const colSetupCostInr: Column<FranchisePartnerRecord> = {
+  key: 'setupCostInr',
+  header: 'Setup cost',
+  sortable: true,
+  align: 'right',
+  defaultVisible: true,
+  render(row) {
+    return fmt.formatSetupCostInr(row);
+  },
+  sortValue(row) {
+    const v = row.setupCostInr;
+    return typeof v === 'number' && !Number.isNaN(v) ? v : 0;
+  },
+  csvValue(row) {
+    return String(row.setupCostInr ?? '');
+  }
+};
+
+export const colHeadcount: Column<FranchisePartnerRecord> = {
+  key: 'headcount',
+  header: 'Team size',
+  sortable: true,
+  align: 'right',
+  defaultVisible: true,
+  render(row) {
+    return fmt.formatHeadcount(row);
+  },
+  sortValue(row) {
+    const v = row.headcount;
+    return typeof v === 'number' && !Number.isNaN(v) ? v : 0;
+  },
+  csvValue(row) {
+    return String(row.headcount ?? '');
+  }
+};
+
+export const colOwnership: Column<FranchisePartnerRecord> = {
+  key: 'ownership',
+  header: 'Ownership',
+  sortable: true,
+  defaultVisible: true,
+  render(row) {
+    return <Badge value={String(row.ownership ?? '-')} />;
+  },
+  sortValue(row) {
+    return String(row.ownership ?? '').toLowerCase();
+  },
+  csvValue(row) {
+    return String(row.ownership ?? '');
+  }
+};
+
+export const colCity: Column<FranchisePartnerRecord> = {
+  key: 'city',
+  header: 'City',
+  sortable: true,
+  defaultVisible: false,
+  render(row) {
+    return fmt.formatCity(row);
+  },
+  sortValue(row) {
+    return String(row.city ?? '').toLowerCase();
+  },
+  csvValue(row) {
+    return String(row.city ?? '');
+  }
+};
+
 export const colTurnaroundHrs: Column<FranchisePartnerRecord> = {
   key: 'turnaroundHrs',
   header: 'Turnaround time (h)',
   sortable: true,
   align: 'right',
-  defaultVisible: true,
+  defaultVisible: false,
   render(row) {
     return fmt.formatTurnaroundHrs(row);
   },
@@ -141,7 +209,7 @@ export const colTotalInr: Column<FranchisePartnerRecord> = {
   header: 'Total amount',
   sortable: true,
   align: 'right',
-  defaultVisible: true,
+  defaultVisible: false,
   render(row) {
     return fmt.formatTotalInr(row);
   },
@@ -159,7 +227,7 @@ export const colScorePct: Column<FranchisePartnerRecord> = {
   header: 'Audit score (%)',
   sortable: true,
   align: 'right',
-  defaultVisible: true,
+  defaultVisible: false,
   render(row) {
     return fmt.formatScorePct(row);
   },
@@ -236,74 +304,6 @@ export const colContactEmail: Column<FranchisePartnerRecord> = {
   }
 };
 
-export const colModel: Column<FranchisePartnerRecord> = {
-  key: 'model',
-  header: 'Model',
-  sortable: true,
-  defaultVisible: false,
-  render(row) {
-    return fmt.formatModel(row);
-  },
-  sortValue(row) {
-    return String(row.model ?? '').toLowerCase();
-  },
-  csvValue(row) {
-    return String(row.model ?? '');
-  }
-};
-
-export const colServiceType: Column<FranchisePartnerRecord> = {
-  key: 'serviceType',
-  header: 'Service type',
-  sortable: true,
-  defaultVisible: false,
-  render(row) {
-    return <Badge value={String(row.serviceType ?? '-')} />;
-  },
-  sortValue(row) {
-    return String(row.serviceType ?? '').toLowerCase();
-  },
-  csvValue(row) {
-    return String(row.serviceType ?? '');
-  }
-};
-
-export const colWaitTimeMin: Column<FranchisePartnerRecord> = {
-  key: 'waitTimeMin',
-  header: 'Wait time (min)',
-  sortable: true,
-  align: 'right',
-  defaultVisible: false,
-  render(row) {
-    return fmt.formatWaitTimeMin(row);
-  },
-  sortValue(row) {
-    const v = row.waitTimeMin;
-    return typeof v === 'number' && !Number.isNaN(v) ? v : 0;
-  },
-  csvValue(row) {
-    return String(row.waitTimeMin ?? '');
-  }
-};
-
-export const colRepeatVisitPct: Column<FranchisePartnerRecord> = {
-  key: 'repeatVisitPct',
-  header: 'Repeat visit rate (%)',
-  sortable: true,
-  align: 'right',
-  defaultVisible: false,
-  render(row) {
-    return fmt.formatRepeatVisitPct(row);
-  },
-  sortValue(row) {
-    const v = row.repeatVisitPct;
-    return typeof v === 'number' && !Number.isNaN(v) ? v : 0;
-  },
-  csvValue(row) {
-    return String(row.repeatVisitPct ?? '');
-  }
-};
-
 export const colNotes: Column<FranchisePartnerRecord> = {
   key: 'notes',
   header: 'Notes',
@@ -328,6 +328,10 @@ export const columns: Column<FranchisePartnerRecord>[] = [
   colPriority,
   colOwner,
   colCreatedOn,
+  colSetupCostInr,
+  colHeadcount,
+  colOwnership,
+  colCity,
   colTurnaroundHrs,
   colTotalInr,
   colScorePct,
@@ -335,9 +339,5 @@ export const columns: Column<FranchisePartnerRecord>[] = [
   colUrgent,
   colCategory,
   colContactEmail,
-  colModel,
-  colServiceType,
-  colWaitTimeMin,
-  colRepeatVisitPct,
   colNotes,
 ];

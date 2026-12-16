@@ -101,6 +101,42 @@ describe('Franchise Partner module', () => {
     expect(field.toValue(String(sample.createdOn))).toBe(sample.createdOn);
   });
 
+  it('setupCostInr: validates, formats and round-trips', () => {
+    expect(check.validateSetupCostInr(sample.setupCostInr)).toBeNull();
+    expect(check.validateSetupCostInr('abc')).not.toBeNull();
+    expect(check.validateSetupCostInr('')).toBeNull();
+    expect(fmt.formatSetupCostInr(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'setupCostInr')!;
+    expect(field.toValue(String(sample.setupCostInr))).toBe(sample.setupCostInr);
+  });
+
+  it('headcount: validates, formats and round-trips', () => {
+    expect(check.validateHeadcount(sample.headcount)).toBeNull();
+    expect(check.validateHeadcount('abc')).not.toBeNull();
+    expect(check.validateHeadcount('')).toBeNull();
+    expect(fmt.formatHeadcount(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'headcount')!;
+    expect(field.toValue(String(sample.headcount))).toBe(sample.headcount);
+  });
+
+  it('ownership: validates, formats and round-trips', () => {
+    expect(check.validateOwnership(sample.ownership)).toBeNull();
+    expect(check.validateOwnership('zzz-not-an-option')).not.toBeNull();
+    expect(check.validateOwnership('')).not.toBeNull();
+    expect(fmt.formatOwnership(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'ownership')!;
+    expect(field.toValue(String(sample.ownership))).toBe(sample.ownership);
+  });
+
+  it('city: validates, formats and round-trips', () => {
+    expect(check.validateCity(sample.city)).toBeNull();
+    expect(check.validateCity(12345)).not.toBeNull();
+    expect(check.validateCity('')).toBeNull();
+    expect(fmt.formatCity(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'city')!;
+    expect(field.toValue(String(sample.city))).toBe(sample.city);
+  });
+
   it('turnaroundHrs: validates, formats and round-trips', () => {
     expect(check.validateTurnaroundHrs(sample.turnaroundHrs)).toBeNull();
     expect(check.validateTurnaroundHrs('abc')).not.toBeNull();
@@ -162,42 +198,6 @@ describe('Franchise Partner module', () => {
     expect(fmt.formatContactEmail(sample).length).toBeGreaterThan(0);
     const field = formFields.find((x) => x.key === 'contactEmail')!;
     expect(field.toValue(String(sample.contactEmail))).toBe(sample.contactEmail);
-  });
-
-  it('model: validates, formats and round-trips', () => {
-    expect(check.validateModel(sample.model)).toBeNull();
-    expect(check.validateModel(12345)).not.toBeNull();
-    expect(check.validateModel('')).toBeNull();
-    expect(fmt.formatModel(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'model')!;
-    expect(field.toValue(String(sample.model))).toBe(sample.model);
-  });
-
-  it('serviceType: validates, formats and round-trips', () => {
-    expect(check.validateServiceType(sample.serviceType)).toBeNull();
-    expect(check.validateServiceType('zzz-not-an-option')).not.toBeNull();
-    expect(check.validateServiceType('')).not.toBeNull();
-    expect(fmt.formatServiceType(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'serviceType')!;
-    expect(field.toValue(String(sample.serviceType))).toBe(sample.serviceType);
-  });
-
-  it('waitTimeMin: validates, formats and round-trips', () => {
-    expect(check.validateWaitTimeMin(sample.waitTimeMin)).toBeNull();
-    expect(check.validateWaitTimeMin('abc')).not.toBeNull();
-    expect(check.validateWaitTimeMin('')).toBeNull();
-    expect(fmt.formatWaitTimeMin(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'waitTimeMin')!;
-    expect(field.toValue(String(sample.waitTimeMin))).toBe(sample.waitTimeMin);
-  });
-
-  it('repeatVisitPct: validates, formats and round-trips', () => {
-    expect(check.validateRepeatVisitPct(sample.repeatVisitPct)).toBeNull();
-    expect(check.validateRepeatVisitPct('abc')).not.toBeNull();
-    expect(check.validateRepeatVisitPct('')).toBeNull();
-    expect(fmt.formatRepeatVisitPct(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'repeatVisitPct')!;
-    expect(field.toValue(String(sample.repeatVisitPct))).toBe(sample.repeatVisitPct);
   });
 
   it('notes: validates, formats and round-trips', () => {

@@ -147,7 +147,8 @@ export const MUST = {
   'spare-part': ['unitPriceInr', 'stockQty', 'reorderLevel', 'partNumber', 'brand'],
   'customer-complaint': ['severity', 'channel', 'resolutionHrs'],
   'brake-service': ['labourHours', 'partsCostInr', 'vehicleType'],
-  vehicle: ['registrationNo', 'vehicleType', 'odometerKm', 'brand', 'insuranceExpiry']
+  vehicle: ['registrationNo', 'vehicleType', 'odometerKm', 'brand', 'insuranceExpiry'],
+  'franchise-partner': ['setupCostInr', 'headcount', 'ownership', 'city']
 };
 
 export const CITIES = ['Mumbai', 'Delhi', 'Bengaluru', 'Hyderabad', 'Chennai', 'Pune', 'Kolkata', 'Ahmedabad', 'Jaipur', 'Kochi', 'Lucknow', 'Indore', 'Nagpur', 'Chandigarh', 'Surat', 'Bhopal', 'Visakhapatnam', 'Coimbatore', 'Guwahati', 'Bhubaneswar'];

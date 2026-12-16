@@ -45,6 +45,30 @@ export function formatCreatedOn(row: FranchisePartnerRecord): string {
   return fmtDate(value);
 }
 
+export function formatSetupCostInr(row: FranchisePartnerRecord): string {
+  const value = row.setupCostInr;
+  if (typeof value !== 'number' || Number.isNaN(value)) return '-';
+  return fmtMoney(value);
+}
+
+export function formatHeadcount(row: FranchisePartnerRecord): string {
+  const value = row.headcount;
+  if (typeof value !== 'number' || Number.isNaN(value)) return '-';
+  return fmtNumber(value, 0);
+}
+
+export function formatOwnership(row: FranchisePartnerRecord): string {
+  const value = row.ownership;
+  if (!value) return '-';
+  return String(value);
+}
+
+export function formatCity(row: FranchisePartnerRecord): string {
+  const value = row.city;
+  if (!value) return '-';
+  return String(value);
+}
+
 export function formatTurnaroundHrs(row: FranchisePartnerRecord): string {
   const value = row.turnaroundHrs;
   if (typeof value !== 'number' || Number.isNaN(value)) return '-';
@@ -87,30 +111,6 @@ export function formatContactEmail(row: FranchisePartnerRecord): string {
   return String(value);
 }
 
-export function formatModel(row: FranchisePartnerRecord): string {
-  const value = row.model;
-  if (!value) return '-';
-  return String(value);
-}
-
-export function formatServiceType(row: FranchisePartnerRecord): string {
-  const value = row.serviceType;
-  if (!value) return '-';
-  return String(value);
-}
-
-export function formatWaitTimeMin(row: FranchisePartnerRecord): string {
-  const value = row.waitTimeMin;
-  if (typeof value !== 'number' || Number.isNaN(value)) return '-';
-  return fmtNumber(value, 0) + ' min';
-}
-
-export function formatRepeatVisitPct(row: FranchisePartnerRecord): string {
-  const value = row.repeatVisitPct;
-  if (typeof value !== 'number' || Number.isNaN(value)) return '-';
-  return fmtPercent(value);
-}
-
 export function formatNotes(row: FranchisePartnerRecord): string {
   const value = row.notes;
   if (!value) return '-';
@@ -125,6 +125,10 @@ export const formatters: Record<string, (row: FranchisePartnerRecord) => string>
   priority: formatPriority,
   owner: formatOwner,
   createdOn: formatCreatedOn,
+  setupCostInr: formatSetupCostInr,
+  headcount: formatHeadcount,
+  ownership: formatOwnership,
+  city: formatCity,
   turnaroundHrs: formatTurnaroundHrs,
   totalInr: formatTotalInr,
   scorePct: formatScorePct,
@@ -132,9 +136,5 @@ export const formatters: Record<string, (row: FranchisePartnerRecord) => string>
   urgent: formatUrgent,
   category: formatCategory,
   contactEmail: formatContactEmail,
-  model: formatModel,
-  serviceType: formatServiceType,
-  waitTimeMin: formatWaitTimeMin,
-  repeatVisitPct: formatRepeatVisitPct,
   notes: formatNotes,
 };
