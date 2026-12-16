@@ -66,6 +66,34 @@ export const meta: ModuleMeta = {
       required: true
     },
     {
+      key: 'distanceKm',
+      label: 'Distance',
+      type: 'number',
+      unit: 'km',
+      min: 1,
+      max: 80,
+      required: false
+    },
+    {
+      key: 'homeService',
+      label: 'Home service',
+      type: 'bool',
+      required: false
+    },
+    {
+      key: 'pickupRequired',
+      label: 'Pickup required',
+      type: 'bool',
+      required: false
+    },
+    {
+      key: 'vehicleType',
+      label: 'Vehicle type',
+      type: 'enum',
+      options: ['Bicycle', 'Scooter', 'Motorcycle', 'E-bike', 'E-scooter'],
+      required: true
+    },
+    {
       key: 'bayCount',
       label: 'Service bays',
       type: 'number',
@@ -96,8 +124,8 @@ export const meta: ModuleMeta = {
       required: false
     },
     {
-      key: 'homeService',
-      label: 'Home service',
+      key: 'verified',
+      label: 'Verified',
       type: 'bool',
       required: false
     },
@@ -112,35 +140,6 @@ export const meta: ModuleMeta = {
       key: 'contactEmail',
       label: 'Contact email',
       type: 'email',
-      required: false
-    },
-    {
-      key: 'pincode',
-      label: 'PIN code',
-      type: 'text',
-      required: false
-    },
-    {
-      key: 'pickupRequired',
-      label: 'Pickup required',
-      type: 'bool',
-      required: false
-    },
-    {
-      key: 'npsScore',
-      label: 'Net promoter score',
-      type: 'number',
-      min: -100,
-      max: 100,
-      required: false
-    },
-    {
-      key: 'waitTimeMin',
-      label: 'Wait time',
-      type: 'number',
-      unit: 'min',
-      min: 0,
-      max: 240,
       required: false
     },
     {

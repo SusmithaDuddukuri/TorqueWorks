@@ -148,6 +148,7 @@ export const MUST = {
   'customer-complaint': ['severity', 'channel', 'resolutionHrs'],
   'brake-service': ['labourHours', 'partsCostInr', 'vehicleType'],
   vehicle: ['registrationNo', 'vehicleType', 'odometerKm', 'brand', 'insuranceExpiry'],
+  'mobile-service-van': ['distanceKm', 'homeService', 'pickupRequired', 'vehicleType']
   'pickup-route': ['distanceKm', 'city', 'pincode', 'pickupRequired']
   'franchise-partner': ['setupCostInr', 'headcount', 'ownership', 'city']
 };

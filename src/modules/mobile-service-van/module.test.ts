@@ -101,6 +101,42 @@ describe('Mobile Service Van module', () => {
     expect(field.toValue(String(sample.createdOn))).toBe(sample.createdOn);
   });
 
+  it('distanceKm: validates, formats and round-trips', () => {
+    expect(check.validateDistanceKm(sample.distanceKm)).toBeNull();
+    expect(check.validateDistanceKm('abc')).not.toBeNull();
+    expect(check.validateDistanceKm('')).toBeNull();
+    expect(fmt.formatDistanceKm(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'distanceKm')!;
+    expect(field.toValue(String(sample.distanceKm))).toBe(sample.distanceKm);
+  });
+
+  it('homeService: validates, formats and round-trips', () => {
+    expect(check.validateHomeService(sample.homeService)).toBeNull();
+    expect(check.validateHomeService('maybe')).not.toBeNull();
+    expect(check.validateHomeService('')).toBeNull();
+    expect(fmt.formatHomeService(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'homeService')!;
+    expect(field.toValue(sample.homeService ?? false)).toBe(sample.homeService);
+  });
+
+  it('pickupRequired: validates, formats and round-trips', () => {
+    expect(check.validatePickupRequired(sample.pickupRequired)).toBeNull();
+    expect(check.validatePickupRequired('maybe')).not.toBeNull();
+    expect(check.validatePickupRequired('')).toBeNull();
+    expect(fmt.formatPickupRequired(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'pickupRequired')!;
+    expect(field.toValue(sample.pickupRequired ?? false)).toBe(sample.pickupRequired);
+  });
+
+  it('vehicleType: validates, formats and round-trips', () => {
+    expect(check.validateVehicleType(sample.vehicleType)).toBeNull();
+    expect(check.validateVehicleType('zzz-not-an-option')).not.toBeNull();
+    expect(check.validateVehicleType('')).not.toBeNull();
+    expect(fmt.formatVehicleType(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'vehicleType')!;
+    expect(field.toValue(String(sample.vehicleType))).toBe(sample.vehicleType);
+  });
+
   it('bayCount: validates, formats and round-trips', () => {
     expect(check.validateBayCount(sample.bayCount)).toBeNull();
     expect(check.validateBayCount('abc')).not.toBeNull();
@@ -137,13 +173,13 @@ describe('Mobile Service Van module', () => {
     expect(field.toValue(String(sample.serviceDate))).toBe(sample.serviceDate);
   });
 
-  it('homeService: validates, formats and round-trips', () => {
-    expect(check.validateHomeService(sample.homeService)).toBeNull();
-    expect(check.validateHomeService('maybe')).not.toBeNull();
-    expect(check.validateHomeService('')).toBeNull();
-    expect(fmt.formatHomeService(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'homeService')!;
-    expect(field.toValue(sample.homeService ?? false)).toBe(sample.homeService);
+  it('verified: validates, formats and round-trips', () => {
+    expect(check.validateVerified(sample.verified)).toBeNull();
+    expect(check.validateVerified('maybe')).not.toBeNull();
+    expect(check.validateVerified('')).toBeNull();
+    expect(fmt.formatVerified(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'verified')!;
+    expect(field.toValue(sample.verified ?? false)).toBe(sample.verified);
   });
 
   it('channel: validates, formats and round-trips', () => {
@@ -162,42 +198,6 @@ describe('Mobile Service Van module', () => {
     expect(fmt.formatContactEmail(sample).length).toBeGreaterThan(0);
     const field = formFields.find((x) => x.key === 'contactEmail')!;
     expect(field.toValue(String(sample.contactEmail))).toBe(sample.contactEmail);
-  });
-
-  it('pincode: validates, formats and round-trips', () => {
-    expect(check.validatePincode(sample.pincode)).toBeNull();
-    expect(check.validatePincode(12345)).not.toBeNull();
-    expect(check.validatePincode('')).toBeNull();
-    expect(fmt.formatPincode(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'pincode')!;
-    expect(field.toValue(String(sample.pincode))).toBe(sample.pincode);
-  });
-
-  it('pickupRequired: validates, formats and round-trips', () => {
-    expect(check.validatePickupRequired(sample.pickupRequired)).toBeNull();
-    expect(check.validatePickupRequired('maybe')).not.toBeNull();
-    expect(check.validatePickupRequired('')).toBeNull();
-    expect(fmt.formatPickupRequired(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'pickupRequired')!;
-    expect(field.toValue(sample.pickupRequired ?? false)).toBe(sample.pickupRequired);
-  });
-
-  it('npsScore: validates, formats and round-trips', () => {
-    expect(check.validateNpsScore(sample.npsScore)).toBeNull();
-    expect(check.validateNpsScore('abc')).not.toBeNull();
-    expect(check.validateNpsScore('')).toBeNull();
-    expect(fmt.formatNpsScore(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'npsScore')!;
-    expect(field.toValue(String(sample.npsScore))).toBe(sample.npsScore);
-  });
-
-  it('waitTimeMin: validates, formats and round-trips', () => {
-    expect(check.validateWaitTimeMin(sample.waitTimeMin)).toBeNull();
-    expect(check.validateWaitTimeMin('abc')).not.toBeNull();
-    expect(check.validateWaitTimeMin('')).toBeNull();
-    expect(fmt.formatWaitTimeMin(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'waitTimeMin')!;
-    expect(field.toValue(String(sample.waitTimeMin))).toBe(sample.waitTimeMin);
   });
 
   it('notes: validates, formats and round-trips', () => {
