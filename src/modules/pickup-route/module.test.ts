@@ -101,6 +101,42 @@ describe('Pickup Route module', () => {
     expect(field.toValue(String(sample.createdOn))).toBe(sample.createdOn);
   });
 
+  it('distanceKm: validates, formats and round-trips', () => {
+    expect(check.validateDistanceKm(sample.distanceKm)).toBeNull();
+    expect(check.validateDistanceKm('abc')).not.toBeNull();
+    expect(check.validateDistanceKm('')).toBeNull();
+    expect(fmt.formatDistanceKm(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'distanceKm')!;
+    expect(field.toValue(String(sample.distanceKm))).toBe(sample.distanceKm);
+  });
+
+  it('city: validates, formats and round-trips', () => {
+    expect(check.validateCity(sample.city)).toBeNull();
+    expect(check.validateCity(12345)).not.toBeNull();
+    expect(check.validateCity('')).toBeNull();
+    expect(fmt.formatCity(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'city')!;
+    expect(field.toValue(String(sample.city))).toBe(sample.city);
+  });
+
+  it('pincode: validates, formats and round-trips', () => {
+    expect(check.validatePincode(sample.pincode)).toBeNull();
+    expect(check.validatePincode(12345)).not.toBeNull();
+    expect(check.validatePincode('')).toBeNull();
+    expect(fmt.formatPincode(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'pincode')!;
+    expect(field.toValue(String(sample.pincode))).toBe(sample.pincode);
+  });
+
+  it('pickupRequired: validates, formats and round-trips', () => {
+    expect(check.validatePickupRequired(sample.pickupRequired)).toBeNull();
+    expect(check.validatePickupRequired('maybe')).not.toBeNull();
+    expect(check.validatePickupRequired('')).toBeNull();
+    expect(fmt.formatPickupRequired(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'pickupRequired')!;
+    expect(field.toValue(sample.pickupRequired ?? false)).toBe(sample.pickupRequired);
+  });
+
   it('waitTimeMin: validates, formats and round-trips', () => {
     expect(check.validateWaitTimeMin(sample.waitTimeMin)).toBeNull();
     expect(check.validateWaitTimeMin('abc')).not.toBeNull();
@@ -137,13 +173,13 @@ describe('Pickup Route module', () => {
     expect(field.toValue(String(sample.nextServiceDue))).toBe(sample.nextServiceDue);
   });
 
-  it('pickupRequired: validates, formats and round-trips', () => {
-    expect(check.validatePickupRequired(sample.pickupRequired)).toBeNull();
-    expect(check.validatePickupRequired('maybe')).not.toBeNull();
-    expect(check.validatePickupRequired('')).toBeNull();
-    expect(fmt.formatPickupRequired(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'pickupRequired')!;
-    expect(field.toValue(sample.pickupRequired ?? false)).toBe(sample.pickupRequired);
+  it('urgent: validates, formats and round-trips', () => {
+    expect(check.validateUrgent(sample.urgent)).toBeNull();
+    expect(check.validateUrgent('maybe')).not.toBeNull();
+    expect(check.validateUrgent('')).toBeNull();
+    expect(fmt.formatUrgent(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'urgent')!;
+    expect(field.toValue(sample.urgent ?? false)).toBe(sample.urgent);
   });
 
   it('bayType: validates, formats and round-trips', () => {
@@ -162,42 +198,6 @@ describe('Pickup Route module', () => {
     expect(fmt.formatContactEmail(sample).length).toBeGreaterThan(0);
     const field = formFields.find((x) => x.key === 'contactEmail')!;
     expect(field.toValue(String(sample.contactEmail))).toBe(sample.contactEmail);
-  });
-
-  it('pincode: validates, formats and round-trips', () => {
-    expect(check.validatePincode(sample.pincode)).toBeNull();
-    expect(check.validatePincode(12345)).not.toBeNull();
-    expect(check.validatePincode('')).toBeNull();
-    expect(fmt.formatPincode(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'pincode')!;
-    expect(field.toValue(String(sample.pincode))).toBe(sample.pincode);
-  });
-
-  it('serviceDate: validates, formats and round-trips', () => {
-    expect(check.validateServiceDate(sample.serviceDate)).toBeNull();
-    expect(check.validateServiceDate('not-a-date')).not.toBeNull();
-    expect(check.validateServiceDate('')).toBeNull();
-    expect(fmt.formatServiceDate(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'serviceDate')!;
-    expect(field.toValue(String(sample.serviceDate))).toBe(sample.serviceDate);
-  });
-
-  it('contactPerson: validates, formats and round-trips', () => {
-    expect(check.validateContactPerson(sample.contactPerson)).toBeNull();
-    expect(check.validateContactPerson(12345)).not.toBeNull();
-    expect(check.validateContactPerson('')).toBeNull();
-    expect(fmt.formatContactPerson(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'contactPerson')!;
-    expect(field.toValue(String(sample.contactPerson))).toBe(sample.contactPerson);
-  });
-
-  it('openIssues: validates, formats and round-trips', () => {
-    expect(check.validateOpenIssues(sample.openIssues)).toBeNull();
-    expect(check.validateOpenIssues('abc')).not.toBeNull();
-    expect(check.validateOpenIssues('')).toBeNull();
-    expect(fmt.formatOpenIssues(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'openIssues')!;
-    expect(field.toValue(String(sample.openIssues))).toBe(sample.openIssues);
   });
 
   it('notes: validates, formats and round-trips', () => {
