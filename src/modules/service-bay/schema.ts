@@ -66,6 +66,38 @@ export const meta: ModuleMeta = {
       required: true
     },
     {
+      key: 'bayCount',
+      label: 'Service bays',
+      type: 'number',
+      min: 1,
+      max: 24,
+      required: false
+    },
+    {
+      key: 'utilizationPct',
+      label: 'Bay utilization',
+      type: 'percent',
+      min: 0,
+      max: 100,
+      required: false
+    },
+    {
+      key: 'bayType',
+      label: 'Bay type',
+      type: 'enum',
+      options: ['Quick service', 'General repair', 'Electrical', 'Tyre and wheel', 'Body and paint'],
+      required: true
+    },
+    {
+      key: 'waitTimeMin',
+      label: 'Wait time',
+      type: 'number',
+      unit: 'min',
+      min: 0,
+      max: 240,
+      required: false
+    },
+    {
       key: 'turnaroundHrs',
       label: 'Turnaround time',
       type: 'number',
@@ -114,35 +146,6 @@ export const meta: ModuleMeta = {
       label: 'Contact email',
       type: 'email',
       required: false
-    },
-    {
-      key: 'city',
-      label: 'City',
-      type: 'text',
-      required: false
-    },
-    {
-      key: 'waitTimeMin',
-      label: 'Wait time',
-      type: 'number',
-      unit: 'min',
-      min: 0,
-      max: 240,
-      required: false
-    },
-    {
-      key: 'category',
-      label: 'Category',
-      type: 'enum',
-      options: ['Standard', 'Premium', 'Fleet', 'Community'],
-      required: true
-    },
-    {
-      key: 'tier',
-      label: 'Service tier',
-      type: 'enum',
-      options: ['Bronze', 'Silver', 'Gold', 'Platinum'],
-      required: true
     },
     {
       key: 'notes',

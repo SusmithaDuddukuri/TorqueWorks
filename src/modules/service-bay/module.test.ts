@@ -101,6 +101,42 @@ describe('Service Bay module', () => {
     expect(field.toValue(String(sample.createdOn))).toBe(sample.createdOn);
   });
 
+  it('bayCount: validates, formats and round-trips', () => {
+    expect(check.validateBayCount(sample.bayCount)).toBeNull();
+    expect(check.validateBayCount('abc')).not.toBeNull();
+    expect(check.validateBayCount('')).toBeNull();
+    expect(fmt.formatBayCount(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'bayCount')!;
+    expect(field.toValue(String(sample.bayCount))).toBe(sample.bayCount);
+  });
+
+  it('utilizationPct: validates, formats and round-trips', () => {
+    expect(check.validateUtilizationPct(sample.utilizationPct)).toBeNull();
+    expect(check.validateUtilizationPct('abc')).not.toBeNull();
+    expect(check.validateUtilizationPct('')).toBeNull();
+    expect(fmt.formatUtilizationPct(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'utilizationPct')!;
+    expect(field.toValue(String(sample.utilizationPct))).toBe(sample.utilizationPct);
+  });
+
+  it('bayType: validates, formats and round-trips', () => {
+    expect(check.validateBayType(sample.bayType)).toBeNull();
+    expect(check.validateBayType('zzz-not-an-option')).not.toBeNull();
+    expect(check.validateBayType('')).not.toBeNull();
+    expect(fmt.formatBayType(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'bayType')!;
+    expect(field.toValue(String(sample.bayType))).toBe(sample.bayType);
+  });
+
+  it('waitTimeMin: validates, formats and round-trips', () => {
+    expect(check.validateWaitTimeMin(sample.waitTimeMin)).toBeNull();
+    expect(check.validateWaitTimeMin('abc')).not.toBeNull();
+    expect(check.validateWaitTimeMin('')).toBeNull();
+    expect(fmt.formatWaitTimeMin(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'waitTimeMin')!;
+    expect(field.toValue(String(sample.waitTimeMin))).toBe(sample.waitTimeMin);
+  });
+
   it('turnaroundHrs: validates, formats and round-trips', () => {
     expect(check.validateTurnaroundHrs(sample.turnaroundHrs)).toBeNull();
     expect(check.validateTurnaroundHrs('abc')).not.toBeNull();
@@ -162,42 +198,6 @@ describe('Service Bay module', () => {
     expect(fmt.formatContactEmail(sample).length).toBeGreaterThan(0);
     const field = formFields.find((x) => x.key === 'contactEmail')!;
     expect(field.toValue(String(sample.contactEmail))).toBe(sample.contactEmail);
-  });
-
-  it('city: validates, formats and round-trips', () => {
-    expect(check.validateCity(sample.city)).toBeNull();
-    expect(check.validateCity(12345)).not.toBeNull();
-    expect(check.validateCity('')).toBeNull();
-    expect(fmt.formatCity(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'city')!;
-    expect(field.toValue(String(sample.city))).toBe(sample.city);
-  });
-
-  it('waitTimeMin: validates, formats and round-trips', () => {
-    expect(check.validateWaitTimeMin(sample.waitTimeMin)).toBeNull();
-    expect(check.validateWaitTimeMin('abc')).not.toBeNull();
-    expect(check.validateWaitTimeMin('')).toBeNull();
-    expect(fmt.formatWaitTimeMin(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'waitTimeMin')!;
-    expect(field.toValue(String(sample.waitTimeMin))).toBe(sample.waitTimeMin);
-  });
-
-  it('category: validates, formats and round-trips', () => {
-    expect(check.validateCategory(sample.category)).toBeNull();
-    expect(check.validateCategory('zzz-not-an-option')).not.toBeNull();
-    expect(check.validateCategory('')).not.toBeNull();
-    expect(fmt.formatCategory(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'category')!;
-    expect(field.toValue(String(sample.category))).toBe(sample.category);
-  });
-
-  it('tier: validates, formats and round-trips', () => {
-    expect(check.validateTier(sample.tier)).toBeNull();
-    expect(check.validateTier('zzz-not-an-option')).not.toBeNull();
-    expect(check.validateTier('')).not.toBeNull();
-    expect(fmt.formatTier(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'tier')!;
-    expect(field.toValue(String(sample.tier))).toBe(sample.tier);
   });
 
   it('notes: validates, formats and round-trips', () => {

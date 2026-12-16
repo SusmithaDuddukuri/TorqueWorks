@@ -14,10 +14,8 @@ export function searchText(row: ServiceBayRecord): string {
     row.region,
     row.priority,
     row.owner,
+    row.bayType,
     row.serviceType,
     row.contactEmail,
-    row.city,
-    row.category,
-    row.tier,
   ].join(' ');
 }

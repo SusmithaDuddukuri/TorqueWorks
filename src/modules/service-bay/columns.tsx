@@ -118,12 +118,82 @@ export const colCreatedOn: Column<ServiceBayRecord> = {
   }
 };
 
+export const colBayCount: Column<ServiceBayRecord> = {
+  key: 'bayCount',
+  header: 'Service bays',
+  sortable: true,
+  align: 'right',
+  defaultVisible: true,
+  render(row) {
+    return fmt.formatBayCount(row);
+  },
+  sortValue(row) {
+    const v = row.bayCount;
+    return typeof v === 'number' && !Number.isNaN(v) ? v : 0;
+  },
+  csvValue(row) {
+    return String(row.bayCount ?? '');
+  }
+};
+
+export const colUtilizationPct: Column<ServiceBayRecord> = {
+  key: 'utilizationPct',
+  header: 'Bay utilization (%)',
+  sortable: true,
+  align: 'right',
+  defaultVisible: true,
+  render(row) {
+    return fmt.formatUtilizationPct(row);
+  },
+  sortValue(row) {
+    const v = row.utilizationPct;
+    return typeof v === 'number' && !Number.isNaN(v) ? v : 0;
+  },
+  csvValue(row) {
+    return String(row.utilizationPct ?? '');
+  }
+};
+
+export const colBayType: Column<ServiceBayRecord> = {
+  key: 'bayType',
+  header: 'Bay type',
+  sortable: true,
+  defaultVisible: true,
+  render(row) {
+    return <Badge value={String(row.bayType ?? '-')} />;
+  },
+  sortValue(row) {
+    return String(row.bayType ?? '').toLowerCase();
+  },
+  csvValue(row) {
+    return String(row.bayType ?? '');
+  }
+};
+
+export const colWaitTimeMin: Column<ServiceBayRecord> = {
+  key: 'waitTimeMin',
+  header: 'Wait time (min)',
+  sortable: true,
+  align: 'right',
+  defaultVisible: false,
+  render(row) {
+    return fmt.formatWaitTimeMin(row);
+  },
+  sortValue(row) {
+    const v = row.waitTimeMin;
+    return typeof v === 'number' && !Number.isNaN(v) ? v : 0;
+  },
+  csvValue(row) {
+    return String(row.waitTimeMin ?? '');
+  }
+};
+
 export const colTurnaroundHrs: Column<ServiceBayRecord> = {
   key: 'turnaroundHrs',
   header: 'Turnaround time (h)',
   sortable: true,
   align: 'right',
-  defaultVisible: true,
+  defaultVisible: false,
   render(row) {
     return fmt.formatTurnaroundHrs(row);
   },
@@ -141,7 +211,7 @@ export const colSetupCostInr: Column<ServiceBayRecord> = {
   header: 'Setup cost',
   sortable: true,
   align: 'right',
-  defaultVisible: true,
+  defaultVisible: false,
   render(row) {
     return fmt.formatSetupCostInr(row);
   },
@@ -159,7 +229,7 @@ export const colScorePct: Column<ServiceBayRecord> = {
   header: 'Audit score (%)',
   sortable: true,
   align: 'right',
-  defaultVisible: true,
+  defaultVisible: false,
   render(row) {
     return fmt.formatScorePct(row);
   },
@@ -236,72 +306,6 @@ export const colContactEmail: Column<ServiceBayRecord> = {
   }
 };
 
-export const colCity: Column<ServiceBayRecord> = {
-  key: 'city',
-  header: 'City',
-  sortable: true,
-  defaultVisible: false,
-  render(row) {
-    return fmt.formatCity(row);
-  },
-  sortValue(row) {
-    return String(row.city ?? '').toLowerCase();
-  },
-  csvValue(row) {
-    return String(row.city ?? '');
-  }
-};
-
-export const colWaitTimeMin: Column<ServiceBayRecord> = {
-  key: 'waitTimeMin',
-  header: 'Wait time (min)',
-  sortable: true,
-  align: 'right',
-  defaultVisible: false,
-  render(row) {
-    return fmt.formatWaitTimeMin(row);
-  },
-  sortValue(row) {
-    const v = row.waitTimeMin;
-    return typeof v === 'number' && !Number.isNaN(v) ? v : 0;
-  },
-  csvValue(row) {
-    return String(row.waitTimeMin ?? '');
-  }
-};
-
-export const colCategory: Column<ServiceBayRecord> = {
-  key: 'category',
-  header: 'Category',
-  sortable: true,
-  defaultVisible: false,
-  render(row) {
-    return <Badge value={String(row.category ?? '-')} />;
-  },
-  sortValue(row) {
-    return String(row.category ?? '').toLowerCase();
-  },
-  csvValue(row) {
-    return String(row.category ?? '');
-  }
-};
-
-export const colTier: Column<ServiceBayRecord> = {
-  key: 'tier',
-  header: 'Service tier',
-  sortable: true,
-  defaultVisible: false,
-  render(row) {
-    return <Badge value={String(row.tier ?? '-')} />;
-  },
-  sortValue(row) {
-    return String(row.tier ?? '').toLowerCase();
-  },
-  csvValue(row) {
-    return String(row.tier ?? '');
-  }
-};
-
 export const colNotes: Column<ServiceBayRecord> = {
   key: 'notes',
   header: 'Notes',
@@ -326,6 +330,10 @@ export const columns: Column<ServiceBayRecord>[] = [
   colPriority,
   colOwner,
   colCreatedOn,
+  colBayCount,
+  colUtilizationPct,
+  colBayType,
+  colWaitTimeMin,
   colTurnaroundHrs,
   colSetupCostInr,
   colScorePct,
@@ -333,9 +341,5 @@ export const columns: Column<ServiceBayRecord>[] = [
   colPickupRequired,
   colServiceType,
   colContactEmail,
-  colCity,
-  colWaitTimeMin,
-  colCategory,
-  colTier,
   colNotes,
 ];
