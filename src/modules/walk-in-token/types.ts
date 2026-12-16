@@ -11,8 +11,17 @@ export type RegionValue = (typeof REGION_OPTIONS)[number];
 export const PRIORITY_OPTIONS = ['Low', 'Medium', 'High', 'Critical'] as const;
 export type PriorityValue = (typeof PRIORITY_OPTIONS)[number];
 
+export const CHANNEL_OPTIONS = ['Walk-in', 'Phone', 'Mobile app', 'Website', 'Partner'] as const;
+export type ChannelValue = (typeof CHANNEL_OPTIONS)[number];
+
+export const SERVICE_TYPE_OPTIONS = ['Periodic', 'Repair', 'Accident', 'Warranty', 'Custom'] as const;
+export type ServiceTypeValue = (typeof SERVICE_TYPE_OPTIONS)[number];
+
 export const VEHICLE_TYPE_OPTIONS = ['Bicycle', 'Scooter', 'Motorcycle', 'E-bike', 'E-scooter'] as const;
 export type VehicleTypeValue = (typeof VEHICLE_TYPE_OPTIONS)[number];
+
+export const CATEGORY_OPTIONS = ['Standard', 'Premium', 'Fleet', 'Community'] as const;
+export type CategoryValue = (typeof CATEGORY_OPTIONS)[number];
 
 export type WalkInTokenRecord = {
   id: string;
@@ -23,17 +32,17 @@ export type WalkInTokenRecord = {
   priority: PriorityValue;
   owner: string;
   createdOn: string;
+  waitTimeMin?: number;
+  channel: ChannelValue;
+  serviceType: ServiceTypeValue;
+  vehicleType: VehicleTypeValue;
   longitude?: number;
   totalInr?: number;
   utilizationPct?: number;
   serviceDate?: string;
   urgent?: boolean;
-  vehicleType: VehicleTypeValue;
+  category: CategoryValue;
   contactEmail?: string;
-  model?: string;
-  turnaroundHrs?: number;
-  npsScore?: number;
-  verified?: boolean;
   notes?: string;
 };
 
@@ -47,17 +56,17 @@ export const FIELD_KEYS = [
   'priority',
   'owner',
   'createdOn',
+  'waitTimeMin',
+  'channel',
+  'serviceType',
+  'vehicleType',
   'longitude',
   'totalInr',
   'utilizationPct',
   'serviceDate',
   'urgent',
-  'vehicleType',
+  'category',
   'contactEmail',
-  'model',
-  'turnaroundHrs',
-  'npsScore',
-  'verified',
   'notes',
 ] as const;
 

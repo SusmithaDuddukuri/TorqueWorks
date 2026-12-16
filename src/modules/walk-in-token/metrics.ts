@@ -87,6 +87,64 @@ export const metricCreatedOn: Metric<WalkInTokenRecord> = {
   }
 };
 
+function valuesWaitTimeMin(rows: WalkInTokenRecord[]): number[] {
+  return rows.map((r) => r.waitTimeMin).filter((v): v is number => typeof v === 'number' && !Number.isNaN(v));
+}
+
+export const metricWaitTimeMin: Metric<WalkInTokenRecord> = {
+  key: 'waitTimeMin',
+  label: 'Wait time distribution',
+  compute(rows) {
+    return { kind: 'histogram', data: histogram(valuesWaitTimeMin(rows), 8) };
+  }
+};
+
+export const metricWaitTimeMinStats: Metric<WalkInTokenRecord> = {
+  key: 'waitTimeMinStats',
+  label: 'Wait time summary',
+  compute(rows) {
+    const list = valuesWaitTimeMin(rows);
+    const fmt = (v: number) => fmtNumber(v, 0);
+    if (!list.length) return { kind: 'stats', stats: [{ label: 'Records', value: '0' }] };
+    const sum = list.reduce((a, b) => a + b, 0);
+    return {
+      kind: 'stats',
+      stats: [
+        { label: 'Minimum', value: fmt(Math.min(...list)) },
+        { label: 'Maximum', value: fmt(Math.max(...list)) },
+        { label: 'Average', value: fmt(sum / list.length) },
+        { label: 'Median', value: fmt(median(list)) },
+        { label: '90th percentile', value: fmt(percentile(list, 90)) },
+        { label: 'Total', value: fmt(sum) }
+      ]
+    };
+  }
+};
+
+export const metricChannel: Metric<WalkInTokenRecord> = {
+  key: 'channel',
+  label: 'Channel breakdown',
+  compute(rows) {
+    return { kind: 'distribution', data: countBy(rows, (r) => String(r.channel)) };
+  }
+};
+
+export const metricServiceType: Metric<WalkInTokenRecord> = {
+  key: 'serviceType',
+  label: 'Service type breakdown',
+  compute(rows) {
+    return { kind: 'distribution', data: countBy(rows, (r) => String(r.serviceType)) };
+  }
+};
+
+export const metricVehicleType: Metric<WalkInTokenRecord> = {
+  key: 'vehicleType',
+  label: 'Vehicle type breakdown',
+  compute(rows) {
+    return { kind: 'distribution', data: countBy(rows, (r) => String(r.vehicleType)) };
+  }
+};
+
 function valuesLongitude(rows: WalkInTokenRecord[]): number[] {
   return rows.map((r) => r.longitude).filter((v): v is number => typeof v === 'number' && !Number.isNaN(v));
 }
@@ -205,11 +263,11 @@ export const metricUrgent: Metric<WalkInTokenRecord> = {
   }
 };
 
-export const metricVehicleType: Metric<WalkInTokenRecord> = {
-  key: 'vehicleType',
-  label: 'Vehicle type breakdown',
+export const metricCategory: Metric<WalkInTokenRecord> = {
+  key: 'category',
+  label: 'Category breakdown',
   compute(rows) {
-    return { kind: 'distribution', data: countBy(rows, (r) => String(r.vehicleType)) };
+    return { kind: 'distribution', data: countBy(rows, (r) => String(r.category)) };
   }
 };
 
@@ -227,99 +285,6 @@ export const metricContactEmail: Metric<WalkInTokenRecord> = {
         { label: 'Distinct', value: String(unique.size) }
       ]
     };
-  }
-};
-
-export const metricModel: Metric<WalkInTokenRecord> = {
-  key: 'model',
-  label: 'Model completeness',
-  compute(rows) {
-    const filled = rows.filter((r) => String(r.model ?? '').trim() !== '');
-    const unique = new Set(filled.map((r) => String(r.model)));
-    return {
-      kind: 'stats',
-      stats: [
-        { label: 'Filled', value: String(filled.length) },
-        { label: 'Empty', value: String(rows.length - filled.length) },
-        { label: 'Distinct', value: String(unique.size) }
-      ]
-    };
-  }
-};
-
-function valuesTurnaroundHrs(rows: WalkInTokenRecord[]): number[] {
-  return rows.map((r) => r.turnaroundHrs).filter((v): v is number => typeof v === 'number' && !Number.isNaN(v));
-}
-
-export const metricTurnaroundHrs: Metric<WalkInTokenRecord> = {
-  key: 'turnaroundHrs',
-  label: 'Turnaround time distribution',
-  compute(rows) {
-    return { kind: 'histogram', data: histogram(valuesTurnaroundHrs(rows), 8) };
-  }
-};
-
-export const metricTurnaroundHrsStats: Metric<WalkInTokenRecord> = {
-  key: 'turnaroundHrsStats',
-  label: 'Turnaround time summary',
-  compute(rows) {
-    const list = valuesTurnaroundHrs(rows);
-    const fmt = (v: number) => fmtNumber(v, 1);
-    if (!list.length) return { kind: 'stats', stats: [{ label: 'Records', value: '0' }] };
-    const sum = list.reduce((a, b) => a + b, 0);
-    return {
-      kind: 'stats',
-      stats: [
-        { label: 'Minimum', value: fmt(Math.min(...list)) },
-        { label: 'Maximum', value: fmt(Math.max(...list)) },
-        { label: 'Average', value: fmt(sum / list.length) },
-        { label: 'Median', value: fmt(median(list)) },
-        { label: '90th percentile', value: fmt(percentile(list, 90)) },
-        { label: 'Total', value: fmt(sum) }
-      ]
-    };
-  }
-};
-
-function valuesNpsScore(rows: WalkInTokenRecord[]): number[] {
-  return rows.map((r) => r.npsScore).filter((v): v is number => typeof v === 'number' && !Number.isNaN(v));
-}
-
-export const metricNpsScore: Metric<WalkInTokenRecord> = {
-  key: 'npsScore',
-  label: 'Net promoter score distribution',
-  compute(rows) {
-    return { kind: 'histogram', data: histogram(valuesNpsScore(rows), 8) };
-  }
-};
-
-export const metricNpsScoreStats: Metric<WalkInTokenRecord> = {
-  key: 'npsScoreStats',
-  label: 'Net promoter score summary',
-  compute(rows) {
-    const list = valuesNpsScore(rows);
-    const fmt = (v: number) => fmtNumber(v, 0);
-    if (!list.length) return { kind: 'stats', stats: [{ label: 'Records', value: '0' }] };
-    const sum = list.reduce((a, b) => a + b, 0);
-    return {
-      kind: 'stats',
-      stats: [
-        { label: 'Minimum', value: fmt(Math.min(...list)) },
-        { label: 'Maximum', value: fmt(Math.max(...list)) },
-        { label: 'Average', value: fmt(sum / list.length) },
-        { label: 'Median', value: fmt(median(list)) },
-        { label: '90th percentile', value: fmt(percentile(list, 90)) },
-        { label: 'Total', value: fmt(sum) }
-      ]
-    };
-  }
-};
-
-export const metricVerified: Metric<WalkInTokenRecord> = {
-  key: 'verified',
-  label: 'Verified: yes vs no',
-  compute(rows) {
-    return { kind: 'distribution', data: countBy(rows, (r) => (r.verified ? 'Yes' : 'No')) };
   }
 };
 
@@ -348,6 +313,11 @@ export const metrics: Metric<WalkInTokenRecord>[] = [
   metricPriority,
   metricOwner,
   metricCreatedOn,
+  metricWaitTimeMin,
+  metricWaitTimeMinStats,
+  metricChannel,
+  metricServiceType,
+  metricVehicleType,
   metricLongitude,
   metricLongitudeStats,
   metricTotalInr,
@@ -356,13 +326,7 @@ export const metrics: Metric<WalkInTokenRecord>[] = [
   metricUtilizationPctStats,
   metricServiceDate,
   metricUrgent,
-  metricVehicleType,
+  metricCategory,
   metricContactEmail,
-  metricModel,
-  metricTurnaroundHrs,
-  metricTurnaroundHrsStats,
-  metricNpsScore,
-  metricNpsScoreStats,
-  metricVerified,
   metricNotes,
 ];

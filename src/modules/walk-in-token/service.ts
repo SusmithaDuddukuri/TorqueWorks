@@ -14,8 +14,10 @@ export function searchText(row: WalkInTokenRecord): string {
     row.region,
     row.priority,
     row.owner,
+    row.channel,
+    row.serviceType,
     row.vehicleType,
+    row.category,
     row.contactEmail,
-    row.model,
   ].join(' ');
 }

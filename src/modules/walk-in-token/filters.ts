@@ -79,6 +79,52 @@ export const filterCreatedOn: FilterDef<WalkInTokenRecord> = {
   }
 };
 
+export const filterWaitTimeMin: FilterDef<WalkInTokenRecord> = {
+  key: 'waitTimeMin',
+  label: 'Wait time',
+  kind: 'range',
+  test(row, value) {
+    const v = row.waitTimeMin;
+    if (typeof v !== 'number') return value.min === undefined && value.max === undefined;
+    if (value.min !== undefined && v < value.min) return false;
+    if (value.max !== undefined && v > value.max) return false;
+    return true;
+  }
+};
+
+export const filterChannel: FilterDef<WalkInTokenRecord> = {
+  key: 'channel',
+  label: 'Channel',
+  kind: 'select',
+  options: ['Walk-in', 'Phone', 'Mobile app', 'Website', 'Partner'],
+  test(row, value) {
+    if (!value.selected) return true;
+    return row.channel === value.selected;
+  }
+};
+
+export const filterServiceType: FilterDef<WalkInTokenRecord> = {
+  key: 'serviceType',
+  label: 'Service type',
+  kind: 'select',
+  options: ['Periodic', 'Repair', 'Accident', 'Warranty', 'Custom'],
+  test(row, value) {
+    if (!value.selected) return true;
+    return row.serviceType === value.selected;
+  }
+};
+
+export const filterVehicleType: FilterDef<WalkInTokenRecord> = {
+  key: 'vehicleType',
+  label: 'Vehicle type',
+  kind: 'select',
+  options: ['Bicycle', 'Scooter', 'Motorcycle', 'E-bike', 'E-scooter'],
+  test(row, value) {
+    if (!value.selected) return true;
+    return row.vehicleType === value.selected;
+  }
+};
+
 export const filterLongitude: FilterDef<WalkInTokenRecord> = {
   key: 'longitude',
   label: 'Longitude',
@@ -141,14 +187,14 @@ export const filterUrgent: FilterDef<WalkInTokenRecord> = {
   }
 };
 
-export const filterVehicleType: FilterDef<WalkInTokenRecord> = {
-  key: 'vehicleType',
-  label: 'Vehicle type',
+export const filterCategory: FilterDef<WalkInTokenRecord> = {
+  key: 'category',
+  label: 'Category',
   kind: 'select',
-  options: ['Bicycle', 'Scooter', 'Motorcycle', 'E-bike', 'E-scooter'],
+  options: ['Standard', 'Premium', 'Fleet', 'Community'],
   test(row, value) {
     if (!value.selected) return true;
-    return row.vehicleType === value.selected;
+    return row.category === value.selected;
   }
 };
 
@@ -159,52 +205,6 @@ export const filterContactEmail: FilterDef<WalkInTokenRecord> = {
   test(row, value) {
     if (!value.text) return true;
     return String(row.contactEmail ?? '').toLowerCase().includes(value.text.toLowerCase());
-  }
-};
-
-export const filterModel: FilterDef<WalkInTokenRecord> = {
-  key: 'model',
-  label: 'Model',
-  kind: 'text',
-  test(row, value) {
-    if (!value.text) return true;
-    return String(row.model ?? '').toLowerCase().includes(value.text.toLowerCase());
-  }
-};
-
-export const filterTurnaroundHrs: FilterDef<WalkInTokenRecord> = {
-  key: 'turnaroundHrs',
-  label: 'Turnaround time',
-  kind: 'range',
-  test(row, value) {
-    const v = row.turnaroundHrs;
-    if (typeof v !== 'number') return value.min === undefined && value.max === undefined;
-    if (value.min !== undefined && v < value.min) return false;
-    if (value.max !== undefined && v > value.max) return false;
-    return true;
-  }
-};
-
-export const filterNpsScore: FilterDef<WalkInTokenRecord> = {
-  key: 'npsScore',
-  label: 'Net promoter score',
-  kind: 'range',
-  test(row, value) {
-    const v = row.npsScore;
-    if (typeof v !== 'number') return value.min === undefined && value.max === undefined;
-    if (value.min !== undefined && v < value.min) return false;
-    if (value.max !== undefined && v > value.max) return false;
-    return true;
-  }
-};
-
-export const filterVerified: FilterDef<WalkInTokenRecord> = {
-  key: 'verified',
-  label: 'Verified',
-  kind: 'bool',
-  test(row, value) {
-    if (value.bool === undefined) return true;
-    return Boolean(row.verified) === value.bool;
   }
 };
 
@@ -226,15 +226,15 @@ export const filters: FilterDef<WalkInTokenRecord>[] = [
   filterPriority,
   filterOwner,
   filterCreatedOn,
+  filterWaitTimeMin,
+  filterChannel,
+  filterServiceType,
+  filterVehicleType,
   filterLongitude,
   filterTotalInr,
   filterUtilizationPct,
   filterServiceDate,
   filterUrgent,
-  filterVehicleType,
+  filterCategory,
   filterContactEmail,
-  filterModel,
-  filterTurnaroundHrs,
-  filterNpsScore,
-  filterVerified,
 ];

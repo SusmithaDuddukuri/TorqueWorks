@@ -45,6 +45,30 @@ export function formatCreatedOn(row: WalkInTokenRecord): string {
   return fmtDate(value);
 }
 
+export function formatWaitTimeMin(row: WalkInTokenRecord): string {
+  const value = row.waitTimeMin;
+  if (typeof value !== 'number' || Number.isNaN(value)) return '-';
+  return fmtNumber(value, 0) + ' min';
+}
+
+export function formatChannel(row: WalkInTokenRecord): string {
+  const value = row.channel;
+  if (!value) return '-';
+  return String(value);
+}
+
+export function formatServiceType(row: WalkInTokenRecord): string {
+  const value = row.serviceType;
+  if (!value) return '-';
+  return String(value);
+}
+
+export function formatVehicleType(row: WalkInTokenRecord): string {
+  const value = row.vehicleType;
+  if (!value) return '-';
+  return String(value);
+}
+
 export function formatLongitude(row: WalkInTokenRecord): string {
   const value = row.longitude;
   if (typeof value !== 'number' || Number.isNaN(value)) return '-';
@@ -75,8 +99,8 @@ export function formatUrgent(row: WalkInTokenRecord): string {
   return value ? 'Yes' : 'No';
 }
 
-export function formatVehicleType(row: WalkInTokenRecord): string {
-  const value = row.vehicleType;
+export function formatCategory(row: WalkInTokenRecord): string {
+  const value = row.category;
   if (!value) return '-';
   return String(value);
 }
@@ -85,30 +109,6 @@ export function formatContactEmail(row: WalkInTokenRecord): string {
   const value = row.contactEmail;
   if (!value) return '-';
   return String(value);
-}
-
-export function formatModel(row: WalkInTokenRecord): string {
-  const value = row.model;
-  if (!value) return '-';
-  return String(value);
-}
-
-export function formatTurnaroundHrs(row: WalkInTokenRecord): string {
-  const value = row.turnaroundHrs;
-  if (typeof value !== 'number' || Number.isNaN(value)) return '-';
-  return fmtNumber(value, 1) + ' h';
-}
-
-export function formatNpsScore(row: WalkInTokenRecord): string {
-  const value = row.npsScore;
-  if (typeof value !== 'number' || Number.isNaN(value)) return '-';
-  return fmtNumber(value, 0);
-}
-
-export function formatVerified(row: WalkInTokenRecord): string {
-  const value = row.verified;
-  if (typeof value !== 'boolean') return '-';
-  return value ? 'Yes' : 'No';
 }
 
 export function formatNotes(row: WalkInTokenRecord): string {
@@ -125,16 +125,16 @@ export const formatters: Record<string, (row: WalkInTokenRecord) => string> = {
   priority: formatPriority,
   owner: formatOwner,
   createdOn: formatCreatedOn,
+  waitTimeMin: formatWaitTimeMin,
+  channel: formatChannel,
+  serviceType: formatServiceType,
+  vehicleType: formatVehicleType,
   longitude: formatLongitude,
   totalInr: formatTotalInr,
   utilizationPct: formatUtilizationPct,
   serviceDate: formatServiceDate,
   urgent: formatUrgent,
-  vehicleType: formatVehicleType,
+  category: formatCategory,
   contactEmail: formatContactEmail,
-  model: formatModel,
-  turnaroundHrs: formatTurnaroundHrs,
-  npsScore: formatNpsScore,
-  verified: formatVerified,
   notes: formatNotes,
 };
