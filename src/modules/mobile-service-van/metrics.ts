@@ -87,6 +87,64 @@ export const metricCreatedOn: Metric<MobileServiceVanRecord> = {
   }
 };
 
+function valuesDistanceKm(rows: MobileServiceVanRecord[]): number[] {
+  return rows.map((r) => r.distanceKm).filter((v): v is number => typeof v === 'number' && !Number.isNaN(v));
+}
+
+export const metricDistanceKm: Metric<MobileServiceVanRecord> = {
+  key: 'distanceKm',
+  label: 'Distance distribution',
+  compute(rows) {
+    return { kind: 'histogram', data: histogram(valuesDistanceKm(rows), 8) };
+  }
+};
+
+export const metricDistanceKmStats: Metric<MobileServiceVanRecord> = {
+  key: 'distanceKmStats',
+  label: 'Distance summary',
+  compute(rows) {
+    const list = valuesDistanceKm(rows);
+    const fmt = (v: number) => fmtNumber(v, 1);
+    if (!list.length) return { kind: 'stats', stats: [{ label: 'Records', value: '0' }] };
+    const sum = list.reduce((a, b) => a + b, 0);
+    return {
+      kind: 'stats',
+      stats: [
+        { label: 'Minimum', value: fmt(Math.min(...list)) },
+        { label: 'Maximum', value: fmt(Math.max(...list)) },
+        { label: 'Average', value: fmt(sum / list.length) },
+        { label: 'Median', value: fmt(median(list)) },
+        { label: '90th percentile', value: fmt(percentile(list, 90)) },
+        { label: 'Total', value: fmt(sum) }
+      ]
+    };
+  }
+};
+
+export const metricHomeService: Metric<MobileServiceVanRecord> = {
+  key: 'homeService',
+  label: 'Home service: yes vs no',
+  compute(rows) {
+    return { kind: 'distribution', data: countBy(rows, (r) => (r.homeService ? 'Yes' : 'No')) };
+  }
+};
+
+export const metricPickupRequired: Metric<MobileServiceVanRecord> = {
+  key: 'pickupRequired',
+  label: 'Pickup required: yes vs no',
+  compute(rows) {
+    return { kind: 'distribution', data: countBy(rows, (r) => (r.pickupRequired ? 'Yes' : 'No')) };
+  }
+};
+
+export const metricVehicleType: Metric<MobileServiceVanRecord> = {
+  key: 'vehicleType',
+  label: 'Vehicle type breakdown',
+  compute(rows) {
+    return { kind: 'distribution', data: countBy(rows, (r) => String(r.vehicleType)) };
+  }
+};
+
 function valuesBayCount(rows: MobileServiceVanRecord[]): number[] {
   return rows.map((r) => r.bayCount).filter((v): v is number => typeof v === 'number' && !Number.isNaN(v));
 }
@@ -197,11 +255,11 @@ export const metricServiceDate: Metric<MobileServiceVanRecord> = {
   }
 };
 
-export const metricHomeService: Metric<MobileServiceVanRecord> = {
-  key: 'homeService',
-  label: 'Home service: yes vs no',
+export const metricVerified: Metric<MobileServiceVanRecord> = {
+  key: 'verified',
+  label: 'Verified: yes vs no',
   compute(rows) {
-    return { kind: 'distribution', data: countBy(rows, (r) => (r.homeService ? 'Yes' : 'No')) };
+    return { kind: 'distribution', data: countBy(rows, (r) => (r.verified ? 'Yes' : 'No')) };
   }
 };
 
@@ -225,99 +283,6 @@ export const metricContactEmail: Metric<MobileServiceVanRecord> = {
         { label: 'Filled', value: String(filled.length) },
         { label: 'Empty', value: String(rows.length - filled.length) },
         { label: 'Distinct', value: String(unique.size) }
-      ]
-    };
-  }
-};
-
-export const metricPincode: Metric<MobileServiceVanRecord> = {
-  key: 'pincode',
-  label: 'PIN code completeness',
-  compute(rows) {
-    const filled = rows.filter((r) => String(r.pincode ?? '').trim() !== '');
-    const unique = new Set(filled.map((r) => String(r.pincode)));
-    return {
-      kind: 'stats',
-      stats: [
-        { label: 'Filled', value: String(filled.length) },
-        { label: 'Empty', value: String(rows.length - filled.length) },
-        { label: 'Distinct', value: String(unique.size) }
-      ]
-    };
-  }
-};
-
-export const metricPickupRequired: Metric<MobileServiceVanRecord> = {
-  key: 'pickupRequired',
-  label: 'Pickup required: yes vs no',
-  compute(rows) {
-    return { kind: 'distribution', data: countBy(rows, (r) => (r.pickupRequired ? 'Yes' : 'No')) };
-  }
-};
-
-function valuesNpsScore(rows: MobileServiceVanRecord[]): number[] {
-  return rows.map((r) => r.npsScore).filter((v): v is number => typeof v === 'number' && !Number.isNaN(v));
-}
-
-export const metricNpsScore: Metric<MobileServiceVanRecord> = {
-  key: 'npsScore',
-  label: 'Net promoter score distribution',
-  compute(rows) {
-    return { kind: 'histogram', data: histogram(valuesNpsScore(rows), 8) };
-  }
-};
-
-export const metricNpsScoreStats: Metric<MobileServiceVanRecord> = {
-  key: 'npsScoreStats',
-  label: 'Net promoter score summary',
-  compute(rows) {
-    const list = valuesNpsScore(rows);
-    const fmt = (v: number) => fmtNumber(v, 0);
-    if (!list.length) return { kind: 'stats', stats: [{ label: 'Records', value: '0' }] };
-    const sum = list.reduce((a, b) => a + b, 0);
-    return {
-      kind: 'stats',
-      stats: [
-        { label: 'Minimum', value: fmt(Math.min(...list)) },
-        { label: 'Maximum', value: fmt(Math.max(...list)) },
-        { label: 'Average', value: fmt(sum / list.length) },
-        { label: 'Median', value: fmt(median(list)) },
-        { label: '90th percentile', value: fmt(percentile(list, 90)) },
-        { label: 'Total', value: fmt(sum) }
-      ]
-    };
-  }
-};
-
-function valuesWaitTimeMin(rows: MobileServiceVanRecord[]): number[] {
-  return rows.map((r) => r.waitTimeMin).filter((v): v is number => typeof v === 'number' && !Number.isNaN(v));
-}
-
-export const metricWaitTimeMin: Metric<MobileServiceVanRecord> = {
-  key: 'waitTimeMin',
-  label: 'Wait time distribution',
-  compute(rows) {
-    return { kind: 'histogram', data: histogram(valuesWaitTimeMin(rows), 8) };
-  }
-};
-
-export const metricWaitTimeMinStats: Metric<MobileServiceVanRecord> = {
-  key: 'waitTimeMinStats',
-  label: 'Wait time summary',
-  compute(rows) {
-    const list = valuesWaitTimeMin(rows);
-    const fmt = (v: number) => fmtNumber(v, 0);
-    if (!list.length) return { kind: 'stats', stats: [{ label: 'Records', value: '0' }] };
-    const sum = list.reduce((a, b) => a + b, 0);
-    return {
-      kind: 'stats',
-      stats: [
-        { label: 'Minimum', value: fmt(Math.min(...list)) },
-        { label: 'Maximum', value: fmt(Math.max(...list)) },
-        { label: 'Average', value: fmt(sum / list.length) },
-        { label: 'Median', value: fmt(median(list)) },
-        { label: '90th percentile', value: fmt(percentile(list, 90)) },
-        { label: 'Total', value: fmt(sum) }
       ]
     };
   }
@@ -348,6 +313,11 @@ export const metrics: Metric<MobileServiceVanRecord>[] = [
   metricPriority,
   metricOwner,
   metricCreatedOn,
+  metricDistanceKm,
+  metricDistanceKmStats,
+  metricHomeService,
+  metricPickupRequired,
+  metricVehicleType,
   metricBayCount,
   metricBayCountStats,
   metricTotalInr,
@@ -355,14 +325,8 @@ export const metrics: Metric<MobileServiceVanRecord>[] = [
   metricRepeatVisitPct,
   metricRepeatVisitPctStats,
   metricServiceDate,
-  metricHomeService,
+  metricVerified,
   metricChannel,
   metricContactEmail,
-  metricPincode,
-  metricPickupRequired,
-  metricNpsScore,
-  metricNpsScoreStats,
-  metricWaitTimeMin,
-  metricWaitTimeMinStats,
   metricNotes,
 ];

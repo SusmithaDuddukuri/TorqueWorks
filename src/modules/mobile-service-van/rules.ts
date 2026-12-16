@@ -22,6 +22,17 @@ export const rulePriority: Rule<MobileServiceVanRecord> = {
   }
 };
 
+export const ruleDistanceKm: Rule<MobileServiceVanRecord> = {
+  key: 'distanceKm',
+  label: 'Distance near upper limit',
+  severity: 'info',
+  test(row) {
+    const v = row.distanceKm;
+    if (typeof v !== 'number') return null;
+    return v > 73.7 ? 'Distance is ' + v + ', above the watch level of 73.7.' : null;
+  }
+};
+
 export const ruleBayCount: Rule<MobileServiceVanRecord> = {
   key: 'bayCount',
   label: 'Service bays near upper limit',
@@ -44,21 +55,20 @@ export const ruleRepeatVisitPct: Rule<MobileServiceVanRecord> = {
   }
 };
 
-export const ruleWaitTimeMin: Rule<MobileServiceVanRecord> = {
-  key: 'waitTimeMin',
-  label: 'Wait time near upper limit',
+export const ruleVerified: Rule<MobileServiceVanRecord> = {
+  key: 'verified',
+  label: 'Not verified',
   severity: 'info',
   test(row) {
-    const v = row.waitTimeMin;
-    if (typeof v !== 'number') return null;
-    return v > 221 ? 'Wait time is ' + v + ', above the watch level of 221.' : null;
+    return row.verified === false ? 'This record has not been verified yet.' : null;
   }
 };
 
 export const rules: Rule<MobileServiceVanRecord>[] = [
   ruleStatus,
   rulePriority,
+  ruleDistanceKm,
   ruleBayCount,
   ruleRepeatVisitPct,
-  ruleWaitTimeMin,
+  ruleVerified,
 ];

@@ -2,7 +2,7 @@
 
 import type { Primitive, Validator } from '../../core/types';
 import { isEmail, isIsoDate, isPhone, isUrl } from '../../core/format';
-import { STATUS_OPTIONS, REGION_OPTIONS, PRIORITY_OPTIONS, CHANNEL_OPTIONS } from './types';
+import { STATUS_OPTIONS, REGION_OPTIONS, PRIORITY_OPTIONS, VEHICLE_TYPE_OPTIONS, CHANNEL_OPTIONS } from './types';
 
 export function validateName(value: unknown): string | null {
   if (value === undefined || value === null || value === '') {
@@ -77,6 +77,42 @@ export function validateCreatedOn(value: unknown): string | null {
   return null;
 }
 
+export function validateDistanceKm(value: unknown): string | null {
+  if (value === undefined || value === null || value === '') {
+    return null;
+  }
+  if (typeof value !== 'number' || Number.isNaN(value)) return 'Distance must be a number';
+  if (value < 1) return 'Distance cannot be below 1';
+  if (value > 80) return 'Distance cannot be above 80';
+  return null;
+}
+
+export function validateHomeService(value: unknown): string | null {
+  if (value === undefined || value === null || value === '') {
+    return null;
+  }
+  if (typeof value !== 'boolean') return 'Home service must be yes or no';
+  return null;
+}
+
+export function validatePickupRequired(value: unknown): string | null {
+  if (value === undefined || value === null || value === '') {
+    return null;
+  }
+  if (typeof value !== 'boolean') return 'Pickup required must be yes or no';
+  return null;
+}
+
+export function validateVehicleType(value: unknown): string | null {
+  if (value === undefined || value === null || value === '') {
+    return 'Vehicle type is required';
+  }
+  if (typeof value !== 'string' || !(VEHICLE_TYPE_OPTIONS as readonly string[]).includes(value)) {
+    return 'Choose a valid vehicle type';
+  }
+  return null;
+}
+
 export function validateBayCount(value: unknown): string | null {
   if (value === undefined || value === null || value === '') {
     return null;
@@ -116,11 +152,11 @@ export function validateServiceDate(value: unknown): string | null {
   return null;
 }
 
-export function validateHomeService(value: unknown): string | null {
+export function validateVerified(value: unknown): string | null {
   if (value === undefined || value === null || value === '') {
     return null;
   }
-  if (typeof value !== 'boolean') return 'Home service must be yes or no';
+  if (typeof value !== 'boolean') return 'Verified must be yes or no';
   return null;
 }
 
@@ -145,46 +181,6 @@ export function validateContactEmail(value: unknown): string | null {
   return null;
 }
 
-export function validatePincode(value: unknown): string | null {
-  if (value === undefined || value === null || value === '') {
-    return null;
-  }
-  if (typeof value !== 'string') return 'PIN code must be text';
-  const trimmed = value.trim();
-  if (trimmed.length < 2) return 'PIN code must be at least 2 characters';
-  if (trimmed.length > 120) return 'PIN code must be at most 120 characters';
-  if (!/^\d{6}$/.test(trimmed)) return 'PIN code must have 6 digits';
-  return null;
-}
-
-export function validatePickupRequired(value: unknown): string | null {
-  if (value === undefined || value === null || value === '') {
-    return null;
-  }
-  if (typeof value !== 'boolean') return 'Pickup required must be yes or no';
-  return null;
-}
-
-export function validateNpsScore(value: unknown): string | null {
-  if (value === undefined || value === null || value === '') {
-    return null;
-  }
-  if (typeof value !== 'number' || Number.isNaN(value)) return 'Net promoter score must be a number';
-  if (value < -100) return 'Net promoter score cannot be below -100';
-  if (value > 100) return 'Net promoter score cannot be above 100';
-  return null;
-}
-
-export function validateWaitTimeMin(value: unknown): string | null {
-  if (value === undefined || value === null || value === '') {
-    return null;
-  }
-  if (typeof value !== 'number' || Number.isNaN(value)) return 'Wait time must be a number';
-  if (value < 0) return 'Wait time cannot be below 0';
-  if (value > 240) return 'Wait time cannot be above 240';
-  return null;
-}
-
 export function validateNotes(value: unknown): string | null {
   if (value === undefined || value === null || value === '') {
     return null;
@@ -203,17 +199,17 @@ export const validators: Record<string, Validator> = {
   priority: validatePriority,
   owner: validateOwner,
   createdOn: validateCreatedOn,
+  distanceKm: validateDistanceKm,
+  homeService: validateHomeService,
+  pickupRequired: validatePickupRequired,
+  vehicleType: validateVehicleType,
   bayCount: validateBayCount,
   totalInr: validateTotalInr,
   repeatVisitPct: validateRepeatVisitPct,
   serviceDate: validateServiceDate,
-  homeService: validateHomeService,
+  verified: validateVerified,
   channel: validateChannel,
   contactEmail: validateContactEmail,
-  pincode: validatePincode,
-  pickupRequired: validatePickupRequired,
-  npsScore: validateNpsScore,
-  waitTimeMin: validateWaitTimeMin,
   notes: validateNotes,
 };
 
