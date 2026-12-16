@@ -66,6 +66,36 @@ export const meta: ModuleMeta = {
       required: true
     },
     {
+      key: 'waitTimeMin',
+      label: 'Wait time',
+      type: 'number',
+      unit: 'min',
+      min: 0,
+      max: 240,
+      required: false
+    },
+    {
+      key: 'channel',
+      label: 'Channel',
+      type: 'enum',
+      options: ['Walk-in', 'Phone', 'Mobile app', 'Website', 'Partner'],
+      required: true
+    },
+    {
+      key: 'serviceType',
+      label: 'Service type',
+      type: 'enum',
+      options: ['Periodic', 'Repair', 'Accident', 'Warranty', 'Custom'],
+      required: true
+    },
+    {
+      key: 'vehicleType',
+      label: 'Vehicle type',
+      type: 'enum',
+      options: ['Bicycle', 'Scooter', 'Motorcycle', 'E-bike', 'E-scooter'],
+      required: true
+    },
+    {
       key: 'longitude',
       label: 'Longitude',
       type: 'number',
@@ -103,45 +133,16 @@ export const meta: ModuleMeta = {
       required: false
     },
     {
-      key: 'vehicleType',
-      label: 'Vehicle type',
+      key: 'category',
+      label: 'Category',
       type: 'enum',
-      options: ['Bicycle', 'Scooter', 'Motorcycle', 'E-bike', 'E-scooter'],
+      options: ['Standard', 'Premium', 'Fleet', 'Community'],
       required: true
     },
     {
       key: 'contactEmail',
       label: 'Contact email',
       type: 'email',
-      required: false
-    },
-    {
-      key: 'model',
-      label: 'Model',
-      type: 'text',
-      required: false
-    },
-    {
-      key: 'turnaroundHrs',
-      label: 'Turnaround time',
-      type: 'number',
-      unit: 'h',
-      min: 1,
-      max: 120,
-      required: false
-    },
-    {
-      key: 'npsScore',
-      label: 'Net promoter score',
-      type: 'number',
-      min: -100,
-      max: 100,
-      required: false
-    },
-    {
-      key: 'verified',
-      label: 'Verified',
-      type: 'bool',
       required: false
     },
     {

@@ -148,6 +148,7 @@ export const MUST = {
   'customer-complaint': ['severity', 'channel', 'resolutionHrs'],
   'brake-service': ['labourHours', 'partsCostInr', 'vehicleType'],
   vehicle: ['registrationNo', 'vehicleType', 'odometerKm', 'brand', 'insuranceExpiry'],
+  'walk-in-token': ['waitTimeMin', 'channel', 'serviceType', 'vehicleType'],
   'service-bay': ['bayCount', 'utilizationPct', 'bayType', 'waitTimeMin']
   'mobile-service-van': ['distanceKm', 'homeService', 'pickupRequired', 'vehicleType']
   'pickup-route': ['distanceKm', 'city', 'pincode', 'pickupRequired']

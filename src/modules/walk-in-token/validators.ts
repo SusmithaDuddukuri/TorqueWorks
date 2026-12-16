@@ -2,7 +2,7 @@
 
 import type { Primitive, Validator } from '../../core/types';
 import { isEmail, isIsoDate, isPhone, isUrl } from '../../core/format';
-import { STATUS_OPTIONS, REGION_OPTIONS, PRIORITY_OPTIONS, VEHICLE_TYPE_OPTIONS } from './types';
+import { STATUS_OPTIONS, REGION_OPTIONS, PRIORITY_OPTIONS, CHANNEL_OPTIONS, SERVICE_TYPE_OPTIONS, VEHICLE_TYPE_OPTIONS, CATEGORY_OPTIONS } from './types';
 
 export function validateName(value: unknown): string | null {
   if (value === undefined || value === null || value === '') {
@@ -77,6 +77,46 @@ export function validateCreatedOn(value: unknown): string | null {
   return null;
 }
 
+export function validateWaitTimeMin(value: unknown): string | null {
+  if (value === undefined || value === null || value === '') {
+    return null;
+  }
+  if (typeof value !== 'number' || Number.isNaN(value)) return 'Wait time must be a number';
+  if (value < 0) return 'Wait time cannot be below 0';
+  if (value > 240) return 'Wait time cannot be above 240';
+  return null;
+}
+
+export function validateChannel(value: unknown): string | null {
+  if (value === undefined || value === null || value === '') {
+    return 'Channel is required';
+  }
+  if (typeof value !== 'string' || !(CHANNEL_OPTIONS as readonly string[]).includes(value)) {
+    return 'Choose a valid channel';
+  }
+  return null;
+}
+
+export function validateServiceType(value: unknown): string | null {
+  if (value === undefined || value === null || value === '') {
+    return 'Service type is required';
+  }
+  if (typeof value !== 'string' || !(SERVICE_TYPE_OPTIONS as readonly string[]).includes(value)) {
+    return 'Choose a valid service type';
+  }
+  return null;
+}
+
+export function validateVehicleType(value: unknown): string | null {
+  if (value === undefined || value === null || value === '') {
+    return 'Vehicle type is required';
+  }
+  if (typeof value !== 'string' || !(VEHICLE_TYPE_OPTIONS as readonly string[]).includes(value)) {
+    return 'Choose a valid vehicle type';
+  }
+  return null;
+}
+
 export function validateLongitude(value: unknown): string | null {
   if (value === undefined || value === null || value === '') {
     return null;
@@ -124,12 +164,12 @@ export function validateUrgent(value: unknown): string | null {
   return null;
 }
 
-export function validateVehicleType(value: unknown): string | null {
+export function validateCategory(value: unknown): string | null {
   if (value === undefined || value === null || value === '') {
-    return 'Vehicle type is required';
+    return 'Category is required';
   }
-  if (typeof value !== 'string' || !(VEHICLE_TYPE_OPTIONS as readonly string[]).includes(value)) {
-    return 'Choose a valid vehicle type';
+  if (typeof value !== 'string' || !(CATEGORY_OPTIONS as readonly string[]).includes(value)) {
+    return 'Choose a valid category';
   }
   return null;
 }
@@ -142,45 +182,6 @@ export function validateContactEmail(value: unknown): string | null {
   const trimmed = value.trim();
   if (trimmed.length > 120) return 'Contact email must be at most 120 characters';
   if (!isEmail(trimmed)) return 'Enter a valid email address';
-  return null;
-}
-
-export function validateModel(value: unknown): string | null {
-  if (value === undefined || value === null || value === '') {
-    return null;
-  }
-  if (typeof value !== 'string') return 'Model must be text';
-  const trimmed = value.trim();
-  if (trimmed.length < 2) return 'Model must be at least 2 characters';
-  if (trimmed.length > 120) return 'Model must be at most 120 characters';
-  return null;
-}
-
-export function validateTurnaroundHrs(value: unknown): string | null {
-  if (value === undefined || value === null || value === '') {
-    return null;
-  }
-  if (typeof value !== 'number' || Number.isNaN(value)) return 'Turnaround time must be a number';
-  if (value < 1) return 'Turnaround time cannot be below 1';
-  if (value > 120) return 'Turnaround time cannot be above 120';
-  return null;
-}
-
-export function validateNpsScore(value: unknown): string | null {
-  if (value === undefined || value === null || value === '') {
-    return null;
-  }
-  if (typeof value !== 'number' || Number.isNaN(value)) return 'Net promoter score must be a number';
-  if (value < -100) return 'Net promoter score cannot be below -100';
-  if (value > 100) return 'Net promoter score cannot be above 100';
-  return null;
-}
-
-export function validateVerified(value: unknown): string | null {
-  if (value === undefined || value === null || value === '') {
-    return null;
-  }
-  if (typeof value !== 'boolean') return 'Verified must be yes or no';
   return null;
 }
 
@@ -202,17 +203,17 @@ export const validators: Record<string, Validator> = {
   priority: validatePriority,
   owner: validateOwner,
   createdOn: validateCreatedOn,
+  waitTimeMin: validateWaitTimeMin,
+  channel: validateChannel,
+  serviceType: validateServiceType,
+  vehicleType: validateVehicleType,
   longitude: validateLongitude,
   totalInr: validateTotalInr,
   utilizationPct: validateUtilizationPct,
   serviceDate: validateServiceDate,
   urgent: validateUrgent,
-  vehicleType: validateVehicleType,
+  category: validateCategory,
   contactEmail: validateContactEmail,
-  model: validateModel,
-  turnaroundHrs: validateTurnaroundHrs,
-  npsScore: validateNpsScore,
-  verified: validateVerified,
   notes: validateNotes,
 };
 

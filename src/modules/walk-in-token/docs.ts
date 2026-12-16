@@ -53,32 +53,60 @@ export const docs: FieldDoc[] = [
     example: '2024-12-04'
   },
   {
+    key: 'waitTimeMin',
+    label: 'Wait time',
+    type: 'number',
+    description: 'Wait time recorded for the walk-in token. Measured in min.',
+    example: '112'
+  },
+  {
+    key: 'channel',
+    label: 'Channel',
+    type: 'enum',
+    description: 'Channel recorded for the walk-in token. One of Walk-in, Phone, Mobile app, Website, Partner.',
+    example: 'Walk-in'
+  },
+  {
+    key: 'serviceType',
+    label: 'Service type',
+    type: 'enum',
+    description: 'Service type recorded for the walk-in token. One of Periodic, Repair, Accident, Warranty, Custom.',
+    example: 'Custom'
+  },
+  {
+    key: 'vehicleType',
+    label: 'Vehicle type',
+    type: 'enum',
+    description: 'Vehicle type recorded for the walk-in token. One of Bicycle, Scooter, Motorcycle, E-bike, E-scooter.',
+    example: 'E-bike'
+  },
+  {
     key: 'longitude',
     label: 'Longitude',
     type: 'number',
     description: 'Longitude recorded for the walk-in token. Measured in deg.',
-    example: '81.5004'
+    example: '79.4394'
   },
   {
     key: 'totalInr',
     label: 'Total amount',
     type: 'money',
     description: 'Total amount recorded for the walk-in token.',
-    example: '23617'
+    example: '114939'
   },
   {
     key: 'utilizationPct',
     label: 'Bay utilization',
     type: 'percent',
     description: 'Bay utilization recorded for the walk-in token.',
-    example: '95'
+    example: '94.7'
   },
   {
     key: 'serviceDate',
     label: 'Service date',
     type: 'date',
     description: 'Service date recorded for the walk-in token.',
-    example: '2026-05-15'
+    example: '2026-03-23'
   },
   {
     key: 'urgent',
@@ -88,46 +116,18 @@ export const docs: FieldDoc[] = [
     example: 'false'
   },
   {
-    key: 'vehicleType',
-    label: 'Vehicle type',
+    key: 'category',
+    label: 'Category',
     type: 'enum',
-    description: 'Vehicle type recorded for the walk-in token. One of Bicycle, Scooter, Motorcycle, E-bike, E-scooter.',
-    example: 'E-scooter'
+    description: 'Category recorded for the walk-in token. One of Standard, Premium, Fleet, Community.',
+    example: 'Standard'
   },
   {
     key: 'contactEmail',
     label: 'Contact email',
     type: 'email',
     description: 'Contact email recorded for the walk-in token.',
-    example: 'vikram.chauhan@torqueworks-partners.in'
-  },
-  {
-    key: 'model',
-    label: 'Model',
-    type: 'text',
-    description: 'Model recorded for the walk-in token.',
-    example: 'Volt S1'
-  },
-  {
-    key: 'turnaroundHrs',
-    label: 'Turnaround time',
-    type: 'number',
-    description: 'Turnaround time recorded for the walk-in token. Measured in h.',
-    example: '103.2'
-  },
-  {
-    key: 'npsScore',
-    label: 'Net promoter score',
-    type: 'number',
-    description: 'Net promoter score recorded for the walk-in token.',
-    example: '-63'
-  },
-  {
-    key: 'verified',
-    label: 'Verified',
-    type: 'bool',
-    description: 'Verified recorded for the walk-in token.',
-    example: 'true'
+    example: 'nisha.pillai@torqueworks-partners.in'
   },
   {
     key: 'notes',

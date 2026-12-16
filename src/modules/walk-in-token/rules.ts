@@ -22,6 +22,17 @@ export const rulePriority: Rule<WalkInTokenRecord> = {
   }
 };
 
+export const ruleWaitTimeMin: Rule<WalkInTokenRecord> = {
+  key: 'waitTimeMin',
+  label: 'Wait time near upper limit',
+  severity: 'info',
+  test(row) {
+    const v = row.waitTimeMin;
+    if (typeof v !== 'number') return null;
+    return v > 221 ? 'Wait time is ' + v + ', above the watch level of 221.' : null;
+  }
+};
+
 export const ruleUtilizationPct: Rule<WalkInTokenRecord> = {
   key: 'utilizationPct',
   label: 'Bay utilization is very high',
@@ -33,30 +44,9 @@ export const ruleUtilizationPct: Rule<WalkInTokenRecord> = {
   }
 };
 
-export const ruleTurnaroundHrs: Rule<WalkInTokenRecord> = {
-  key: 'turnaroundHrs',
-  label: 'Turnaround time near upper limit',
-  severity: 'info',
-  test(row) {
-    const v = row.turnaroundHrs;
-    if (typeof v !== 'number') return null;
-    return v > 110.5 ? 'Turnaround time is ' + v + ', above the watch level of 110.5.' : null;
-  }
-};
-
-export const ruleVerified: Rule<WalkInTokenRecord> = {
-  key: 'verified',
-  label: 'Not verified',
-  severity: 'info',
-  test(row) {
-    return row.verified === false ? 'This record has not been verified yet.' : null;
-  }
-};
-
 export const rules: Rule<WalkInTokenRecord>[] = [
   ruleStatus,
   rulePriority,
+  ruleWaitTimeMin,
   ruleUtilizationPct,
-  ruleTurnaroundHrs,
-  ruleVerified,
 ];

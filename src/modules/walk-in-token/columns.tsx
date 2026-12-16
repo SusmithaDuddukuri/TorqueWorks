@@ -118,12 +118,78 @@ export const colCreatedOn: Column<WalkInTokenRecord> = {
   }
 };
 
+export const colWaitTimeMin: Column<WalkInTokenRecord> = {
+  key: 'waitTimeMin',
+  header: 'Wait time (min)',
+  sortable: true,
+  align: 'right',
+  defaultVisible: true,
+  render(row) {
+    return fmt.formatWaitTimeMin(row);
+  },
+  sortValue(row) {
+    const v = row.waitTimeMin;
+    return typeof v === 'number' && !Number.isNaN(v) ? v : 0;
+  },
+  csvValue(row) {
+    return String(row.waitTimeMin ?? '');
+  }
+};
+
+export const colChannel: Column<WalkInTokenRecord> = {
+  key: 'channel',
+  header: 'Channel',
+  sortable: true,
+  defaultVisible: true,
+  render(row) {
+    return <Badge value={String(row.channel ?? '-')} />;
+  },
+  sortValue(row) {
+    return String(row.channel ?? '').toLowerCase();
+  },
+  csvValue(row) {
+    return String(row.channel ?? '');
+  }
+};
+
+export const colServiceType: Column<WalkInTokenRecord> = {
+  key: 'serviceType',
+  header: 'Service type',
+  sortable: true,
+  defaultVisible: true,
+  render(row) {
+    return <Badge value={String(row.serviceType ?? '-')} />;
+  },
+  sortValue(row) {
+    return String(row.serviceType ?? '').toLowerCase();
+  },
+  csvValue(row) {
+    return String(row.serviceType ?? '');
+  }
+};
+
+export const colVehicleType: Column<WalkInTokenRecord> = {
+  key: 'vehicleType',
+  header: 'Vehicle type',
+  sortable: true,
+  defaultVisible: false,
+  render(row) {
+    return <Badge value={String(row.vehicleType ?? '-')} />;
+  },
+  sortValue(row) {
+    return String(row.vehicleType ?? '').toLowerCase();
+  },
+  csvValue(row) {
+    return String(row.vehicleType ?? '');
+  }
+};
+
 export const colLongitude: Column<WalkInTokenRecord> = {
   key: 'longitude',
   header: 'Longitude (deg)',
   sortable: true,
   align: 'right',
-  defaultVisible: true,
+  defaultVisible: false,
   render(row) {
     return fmt.formatLongitude(row);
   },
@@ -141,7 +207,7 @@ export const colTotalInr: Column<WalkInTokenRecord> = {
   header: 'Total amount',
   sortable: true,
   align: 'right',
-  defaultVisible: true,
+  defaultVisible: false,
   render(row) {
     return fmt.formatTotalInr(row);
   },
@@ -159,7 +225,7 @@ export const colUtilizationPct: Column<WalkInTokenRecord> = {
   header: 'Bay utilization (%)',
   sortable: true,
   align: 'right',
-  defaultVisible: true,
+  defaultVisible: false,
   render(row) {
     return fmt.formatUtilizationPct(row);
   },
@@ -204,19 +270,19 @@ export const colUrgent: Column<WalkInTokenRecord> = {
   }
 };
 
-export const colVehicleType: Column<WalkInTokenRecord> = {
-  key: 'vehicleType',
-  header: 'Vehicle type',
+export const colCategory: Column<WalkInTokenRecord> = {
+  key: 'category',
+  header: 'Category',
   sortable: true,
   defaultVisible: false,
   render(row) {
-    return <Badge value={String(row.vehicleType ?? '-')} />;
+    return <Badge value={String(row.category ?? '-')} />;
   },
   sortValue(row) {
-    return String(row.vehicleType ?? '').toLowerCase();
+    return String(row.category ?? '').toLowerCase();
   },
   csvValue(row) {
-    return String(row.vehicleType ?? '');
+    return String(row.category ?? '');
   }
 };
 
@@ -233,74 +299,6 @@ export const colContactEmail: Column<WalkInTokenRecord> = {
   },
   csvValue(row) {
     return String(row.contactEmail ?? '');
-  }
-};
-
-export const colModel: Column<WalkInTokenRecord> = {
-  key: 'model',
-  header: 'Model',
-  sortable: true,
-  defaultVisible: false,
-  render(row) {
-    return fmt.formatModel(row);
-  },
-  sortValue(row) {
-    return String(row.model ?? '').toLowerCase();
-  },
-  csvValue(row) {
-    return String(row.model ?? '');
-  }
-};
-
-export const colTurnaroundHrs: Column<WalkInTokenRecord> = {
-  key: 'turnaroundHrs',
-  header: 'Turnaround time (h)',
-  sortable: true,
-  align: 'right',
-  defaultVisible: false,
-  render(row) {
-    return fmt.formatTurnaroundHrs(row);
-  },
-  sortValue(row) {
-    const v = row.turnaroundHrs;
-    return typeof v === 'number' && !Number.isNaN(v) ? v : 0;
-  },
-  csvValue(row) {
-    return String(row.turnaroundHrs ?? '');
-  }
-};
-
-export const colNpsScore: Column<WalkInTokenRecord> = {
-  key: 'npsScore',
-  header: 'Net promoter score',
-  sortable: true,
-  align: 'right',
-  defaultVisible: false,
-  render(row) {
-    return fmt.formatNpsScore(row);
-  },
-  sortValue(row) {
-    const v = row.npsScore;
-    return typeof v === 'number' && !Number.isNaN(v) ? v : 0;
-  },
-  csvValue(row) {
-    return String(row.npsScore ?? '');
-  }
-};
-
-export const colVerified: Column<WalkInTokenRecord> = {
-  key: 'verified',
-  header: 'Verified',
-  sortable: true,
-  defaultVisible: false,
-  render(row) {
-    return <Badge value={fmt.formatVerified(row)} tone={row.verified ? 'good' : 'neutral'} />;
-  },
-  sortValue(row) {
-    return row.verified ? 1 : 0;
-  },
-  csvValue(row) {
-    return String(row.verified ?? '');
   }
 };
 
@@ -328,16 +326,16 @@ export const columns: Column<WalkInTokenRecord>[] = [
   colPriority,
   colOwner,
   colCreatedOn,
+  colWaitTimeMin,
+  colChannel,
+  colServiceType,
+  colVehicleType,
   colLongitude,
   colTotalInr,
   colUtilizationPct,
   colServiceDate,
   colUrgent,
-  colVehicleType,
+  colCategory,
   colContactEmail,
-  colModel,
-  colTurnaroundHrs,
-  colNpsScore,
-  colVerified,
   colNotes,
 ];

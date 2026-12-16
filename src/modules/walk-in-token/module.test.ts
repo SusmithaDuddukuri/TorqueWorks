@@ -101,6 +101,42 @@ describe('Walk-in Token module', () => {
     expect(field.toValue(String(sample.createdOn))).toBe(sample.createdOn);
   });
 
+  it('waitTimeMin: validates, formats and round-trips', () => {
+    expect(check.validateWaitTimeMin(sample.waitTimeMin)).toBeNull();
+    expect(check.validateWaitTimeMin('abc')).not.toBeNull();
+    expect(check.validateWaitTimeMin('')).toBeNull();
+    expect(fmt.formatWaitTimeMin(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'waitTimeMin')!;
+    expect(field.toValue(String(sample.waitTimeMin))).toBe(sample.waitTimeMin);
+  });
+
+  it('channel: validates, formats and round-trips', () => {
+    expect(check.validateChannel(sample.channel)).toBeNull();
+    expect(check.validateChannel('zzz-not-an-option')).not.toBeNull();
+    expect(check.validateChannel('')).not.toBeNull();
+    expect(fmt.formatChannel(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'channel')!;
+    expect(field.toValue(String(sample.channel))).toBe(sample.channel);
+  });
+
+  it('serviceType: validates, formats and round-trips', () => {
+    expect(check.validateServiceType(sample.serviceType)).toBeNull();
+    expect(check.validateServiceType('zzz-not-an-option')).not.toBeNull();
+    expect(check.validateServiceType('')).not.toBeNull();
+    expect(fmt.formatServiceType(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'serviceType')!;
+    expect(field.toValue(String(sample.serviceType))).toBe(sample.serviceType);
+  });
+
+  it('vehicleType: validates, formats and round-trips', () => {
+    expect(check.validateVehicleType(sample.vehicleType)).toBeNull();
+    expect(check.validateVehicleType('zzz-not-an-option')).not.toBeNull();
+    expect(check.validateVehicleType('')).not.toBeNull();
+    expect(fmt.formatVehicleType(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'vehicleType')!;
+    expect(field.toValue(String(sample.vehicleType))).toBe(sample.vehicleType);
+  });
+
   it('longitude: validates, formats and round-trips', () => {
     expect(check.validateLongitude(sample.longitude)).toBeNull();
     expect(check.validateLongitude('abc')).not.toBeNull();
@@ -146,13 +182,13 @@ describe('Walk-in Token module', () => {
     expect(field.toValue(sample.urgent ?? false)).toBe(sample.urgent);
   });
 
-  it('vehicleType: validates, formats and round-trips', () => {
-    expect(check.validateVehicleType(sample.vehicleType)).toBeNull();
-    expect(check.validateVehicleType('zzz-not-an-option')).not.toBeNull();
-    expect(check.validateVehicleType('')).not.toBeNull();
-    expect(fmt.formatVehicleType(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'vehicleType')!;
-    expect(field.toValue(String(sample.vehicleType))).toBe(sample.vehicleType);
+  it('category: validates, formats and round-trips', () => {
+    expect(check.validateCategory(sample.category)).toBeNull();
+    expect(check.validateCategory('zzz-not-an-option')).not.toBeNull();
+    expect(check.validateCategory('')).not.toBeNull();
+    expect(fmt.formatCategory(sample).length).toBeGreaterThan(0);
+    const field = formFields.find((x) => x.key === 'category')!;
+    expect(field.toValue(String(sample.category))).toBe(sample.category);
   });
 
   it('contactEmail: validates, formats and round-trips', () => {
@@ -162,42 +198,6 @@ describe('Walk-in Token module', () => {
     expect(fmt.formatContactEmail(sample).length).toBeGreaterThan(0);
     const field = formFields.find((x) => x.key === 'contactEmail')!;
     expect(field.toValue(String(sample.contactEmail))).toBe(sample.contactEmail);
-  });
-
-  it('model: validates, formats and round-trips', () => {
-    expect(check.validateModel(sample.model)).toBeNull();
-    expect(check.validateModel(12345)).not.toBeNull();
-    expect(check.validateModel('')).toBeNull();
-    expect(fmt.formatModel(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'model')!;
-    expect(field.toValue(String(sample.model))).toBe(sample.model);
-  });
-
-  it('turnaroundHrs: validates, formats and round-trips', () => {
-    expect(check.validateTurnaroundHrs(sample.turnaroundHrs)).toBeNull();
-    expect(check.validateTurnaroundHrs('abc')).not.toBeNull();
-    expect(check.validateTurnaroundHrs('')).toBeNull();
-    expect(fmt.formatTurnaroundHrs(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'turnaroundHrs')!;
-    expect(field.toValue(String(sample.turnaroundHrs))).toBe(sample.turnaroundHrs);
-  });
-
-  it('npsScore: validates, formats and round-trips', () => {
-    expect(check.validateNpsScore(sample.npsScore)).toBeNull();
-    expect(check.validateNpsScore('abc')).not.toBeNull();
-    expect(check.validateNpsScore('')).toBeNull();
-    expect(fmt.formatNpsScore(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'npsScore')!;
-    expect(field.toValue(String(sample.npsScore))).toBe(sample.npsScore);
-  });
-
-  it('verified: validates, formats and round-trips', () => {
-    expect(check.validateVerified(sample.verified)).toBeNull();
-    expect(check.validateVerified('maybe')).not.toBeNull();
-    expect(check.validateVerified('')).toBeNull();
-    expect(fmt.formatVerified(sample).length).toBeGreaterThan(0);
-    const field = formFields.find((x) => x.key === 'verified')!;
-    expect(field.toValue(sample.verified ?? false)).toBe(sample.verified);
   });
 
   it('notes: validates, formats and round-trips', () => {

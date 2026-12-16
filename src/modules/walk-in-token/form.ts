@@ -111,6 +111,71 @@ export const fieldCreatedOn: FormFieldDef = {
   }
 };
 
+export const fieldWaitTimeMin: FormFieldDef = {
+  key: 'waitTimeMin',
+  label: 'Wait time',
+  type: 'number',
+  required: false,
+  placeholder: 'e.g. 120',
+  help: 'Wait time recorded for the walk-in token. Measured in min. Allowed range 0 to 240.',
+  min: 0,
+  max: 240,
+  step: 1,
+  initial: () => '',
+  toValue(raw) {
+    if (typeof raw !== 'string' || raw.trim() === '') return undefined;
+    return Number(raw);
+  }
+};
+
+export const fieldChannel: FormFieldDef = {
+  key: 'channel',
+  label: 'Channel',
+  type: 'enum',
+  options: ['Walk-in', 'Phone', 'Mobile app', 'Website', 'Partner'],
+  required: true,
+  placeholder: 'Enter channel',
+  help: 'Channel recorded for the walk-in token. Options: Walk-in, Phone, Mobile app, Website, Partner.',
+  initial: () => 'Walk-in',
+  toValue(raw) {
+    if (typeof raw !== 'string') return undefined;
+    const trimmed = raw.trim();
+    return trimmed === '' ? undefined : trimmed;
+  }
+};
+
+export const fieldServiceType: FormFieldDef = {
+  key: 'serviceType',
+  label: 'Service type',
+  type: 'enum',
+  options: ['Periodic', 'Repair', 'Accident', 'Warranty', 'Custom'],
+  required: true,
+  placeholder: 'Enter service type',
+  help: 'Service type recorded for the walk-in token. Options: Periodic, Repair, Accident, Warranty, Custom.',
+  initial: () => 'Periodic',
+  toValue(raw) {
+    if (typeof raw !== 'string') return undefined;
+    const trimmed = raw.trim();
+    return trimmed === '' ? undefined : trimmed;
+  }
+};
+
+export const fieldVehicleType: FormFieldDef = {
+  key: 'vehicleType',
+  label: 'Vehicle type',
+  type: 'enum',
+  options: ['Bicycle', 'Scooter', 'Motorcycle', 'E-bike', 'E-scooter'],
+  required: true,
+  placeholder: 'Enter vehicle type',
+  help: 'Vehicle type recorded for the walk-in token. Options: Bicycle, Scooter, Motorcycle, E-bike, E-scooter.',
+  initial: () => 'Bicycle',
+  toValue(raw) {
+    if (typeof raw !== 'string') return undefined;
+    const trimmed = raw.trim();
+    return trimmed === '' ? undefined : trimmed;
+  }
+};
+
 export const fieldLongitude: FormFieldDef = {
   key: 'longitude',
   label: 'Longitude',
@@ -190,15 +255,15 @@ export const fieldUrgent: FormFieldDef = {
   }
 };
 
-export const fieldVehicleType: FormFieldDef = {
-  key: 'vehicleType',
-  label: 'Vehicle type',
+export const fieldCategory: FormFieldDef = {
+  key: 'category',
+  label: 'Category',
   type: 'enum',
-  options: ['Bicycle', 'Scooter', 'Motorcycle', 'E-bike', 'E-scooter'],
+  options: ['Standard', 'Premium', 'Fleet', 'Community'],
   required: true,
-  placeholder: 'Enter vehicle type',
-  help: 'Vehicle type recorded for the walk-in token. Options: Bicycle, Scooter, Motorcycle, E-bike, E-scooter.',
-  initial: () => 'Bicycle',
+  placeholder: 'Enter category',
+  help: 'Category recorded for the walk-in token. Options: Standard, Premium, Fleet, Community.',
+  initial: () => 'Standard',
   toValue(raw) {
     if (typeof raw !== 'string') return undefined;
     const trimmed = raw.trim();
@@ -218,68 +283,6 @@ export const fieldContactEmail: FormFieldDef = {
     if (typeof raw !== 'string') return undefined;
     const trimmed = raw.trim();
     return trimmed === '' ? undefined : trimmed;
-  }
-};
-
-export const fieldModel: FormFieldDef = {
-  key: 'model',
-  label: 'Model',
-  type: 'text',
-  required: false,
-  placeholder: 'Enter model',
-  help: 'Model recorded for the walk-in token.',
-  initial: () => '',
-  toValue(raw) {
-    if (typeof raw !== 'string') return undefined;
-    const trimmed = raw.trim();
-    return trimmed === '' ? undefined : trimmed;
-  }
-};
-
-export const fieldTurnaroundHrs: FormFieldDef = {
-  key: 'turnaroundHrs',
-  label: 'Turnaround time',
-  type: 'number',
-  required: false,
-  placeholder: 'e.g. 61',
-  help: 'Turnaround time recorded for the walk-in token. Measured in h. Allowed range 1 to 120.',
-  min: 1,
-  max: 120,
-  step: 0.1,
-  initial: () => '',
-  toValue(raw) {
-    if (typeof raw !== 'string' || raw.trim() === '') return undefined;
-    return Number(raw);
-  }
-};
-
-export const fieldNpsScore: FormFieldDef = {
-  key: 'npsScore',
-  label: 'Net promoter score',
-  type: 'number',
-  required: false,
-  placeholder: 'e.g. 0',
-  help: 'Net promoter score recorded for the walk-in token. Allowed range -100 to 100.',
-  min: -100,
-  max: 100,
-  step: 1,
-  initial: () => '',
-  toValue(raw) {
-    if (typeof raw !== 'string' || raw.trim() === '') return undefined;
-    return Number(raw);
-  }
-};
-
-export const fieldVerified: FormFieldDef = {
-  key: 'verified',
-  label: 'Verified',
-  type: 'bool',
-  required: false,
-  placeholder: 'Enter verified',
-  help: 'Verified recorded for the walk-in token.',
-  initial: () => false,
-  toValue(raw) {
-    return Boolean(raw);
   }
 };
 
@@ -306,16 +309,16 @@ export const formFields: FormFieldDef[] = [
   fieldPriority,
   fieldOwner,
   fieldCreatedOn,
+  fieldWaitTimeMin,
+  fieldChannel,
+  fieldServiceType,
+  fieldVehicleType,
   fieldLongitude,
   fieldTotalInr,
   fieldUtilizationPct,
   fieldServiceDate,
   fieldUrgent,
-  fieldVehicleType,
+  fieldCategory,
   fieldContactEmail,
-  fieldModel,
-  fieldTurnaroundHrs,
-  fieldNpsScore,
-  fieldVerified,
   fieldNotes,
 ];
