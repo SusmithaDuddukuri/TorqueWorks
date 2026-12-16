@@ -53,32 +53,25 @@ export const docs: FieldDoc[] = [
     example: '2023-03-01'
   },
   {
-    key: 'waitTimeMin',
-    label: 'Wait time',
+    key: 'distanceKm',
+    label: 'Distance',
     type: 'number',
-    description: 'Wait time recorded for the pickup route. Measured in min.',
-    example: '62'
+    description: 'Distance recorded for the pickup route. Measured in km.',
+    example: '21.6'
   },
   {
-    key: 'totalInr',
-    label: 'Total amount',
-    type: 'money',
-    description: 'Total amount recorded for the pickup route.',
-    example: '16824'
+    key: 'city',
+    label: 'City',
+    type: 'text',
+    description: 'City recorded for the pickup route.',
+    example: 'Bengaluru'
   },
   {
-    key: 'scorePct',
-    label: 'Audit score',
-    type: 'percent',
-    description: 'Audit score recorded for the pickup route.',
-    example: '91.5'
-  },
-  {
-    key: 'nextServiceDue',
-    label: 'Next service due',
-    type: 'date',
-    description: 'Next service due recorded for the pickup route.',
-    example: '2027-11-21'
+    key: 'pincode',
+    label: 'PIN code',
+    type: 'text',
+    description: 'PIN code recorded for the pickup route.',
+    example: '178170'
   },
   {
     key: 'pickupRequired',
@@ -88,52 +81,59 @@ export const docs: FieldDoc[] = [
     example: 'false'
   },
   {
+    key: 'waitTimeMin',
+    label: 'Wait time',
+    type: 'number',
+    description: 'Wait time recorded for the pickup route. Measured in min.',
+    example: '219'
+  },
+  {
+    key: 'totalInr',
+    label: 'Total amount',
+    type: 'money',
+    description: 'Total amount recorded for the pickup route.',
+    example: '53809'
+  },
+  {
+    key: 'scorePct',
+    label: 'Audit score',
+    type: 'percent',
+    description: 'Audit score recorded for the pickup route.',
+    example: '51.7'
+  },
+  {
+    key: 'nextServiceDue',
+    label: 'Next service due',
+    type: 'date',
+    description: 'Next service due recorded for the pickup route.',
+    example: '2026-11-05'
+  },
+  {
+    key: 'urgent',
+    label: 'Urgent',
+    type: 'bool',
+    description: 'Urgent recorded for the pickup route.',
+    example: 'false'
+  },
+  {
     key: 'bayType',
     label: 'Bay type',
     type: 'enum',
     description: 'Bay type recorded for the pickup route. One of Quick service, General repair, Electrical, Tyre and wheel, Body and paint.',
-    example: 'Quick service'
+    example: 'Electrical'
   },
   {
     key: 'contactEmail',
     label: 'Contact email',
     type: 'email',
     description: 'Contact email recorded for the pickup route.',
-    example: 'diya.nair@torqueworks-partners.in'
-  },
-  {
-    key: 'pincode',
-    label: 'PIN code',
-    type: 'text',
-    description: 'PIN code recorded for the pickup route.',
-    example: '344406'
-  },
-  {
-    key: 'serviceDate',
-    label: 'Service date',
-    type: 'date',
-    description: 'Service date recorded for the pickup route.',
-    example: '2026-02-16'
-  },
-  {
-    key: 'contactPerson',
-    label: 'Contact person',
-    type: 'text',
-    description: 'Contact person recorded for the pickup route.',
-    example: 'Arjun Singh'
-  },
-  {
-    key: 'openIssues',
-    label: 'Open issues',
-    type: 'number',
-    description: 'Open issues recorded for the pickup route.',
-    example: '37'
+    example: 'arjun.singh@torqueworks-partners.in'
   },
   {
     key: 'notes',
     label: 'Notes',
     type: 'longtext',
     description: 'Free-form remarks about the pickup route.',
-    example: 'Flagged by the quality team for a repeat check.'
+    example: 'Mechanic recommended replacing tyres within a month.'
   },
 ];

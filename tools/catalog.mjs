@@ -149,6 +149,9 @@ export const MUST = {
   'brake-service': ['labourHours', 'partsCostInr', 'vehicleType'],
   vehicle: ['registrationNo', 'vehicleType', 'odometerKm', 'brand', 'insuranceExpiry'],
   'service-bay': ['bayCount', 'utilizationPct', 'bayType', 'waitTimeMin']
+  'mobile-service-van': ['distanceKm', 'homeService', 'pickupRequired', 'vehicleType']
+  'pickup-route': ['distanceKm', 'city', 'pincode', 'pickupRequired']
+  'franchise-partner': ['setupCostInr', 'headcount', 'ownership', 'city']
 };
 
 export const CITIES = ['Mumbai', 'Delhi', 'Bengaluru', 'Hyderabad', 'Chennai', 'Pune', 'Kolkata', 'Ahmedabad', 'Jaipur', 'Kochi', 'Lucknow', 'Indore', 'Nagpur', 'Chandigarh', 'Surat', 'Bhopal', 'Visakhapatnam', 'Coimbatore', 'Guwahati', 'Bhubaneswar'];

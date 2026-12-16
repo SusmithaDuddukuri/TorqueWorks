@@ -14,8 +14,8 @@ export function searchText(row: MobileServiceVanRecord): string {
     row.region,
     row.priority,
     row.owner,
+    row.vehicleType,
     row.channel,
     row.contactEmail,
-    row.pincode,
   ].join(' ');
 }

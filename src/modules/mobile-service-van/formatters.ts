@@ -45,6 +45,30 @@ export function formatCreatedOn(row: MobileServiceVanRecord): string {
   return fmtDate(value);
 }
 
+export function formatDistanceKm(row: MobileServiceVanRecord): string {
+  const value = row.distanceKm;
+  if (typeof value !== 'number' || Number.isNaN(value)) return '-';
+  return fmtNumber(value, 1) + ' km';
+}
+
+export function formatHomeService(row: MobileServiceVanRecord): string {
+  const value = row.homeService;
+  if (typeof value !== 'boolean') return '-';
+  return value ? 'Yes' : 'No';
+}
+
+export function formatPickupRequired(row: MobileServiceVanRecord): string {
+  const value = row.pickupRequired;
+  if (typeof value !== 'boolean') return '-';
+  return value ? 'Yes' : 'No';
+}
+
+export function formatVehicleType(row: MobileServiceVanRecord): string {
+  const value = row.vehicleType;
+  if (!value) return '-';
+  return String(value);
+}
+
 export function formatBayCount(row: MobileServiceVanRecord): string {
   const value = row.bayCount;
   if (typeof value !== 'number' || Number.isNaN(value)) return '-';
@@ -69,8 +93,8 @@ export function formatServiceDate(row: MobileServiceVanRecord): string {
   return fmtDate(value);
 }
 
-export function formatHomeService(row: MobileServiceVanRecord): string {
-  const value = row.homeService;
+export function formatVerified(row: MobileServiceVanRecord): string {
+  const value = row.verified;
   if (typeof value !== 'boolean') return '-';
   return value ? 'Yes' : 'No';
 }
@@ -87,30 +111,6 @@ export function formatContactEmail(row: MobileServiceVanRecord): string {
   return String(value);
 }
 
-export function formatPincode(row: MobileServiceVanRecord): string {
-  const value = row.pincode;
-  if (!value) return '-';
-  return String(value);
-}
-
-export function formatPickupRequired(row: MobileServiceVanRecord): string {
-  const value = row.pickupRequired;
-  if (typeof value !== 'boolean') return '-';
-  return value ? 'Yes' : 'No';
-}
-
-export function formatNpsScore(row: MobileServiceVanRecord): string {
-  const value = row.npsScore;
-  if (typeof value !== 'number' || Number.isNaN(value)) return '-';
-  return fmtNumber(value, 0);
-}
-
-export function formatWaitTimeMin(row: MobileServiceVanRecord): string {
-  const value = row.waitTimeMin;
-  if (typeof value !== 'number' || Number.isNaN(value)) return '-';
-  return fmtNumber(value, 0) + ' min';
-}
-
 export function formatNotes(row: MobileServiceVanRecord): string {
   const value = row.notes;
   if (!value) return '-';
@@ -125,16 +125,16 @@ export const formatters: Record<string, (row: MobileServiceVanRecord) => string>
   priority: formatPriority,
   owner: formatOwner,
   createdOn: formatCreatedOn,
+  distanceKm: formatDistanceKm,
+  homeService: formatHomeService,
+  pickupRequired: formatPickupRequired,
+  vehicleType: formatVehicleType,
   bayCount: formatBayCount,
   totalInr: formatTotalInr,
   repeatVisitPct: formatRepeatVisitPct,
   serviceDate: formatServiceDate,
-  homeService: formatHomeService,
+  verified: formatVerified,
   channel: formatChannel,
   contactEmail: formatContactEmail,
-  pincode: formatPincode,
-  pickupRequired: formatPickupRequired,
-  npsScore: formatNpsScore,
-  waitTimeMin: formatWaitTimeMin,
   notes: formatNotes,
 };

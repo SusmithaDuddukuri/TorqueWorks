@@ -87,6 +87,82 @@ export const metricCreatedOn: Metric<PickupRouteRecord> = {
   }
 };
 
+function valuesDistanceKm(rows: PickupRouteRecord[]): number[] {
+  return rows.map((r) => r.distanceKm).filter((v): v is number => typeof v === 'number' && !Number.isNaN(v));
+}
+
+export const metricDistanceKm: Metric<PickupRouteRecord> = {
+  key: 'distanceKm',
+  label: 'Distance distribution',
+  compute(rows) {
+    return { kind: 'histogram', data: histogram(valuesDistanceKm(rows), 8) };
+  }
+};
+
+export const metricDistanceKmStats: Metric<PickupRouteRecord> = {
+  key: 'distanceKmStats',
+  label: 'Distance summary',
+  compute(rows) {
+    const list = valuesDistanceKm(rows);
+    const fmt = (v: number) => fmtNumber(v, 1);
+    if (!list.length) return { kind: 'stats', stats: [{ label: 'Records', value: '0' }] };
+    const sum = list.reduce((a, b) => a + b, 0);
+    return {
+      kind: 'stats',
+      stats: [
+        { label: 'Minimum', value: fmt(Math.min(...list)) },
+        { label: 'Maximum', value: fmt(Math.max(...list)) },
+        { label: 'Average', value: fmt(sum / list.length) },
+        { label: 'Median', value: fmt(median(list)) },
+        { label: '90th percentile', value: fmt(percentile(list, 90)) },
+        { label: 'Total', value: fmt(sum) }
+      ]
+    };
+  }
+};
+
+export const metricCity: Metric<PickupRouteRecord> = {
+  key: 'city',
+  label: 'City completeness',
+  compute(rows) {
+    const filled = rows.filter((r) => String(r.city ?? '').trim() !== '');
+    const unique = new Set(filled.map((r) => String(r.city)));
+    return {
+      kind: 'stats',
+      stats: [
+        { label: 'Filled', value: String(filled.length) },
+        { label: 'Empty', value: String(rows.length - filled.length) },
+        { label: 'Distinct', value: String(unique.size) }
+      ]
+    };
+  }
+};
+
+export const metricPincode: Metric<PickupRouteRecord> = {
+  key: 'pincode',
+  label: 'PIN code completeness',
+  compute(rows) {
+    const filled = rows.filter((r) => String(r.pincode ?? '').trim() !== '');
+    const unique = new Set(filled.map((r) => String(r.pincode)));
+    return {
+      kind: 'stats',
+      stats: [
+        { label: 'Filled', value: String(filled.length) },
+        { label: 'Empty', value: String(rows.length - filled.length) },
+        { label: 'Distinct', value: String(unique.size) }
+      ]
+    };
+  }
+};
+
+export const metricPickupRequired: Metric<PickupRouteRecord> = {
+  key: 'pickupRequired',
+  label: 'Pickup required: yes vs no',
+  compute(rows) {
+    return { kind: 'distribution', data: countBy(rows, (r) => (r.pickupRequired ? 'Yes' : 'No')) };
+  }
+};
+
 function valuesWaitTimeMin(rows: PickupRouteRecord[]): number[] {
   return rows.map((r) => r.waitTimeMin).filter((v): v is number => typeof v === 'number' && !Number.isNaN(v));
 }
@@ -197,11 +273,11 @@ export const metricNextServiceDue: Metric<PickupRouteRecord> = {
   }
 };
 
-export const metricPickupRequired: Metric<PickupRouteRecord> = {
-  key: 'pickupRequired',
-  label: 'Pickup required: yes vs no',
+export const metricUrgent: Metric<PickupRouteRecord> = {
+  key: 'urgent',
+  label: 'Urgent: yes vs no',
   compute(rows) {
-    return { kind: 'distribution', data: countBy(rows, (r) => (r.pickupRequired ? 'Yes' : 'No')) };
+    return { kind: 'distribution', data: countBy(rows, (r) => (r.urgent ? 'Yes' : 'No')) };
   }
 };
 
@@ -225,82 +301,6 @@ export const metricContactEmail: Metric<PickupRouteRecord> = {
         { label: 'Filled', value: String(filled.length) },
         { label: 'Empty', value: String(rows.length - filled.length) },
         { label: 'Distinct', value: String(unique.size) }
-      ]
-    };
-  }
-};
-
-export const metricPincode: Metric<PickupRouteRecord> = {
-  key: 'pincode',
-  label: 'PIN code completeness',
-  compute(rows) {
-    const filled = rows.filter((r) => String(r.pincode ?? '').trim() !== '');
-    const unique = new Set(filled.map((r) => String(r.pincode)));
-    return {
-      kind: 'stats',
-      stats: [
-        { label: 'Filled', value: String(filled.length) },
-        { label: 'Empty', value: String(rows.length - filled.length) },
-        { label: 'Distinct', value: String(unique.size) }
-      ]
-    };
-  }
-};
-
-export const metricServiceDate: Metric<PickupRouteRecord> = {
-  key: 'serviceDate',
-  label: 'Service date by month',
-  compute(rows) {
-    return { kind: 'timeseries', data: byMonth(rows.map((r) => String(r.serviceDate ?? ''))) };
-  }
-};
-
-export const metricContactPerson: Metric<PickupRouteRecord> = {
-  key: 'contactPerson',
-  label: 'Contact person completeness',
-  compute(rows) {
-    const filled = rows.filter((r) => String(r.contactPerson ?? '').trim() !== '');
-    const unique = new Set(filled.map((r) => String(r.contactPerson)));
-    return {
-      kind: 'stats',
-      stats: [
-        { label: 'Filled', value: String(filled.length) },
-        { label: 'Empty', value: String(rows.length - filled.length) },
-        { label: 'Distinct', value: String(unique.size) }
-      ]
-    };
-  }
-};
-
-function valuesOpenIssues(rows: PickupRouteRecord[]): number[] {
-  return rows.map((r) => r.openIssues).filter((v): v is number => typeof v === 'number' && !Number.isNaN(v));
-}
-
-export const metricOpenIssues: Metric<PickupRouteRecord> = {
-  key: 'openIssues',
-  label: 'Open issues distribution',
-  compute(rows) {
-    return { kind: 'histogram', data: histogram(valuesOpenIssues(rows), 8) };
-  }
-};
-
-export const metricOpenIssuesStats: Metric<PickupRouteRecord> = {
-  key: 'openIssuesStats',
-  label: 'Open issues summary',
-  compute(rows) {
-    const list = valuesOpenIssues(rows);
-    const fmt = (v: number) => fmtNumber(v, 0);
-    if (!list.length) return { kind: 'stats', stats: [{ label: 'Records', value: '0' }] };
-    const sum = list.reduce((a, b) => a + b, 0);
-    return {
-      kind: 'stats',
-      stats: [
-        { label: 'Minimum', value: fmt(Math.min(...list)) },
-        { label: 'Maximum', value: fmt(Math.max(...list)) },
-        { label: 'Average', value: fmt(sum / list.length) },
-        { label: 'Median', value: fmt(median(list)) },
-        { label: '90th percentile', value: fmt(percentile(list, 90)) },
-        { label: 'Total', value: fmt(sum) }
       ]
     };
   }
@@ -331,6 +331,11 @@ export const metrics: Metric<PickupRouteRecord>[] = [
   metricPriority,
   metricOwner,
   metricCreatedOn,
+  metricDistanceKm,
+  metricDistanceKmStats,
+  metricCity,
+  metricPincode,
+  metricPickupRequired,
   metricWaitTimeMin,
   metricWaitTimeMinStats,
   metricTotalInr,
@@ -338,13 +343,8 @@ export const metrics: Metric<PickupRouteRecord>[] = [
   metricScorePct,
   metricScorePctStats,
   metricNextServiceDue,
-  metricPickupRequired,
+  metricUrgent,
   metricBayType,
   metricContactEmail,
-  metricPincode,
-  metricServiceDate,
-  metricContactPerson,
-  metricOpenIssues,
-  metricOpenIssuesStats,
   metricNotes,
 ];

@@ -22,6 +22,17 @@ export const rulePriority: Rule<PickupRouteRecord> = {
   }
 };
 
+export const ruleDistanceKm: Rule<PickupRouteRecord> = {
+  key: 'distanceKm',
+  label: 'Distance near upper limit',
+  severity: 'info',
+  test(row) {
+    const v = row.distanceKm;
+    if (typeof v !== 'number') return null;
+    return v > 73.7 ? 'Distance is ' + v + ', above the watch level of 73.7.' : null;
+  }
+};
+
 export const ruleWaitTimeMin: Rule<PickupRouteRecord> = {
   key: 'waitTimeMin',
   label: 'Wait time near upper limit',
@@ -59,22 +70,11 @@ export const ruleNextServiceDue: Rule<PickupRouteRecord> = {
   }
 };
 
-export const ruleOpenIssues: Rule<PickupRouteRecord> = {
-  key: 'openIssues',
-  label: 'Open issues near upper limit',
-  severity: 'info',
-  test(row) {
-    const v = row.openIssues;
-    if (typeof v !== 'number') return null;
-    return v > 37 ? 'Open issues is ' + v + ', above the watch level of 37.' : null;
-  }
-};
-
 export const rules: Rule<PickupRouteRecord>[] = [
   ruleStatus,
   rulePriority,
+  ruleDistanceKm,
   ruleWaitTimeMin,
   ruleScorePct,
   ruleNextServiceDue,
-  ruleOpenIssues,
 ];

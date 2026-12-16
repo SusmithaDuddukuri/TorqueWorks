@@ -118,12 +118,78 @@ export const colCreatedOn: Column<PickupRouteRecord> = {
   }
 };
 
+export const colDistanceKm: Column<PickupRouteRecord> = {
+  key: 'distanceKm',
+  header: 'Distance (km)',
+  sortable: true,
+  align: 'right',
+  defaultVisible: true,
+  render(row) {
+    return fmt.formatDistanceKm(row);
+  },
+  sortValue(row) {
+    const v = row.distanceKm;
+    return typeof v === 'number' && !Number.isNaN(v) ? v : 0;
+  },
+  csvValue(row) {
+    return String(row.distanceKm ?? '');
+  }
+};
+
+export const colCity: Column<PickupRouteRecord> = {
+  key: 'city',
+  header: 'City',
+  sortable: true,
+  defaultVisible: true,
+  render(row) {
+    return fmt.formatCity(row);
+  },
+  sortValue(row) {
+    return String(row.city ?? '').toLowerCase();
+  },
+  csvValue(row) {
+    return String(row.city ?? '');
+  }
+};
+
+export const colPincode: Column<PickupRouteRecord> = {
+  key: 'pincode',
+  header: 'PIN code',
+  sortable: true,
+  defaultVisible: true,
+  render(row) {
+    return fmt.formatPincode(row);
+  },
+  sortValue(row) {
+    return String(row.pincode ?? '').toLowerCase();
+  },
+  csvValue(row) {
+    return String(row.pincode ?? '');
+  }
+};
+
+export const colPickupRequired: Column<PickupRouteRecord> = {
+  key: 'pickupRequired',
+  header: 'Pickup required',
+  sortable: true,
+  defaultVisible: false,
+  render(row) {
+    return <Badge value={fmt.formatPickupRequired(row)} tone={row.pickupRequired ? 'good' : 'neutral'} />;
+  },
+  sortValue(row) {
+    return row.pickupRequired ? 1 : 0;
+  },
+  csvValue(row) {
+    return String(row.pickupRequired ?? '');
+  }
+};
+
 export const colWaitTimeMin: Column<PickupRouteRecord> = {
   key: 'waitTimeMin',
   header: 'Wait time (min)',
   sortable: true,
   align: 'right',
-  defaultVisible: true,
+  defaultVisible: false,
   render(row) {
     return fmt.formatWaitTimeMin(row);
   },
@@ -141,7 +207,7 @@ export const colTotalInr: Column<PickupRouteRecord> = {
   header: 'Total amount',
   sortable: true,
   align: 'right',
-  defaultVisible: true,
+  defaultVisible: false,
   render(row) {
     return fmt.formatTotalInr(row);
   },
@@ -159,7 +225,7 @@ export const colScorePct: Column<PickupRouteRecord> = {
   header: 'Audit score (%)',
   sortable: true,
   align: 'right',
-  defaultVisible: true,
+  defaultVisible: false,
   render(row) {
     return fmt.formatScorePct(row);
   },
@@ -188,19 +254,19 @@ export const colNextServiceDue: Column<PickupRouteRecord> = {
   }
 };
 
-export const colPickupRequired: Column<PickupRouteRecord> = {
-  key: 'pickupRequired',
-  header: 'Pickup required',
+export const colUrgent: Column<PickupRouteRecord> = {
+  key: 'urgent',
+  header: 'Urgent',
   sortable: true,
   defaultVisible: false,
   render(row) {
-    return <Badge value={fmt.formatPickupRequired(row)} tone={row.pickupRequired ? 'good' : 'neutral'} />;
+    return <Badge value={fmt.formatUrgent(row)} tone={row.urgent ? 'good' : 'neutral'} />;
   },
   sortValue(row) {
-    return row.pickupRequired ? 1 : 0;
+    return row.urgent ? 1 : 0;
   },
   csvValue(row) {
-    return String(row.pickupRequired ?? '');
+    return String(row.urgent ?? '');
   }
 };
 
@@ -236,72 +302,6 @@ export const colContactEmail: Column<PickupRouteRecord> = {
   }
 };
 
-export const colPincode: Column<PickupRouteRecord> = {
-  key: 'pincode',
-  header: 'PIN code',
-  sortable: true,
-  defaultVisible: false,
-  render(row) {
-    return fmt.formatPincode(row);
-  },
-  sortValue(row) {
-    return String(row.pincode ?? '').toLowerCase();
-  },
-  csvValue(row) {
-    return String(row.pincode ?? '');
-  }
-};
-
-export const colServiceDate: Column<PickupRouteRecord> = {
-  key: 'serviceDate',
-  header: 'Service date',
-  sortable: true,
-  defaultVisible: false,
-  render(row) {
-    return fmt.formatServiceDate(row);
-  },
-  sortValue(row) {
-    return String(row.serviceDate ?? '').toLowerCase();
-  },
-  csvValue(row) {
-    return String(row.serviceDate ?? '');
-  }
-};
-
-export const colContactPerson: Column<PickupRouteRecord> = {
-  key: 'contactPerson',
-  header: 'Contact person',
-  sortable: true,
-  defaultVisible: false,
-  render(row) {
-    return fmt.formatContactPerson(row);
-  },
-  sortValue(row) {
-    return String(row.contactPerson ?? '').toLowerCase();
-  },
-  csvValue(row) {
-    return String(row.contactPerson ?? '');
-  }
-};
-
-export const colOpenIssues: Column<PickupRouteRecord> = {
-  key: 'openIssues',
-  header: 'Open issues',
-  sortable: true,
-  align: 'right',
-  defaultVisible: false,
-  render(row) {
-    return fmt.formatOpenIssues(row);
-  },
-  sortValue(row) {
-    const v = row.openIssues;
-    return typeof v === 'number' && !Number.isNaN(v) ? v : 0;
-  },
-  csvValue(row) {
-    return String(row.openIssues ?? '');
-  }
-};
-
 export const colNotes: Column<PickupRouteRecord> = {
   key: 'notes',
   header: 'Notes',
@@ -326,16 +326,16 @@ export const columns: Column<PickupRouteRecord>[] = [
   colPriority,
   colOwner,
   colCreatedOn,
+  colDistanceKm,
+  colCity,
+  colPincode,
+  colPickupRequired,
   colWaitTimeMin,
   colTotalInr,
   colScorePct,
   colNextServiceDue,
-  colPickupRequired,
+  colUrgent,
   colBayType,
   colContactEmail,
-  colPincode,
-  colServiceDate,
-  colContactPerson,
-  colOpenIssues,
   colNotes,
 ];

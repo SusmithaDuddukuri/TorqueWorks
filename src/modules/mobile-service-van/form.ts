@@ -111,6 +111,65 @@ export const fieldCreatedOn: FormFieldDef = {
   }
 };
 
+export const fieldDistanceKm: FormFieldDef = {
+  key: 'distanceKm',
+  label: 'Distance',
+  type: 'number',
+  required: false,
+  placeholder: 'e.g. 41',
+  help: 'Distance recorded for the mobile service van. Measured in km. Allowed range 1 to 80.',
+  min: 1,
+  max: 80,
+  step: 0.1,
+  initial: () => '',
+  toValue(raw) {
+    if (typeof raw !== 'string' || raw.trim() === '') return undefined;
+    return Number(raw);
+  }
+};
+
+export const fieldHomeService: FormFieldDef = {
+  key: 'homeService',
+  label: 'Home service',
+  type: 'bool',
+  required: false,
+  placeholder: 'Enter home service',
+  help: 'Home service recorded for the mobile service van.',
+  initial: () => false,
+  toValue(raw) {
+    return Boolean(raw);
+  }
+};
+
+export const fieldPickupRequired: FormFieldDef = {
+  key: 'pickupRequired',
+  label: 'Pickup required',
+  type: 'bool',
+  required: false,
+  placeholder: 'Enter pickup required',
+  help: 'Pickup required recorded for the mobile service van.',
+  initial: () => false,
+  toValue(raw) {
+    return Boolean(raw);
+  }
+};
+
+export const fieldVehicleType: FormFieldDef = {
+  key: 'vehicleType',
+  label: 'Vehicle type',
+  type: 'enum',
+  options: ['Bicycle', 'Scooter', 'Motorcycle', 'E-bike', 'E-scooter'],
+  required: true,
+  placeholder: 'Enter vehicle type',
+  help: 'Vehicle type recorded for the mobile service van. Options: Bicycle, Scooter, Motorcycle, E-bike, E-scooter.',
+  initial: () => 'Bicycle',
+  toValue(raw) {
+    if (typeof raw !== 'string') return undefined;
+    const trimmed = raw.trim();
+    return trimmed === '' ? undefined : trimmed;
+  }
+};
+
 export const fieldBayCount: FormFieldDef = {
   key: 'bayCount',
   label: 'Service bays',
@@ -177,13 +236,13 @@ export const fieldServiceDate: FormFieldDef = {
   }
 };
 
-export const fieldHomeService: FormFieldDef = {
-  key: 'homeService',
-  label: 'Home service',
+export const fieldVerified: FormFieldDef = {
+  key: 'verified',
+  label: 'Verified',
   type: 'bool',
   required: false,
-  placeholder: 'Enter home service',
-  help: 'Home service recorded for the mobile service van.',
+  placeholder: 'Enter verified',
+  help: 'Verified recorded for the mobile service van.',
   initial: () => false,
   toValue(raw) {
     return Boolean(raw);
@@ -221,68 +280,6 @@ export const fieldContactEmail: FormFieldDef = {
   }
 };
 
-export const fieldPincode: FormFieldDef = {
-  key: 'pincode',
-  label: 'PIN code',
-  type: 'text',
-  required: false,
-  placeholder: 'Enter pin code',
-  help: 'PIN code recorded for the mobile service van.',
-  initial: () => '',
-  toValue(raw) {
-    if (typeof raw !== 'string') return undefined;
-    const trimmed = raw.trim();
-    return trimmed === '' ? undefined : trimmed;
-  }
-};
-
-export const fieldPickupRequired: FormFieldDef = {
-  key: 'pickupRequired',
-  label: 'Pickup required',
-  type: 'bool',
-  required: false,
-  placeholder: 'Enter pickup required',
-  help: 'Pickup required recorded for the mobile service van.',
-  initial: () => false,
-  toValue(raw) {
-    return Boolean(raw);
-  }
-};
-
-export const fieldNpsScore: FormFieldDef = {
-  key: 'npsScore',
-  label: 'Net promoter score',
-  type: 'number',
-  required: false,
-  placeholder: 'e.g. 0',
-  help: 'Net promoter score recorded for the mobile service van. Allowed range -100 to 100.',
-  min: -100,
-  max: 100,
-  step: 1,
-  initial: () => '',
-  toValue(raw) {
-    if (typeof raw !== 'string' || raw.trim() === '') return undefined;
-    return Number(raw);
-  }
-};
-
-export const fieldWaitTimeMin: FormFieldDef = {
-  key: 'waitTimeMin',
-  label: 'Wait time',
-  type: 'number',
-  required: false,
-  placeholder: 'e.g. 120',
-  help: 'Wait time recorded for the mobile service van. Measured in min. Allowed range 0 to 240.',
-  min: 0,
-  max: 240,
-  step: 1,
-  initial: () => '',
-  toValue(raw) {
-    if (typeof raw !== 'string' || raw.trim() === '') return undefined;
-    return Number(raw);
-  }
-};
-
 export const fieldNotes: FormFieldDef = {
   key: 'notes',
   label: 'Notes',
@@ -306,16 +303,16 @@ export const formFields: FormFieldDef[] = [
   fieldPriority,
   fieldOwner,
   fieldCreatedOn,
+  fieldDistanceKm,
+  fieldHomeService,
+  fieldPickupRequired,
+  fieldVehicleType,
   fieldBayCount,
   fieldTotalInr,
   fieldRepeatVisitPct,
   fieldServiceDate,
-  fieldHomeService,
+  fieldVerified,
   fieldChannel,
   fieldContactEmail,
-  fieldPincode,
-  fieldPickupRequired,
-  fieldNpsScore,
-  fieldWaitTimeMin,
   fieldNotes,
 ];
