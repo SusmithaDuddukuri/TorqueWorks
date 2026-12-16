@@ -22,6 +22,17 @@ export const rulePriority: Rule<FranchisePartnerRecord> = {
   }
 };
 
+export const ruleHeadcount: Rule<FranchisePartnerRecord> = {
+  key: 'headcount',
+  label: 'Team size near upper limit',
+  severity: 'info',
+  test(row) {
+    const v = row.headcount;
+    if (typeof v !== 'number') return null;
+    return v > 55 ? 'Team size is ' + v + ', above the watch level of 55.' : null;
+  }
+};
+
 export const ruleTurnaroundHrs: Rule<FranchisePartnerRecord> = {
   key: 'turnaroundHrs',
   label: 'Turnaround time near upper limit',
@@ -44,33 +55,10 @@ export const ruleScorePct: Rule<FranchisePartnerRecord> = {
   }
 };
 
-export const ruleWaitTimeMin: Rule<FranchisePartnerRecord> = {
-  key: 'waitTimeMin',
-  label: 'Wait time near upper limit',
-  severity: 'info',
-  test(row) {
-    const v = row.waitTimeMin;
-    if (typeof v !== 'number') return null;
-    return v > 221 ? 'Wait time is ' + v + ', above the watch level of 221.' : null;
-  }
-};
-
-export const ruleRepeatVisitPct: Rule<FranchisePartnerRecord> = {
-  key: 'repeatVisitPct',
-  label: 'Repeat visit rate is very high',
-  severity: 'warn',
-  test(row) {
-    const v = row.repeatVisitPct;
-    if (typeof v !== 'number') return null;
-    return v > 54 ? 'Repeat visit rate is ' + v + '%, beyond the upper threshold of 54%.' : null;
-  }
-};
-
 export const rules: Rule<FranchisePartnerRecord>[] = [
   ruleStatus,
   rulePriority,
+  ruleHeadcount,
   ruleTurnaroundHrs,
   ruleScorePct,
-  ruleWaitTimeMin,
-  ruleRepeatVisitPct,
 ];
