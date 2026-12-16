@@ -45,6 +45,30 @@ export function formatCreatedOn(row: ServiceBayRecord): string {
   return fmtDate(value);
 }
 
+export function formatBayCount(row: ServiceBayRecord): string {
+  const value = row.bayCount;
+  if (typeof value !== 'number' || Number.isNaN(value)) return '-';
+  return fmtNumber(value, 0);
+}
+
+export function formatUtilizationPct(row: ServiceBayRecord): string {
+  const value = row.utilizationPct;
+  if (typeof value !== 'number' || Number.isNaN(value)) return '-';
+  return fmtPercent(value);
+}
+
+export function formatBayType(row: ServiceBayRecord): string {
+  const value = row.bayType;
+  if (!value) return '-';
+  return String(value);
+}
+
+export function formatWaitTimeMin(row: ServiceBayRecord): string {
+  const value = row.waitTimeMin;
+  if (typeof value !== 'number' || Number.isNaN(value)) return '-';
+  return fmtNumber(value, 0) + ' min';
+}
+
 export function formatTurnaroundHrs(row: ServiceBayRecord): string {
   const value = row.turnaroundHrs;
   if (typeof value !== 'number' || Number.isNaN(value)) return '-';
@@ -87,30 +111,6 @@ export function formatContactEmail(row: ServiceBayRecord): string {
   return String(value);
 }
 
-export function formatCity(row: ServiceBayRecord): string {
-  const value = row.city;
-  if (!value) return '-';
-  return String(value);
-}
-
-export function formatWaitTimeMin(row: ServiceBayRecord): string {
-  const value = row.waitTimeMin;
-  if (typeof value !== 'number' || Number.isNaN(value)) return '-';
-  return fmtNumber(value, 0) + ' min';
-}
-
-export function formatCategory(row: ServiceBayRecord): string {
-  const value = row.category;
-  if (!value) return '-';
-  return String(value);
-}
-
-export function formatTier(row: ServiceBayRecord): string {
-  const value = row.tier;
-  if (!value) return '-';
-  return String(value);
-}
-
 export function formatNotes(row: ServiceBayRecord): string {
   const value = row.notes;
   if (!value) return '-';
@@ -125,6 +125,10 @@ export const formatters: Record<string, (row: ServiceBayRecord) => string> = {
   priority: formatPriority,
   owner: formatOwner,
   createdOn: formatCreatedOn,
+  bayCount: formatBayCount,
+  utilizationPct: formatUtilizationPct,
+  bayType: formatBayType,
+  waitTimeMin: formatWaitTimeMin,
   turnaroundHrs: formatTurnaroundHrs,
   setupCostInr: formatSetupCostInr,
   scorePct: formatScorePct,
@@ -132,9 +136,5 @@ export const formatters: Record<string, (row: ServiceBayRecord) => string> = {
   pickupRequired: formatPickupRequired,
   serviceType: formatServiceType,
   contactEmail: formatContactEmail,
-  city: formatCity,
-  waitTimeMin: formatWaitTimeMin,
-  category: formatCategory,
-  tier: formatTier,
   notes: formatNotes,
 };

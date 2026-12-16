@@ -87,6 +87,116 @@ export const metricCreatedOn: Metric<ServiceBayRecord> = {
   }
 };
 
+function valuesBayCount(rows: ServiceBayRecord[]): number[] {
+  return rows.map((r) => r.bayCount).filter((v): v is number => typeof v === 'number' && !Number.isNaN(v));
+}
+
+export const metricBayCount: Metric<ServiceBayRecord> = {
+  key: 'bayCount',
+  label: 'Service bays distribution',
+  compute(rows) {
+    return { kind: 'histogram', data: histogram(valuesBayCount(rows), 8) };
+  }
+};
+
+export const metricBayCountStats: Metric<ServiceBayRecord> = {
+  key: 'bayCountStats',
+  label: 'Service bays summary',
+  compute(rows) {
+    const list = valuesBayCount(rows);
+    const fmt = (v: number) => fmtNumber(v, 0);
+    if (!list.length) return { kind: 'stats', stats: [{ label: 'Records', value: '0' }] };
+    const sum = list.reduce((a, b) => a + b, 0);
+    return {
+      kind: 'stats',
+      stats: [
+        { label: 'Minimum', value: fmt(Math.min(...list)) },
+        { label: 'Maximum', value: fmt(Math.max(...list)) },
+        { label: 'Average', value: fmt(sum / list.length) },
+        { label: 'Median', value: fmt(median(list)) },
+        { label: '90th percentile', value: fmt(percentile(list, 90)) },
+        { label: 'Total', value: fmt(sum) }
+      ]
+    };
+  }
+};
+
+function valuesUtilizationPct(rows: ServiceBayRecord[]): number[] {
+  return rows.map((r) => r.utilizationPct).filter((v): v is number => typeof v === 'number' && !Number.isNaN(v));
+}
+
+export const metricUtilizationPct: Metric<ServiceBayRecord> = {
+  key: 'utilizationPct',
+  label: 'Bay utilization distribution',
+  compute(rows) {
+    return { kind: 'histogram', data: histogram(valuesUtilizationPct(rows), 8) };
+  }
+};
+
+export const metricUtilizationPctStats: Metric<ServiceBayRecord> = {
+  key: 'utilizationPctStats',
+  label: 'Bay utilization summary',
+  compute(rows) {
+    const list = valuesUtilizationPct(rows);
+    const fmt = (v: number) => fmtPercent(v);
+    if (!list.length) return { kind: 'stats', stats: [{ label: 'Records', value: '0' }] };
+    const sum = list.reduce((a, b) => a + b, 0);
+    return {
+      kind: 'stats',
+      stats: [
+        { label: 'Minimum', value: fmt(Math.min(...list)) },
+        { label: 'Maximum', value: fmt(Math.max(...list)) },
+        { label: 'Average', value: fmt(sum / list.length) },
+        { label: 'Median', value: fmt(median(list)) },
+        { label: '90th percentile', value: fmt(percentile(list, 90)) },
+        { label: 'Total', value: fmt(sum) }
+      ]
+    };
+  }
+};
+
+export const metricBayType: Metric<ServiceBayRecord> = {
+  key: 'bayType',
+  label: 'Bay type breakdown',
+  compute(rows) {
+    return { kind: 'distribution', data: countBy(rows, (r) => String(r.bayType)) };
+  }
+};
+
+function valuesWaitTimeMin(rows: ServiceBayRecord[]): number[] {
+  return rows.map((r) => r.waitTimeMin).filter((v): v is number => typeof v === 'number' && !Number.isNaN(v));
+}
+
+export const metricWaitTimeMin: Metric<ServiceBayRecord> = {
+  key: 'waitTimeMin',
+  label: 'Wait time distribution',
+  compute(rows) {
+    return { kind: 'histogram', data: histogram(valuesWaitTimeMin(rows), 8) };
+  }
+};
+
+export const metricWaitTimeMinStats: Metric<ServiceBayRecord> = {
+  key: 'waitTimeMinStats',
+  label: 'Wait time summary',
+  compute(rows) {
+    const list = valuesWaitTimeMin(rows);
+    const fmt = (v: number) => fmtNumber(v, 0);
+    if (!list.length) return { kind: 'stats', stats: [{ label: 'Records', value: '0' }] };
+    const sum = list.reduce((a, b) => a + b, 0);
+    return {
+      kind: 'stats',
+      stats: [
+        { label: 'Minimum', value: fmt(Math.min(...list)) },
+        { label: 'Maximum', value: fmt(Math.max(...list)) },
+        { label: 'Average', value: fmt(sum / list.length) },
+        { label: 'Median', value: fmt(median(list)) },
+        { label: '90th percentile', value: fmt(percentile(list, 90)) },
+        { label: 'Total', value: fmt(sum) }
+      ]
+    };
+  }
+};
+
 function valuesTurnaroundHrs(rows: ServiceBayRecord[]): number[] {
   return rows.map((r) => r.turnaroundHrs).filter((v): v is number => typeof v === 'number' && !Number.isNaN(v));
 }
@@ -230,73 +340,6 @@ export const metricContactEmail: Metric<ServiceBayRecord> = {
   }
 };
 
-export const metricCity: Metric<ServiceBayRecord> = {
-  key: 'city',
-  label: 'City completeness',
-  compute(rows) {
-    const filled = rows.filter((r) => String(r.city ?? '').trim() !== '');
-    const unique = new Set(filled.map((r) => String(r.city)));
-    return {
-      kind: 'stats',
-      stats: [
-        { label: 'Filled', value: String(filled.length) },
-        { label: 'Empty', value: String(rows.length - filled.length) },
-        { label: 'Distinct', value: String(unique.size) }
-      ]
-    };
-  }
-};
-
-function valuesWaitTimeMin(rows: ServiceBayRecord[]): number[] {
-  return rows.map((r) => r.waitTimeMin).filter((v): v is number => typeof v === 'number' && !Number.isNaN(v));
-}
-
-export const metricWaitTimeMin: Metric<ServiceBayRecord> = {
-  key: 'waitTimeMin',
-  label: 'Wait time distribution',
-  compute(rows) {
-    return { kind: 'histogram', data: histogram(valuesWaitTimeMin(rows), 8) };
-  }
-};
-
-export const metricWaitTimeMinStats: Metric<ServiceBayRecord> = {
-  key: 'waitTimeMinStats',
-  label: 'Wait time summary',
-  compute(rows) {
-    const list = valuesWaitTimeMin(rows);
-    const fmt = (v: number) => fmtNumber(v, 0);
-    if (!list.length) return { kind: 'stats', stats: [{ label: 'Records', value: '0' }] };
-    const sum = list.reduce((a, b) => a + b, 0);
-    return {
-      kind: 'stats',
-      stats: [
-        { label: 'Minimum', value: fmt(Math.min(...list)) },
-        { label: 'Maximum', value: fmt(Math.max(...list)) },
-        { label: 'Average', value: fmt(sum / list.length) },
-        { label: 'Median', value: fmt(median(list)) },
-        { label: '90th percentile', value: fmt(percentile(list, 90)) },
-        { label: 'Total', value: fmt(sum) }
-      ]
-    };
-  }
-};
-
-export const metricCategory: Metric<ServiceBayRecord> = {
-  key: 'category',
-  label: 'Category breakdown',
-  compute(rows) {
-    return { kind: 'distribution', data: countBy(rows, (r) => String(r.category)) };
-  }
-};
-
-export const metricTier: Metric<ServiceBayRecord> = {
-  key: 'tier',
-  label: 'Service tier breakdown',
-  compute(rows) {
-    return { kind: 'distribution', data: countBy(rows, (r) => String(r.tier)) };
-  }
-};
-
 export const metricNotes: Metric<ServiceBayRecord> = {
   key: 'notes',
   label: 'Notes completeness',
@@ -322,6 +365,13 @@ export const metrics: Metric<ServiceBayRecord>[] = [
   metricPriority,
   metricOwner,
   metricCreatedOn,
+  metricBayCount,
+  metricBayCountStats,
+  metricUtilizationPct,
+  metricUtilizationPctStats,
+  metricBayType,
+  metricWaitTimeMin,
+  metricWaitTimeMinStats,
   metricTurnaroundHrs,
   metricTurnaroundHrsStats,
   metricSetupCostInr,
@@ -332,10 +382,5 @@ export const metrics: Metric<ServiceBayRecord>[] = [
   metricPickupRequired,
   metricServiceType,
   metricContactEmail,
-  metricCity,
-  metricWaitTimeMin,
-  metricWaitTimeMinStats,
-  metricCategory,
-  metricTier,
   metricNotes,
 ];

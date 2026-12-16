@@ -111,6 +111,73 @@ export const fieldCreatedOn: FormFieldDef = {
   }
 };
 
+export const fieldBayCount: FormFieldDef = {
+  key: 'bayCount',
+  label: 'Service bays',
+  type: 'number',
+  required: false,
+  placeholder: 'e.g. 13',
+  help: 'Service bays recorded for the service bay. Allowed range 1 to 24.',
+  min: 1,
+  max: 24,
+  step: 1,
+  initial: () => '',
+  toValue(raw) {
+    if (typeof raw !== 'string' || raw.trim() === '') return undefined;
+    return Number(raw);
+  }
+};
+
+export const fieldUtilizationPct: FormFieldDef = {
+  key: 'utilizationPct',
+  label: 'Bay utilization',
+  type: 'percent',
+  required: false,
+  placeholder: 'e.g. 50',
+  help: 'Bay utilization recorded for the service bay. Allowed range 0 to 100.',
+  min: 0,
+  max: 100,
+  step: 0.1,
+  initial: () => '',
+  toValue(raw) {
+    if (typeof raw !== 'string' || raw.trim() === '') return undefined;
+    return Number(raw);
+  }
+};
+
+export const fieldBayType: FormFieldDef = {
+  key: 'bayType',
+  label: 'Bay type',
+  type: 'enum',
+  options: ['Quick service', 'General repair', 'Electrical', 'Tyre and wheel', 'Body and paint'],
+  required: true,
+  placeholder: 'Enter bay type',
+  help: 'Bay type recorded for the service bay. Options: Quick service, General repair, Electrical, Tyre and wheel, Body and paint.',
+  initial: () => 'Quick service',
+  toValue(raw) {
+    if (typeof raw !== 'string') return undefined;
+    const trimmed = raw.trim();
+    return trimmed === '' ? undefined : trimmed;
+  }
+};
+
+export const fieldWaitTimeMin: FormFieldDef = {
+  key: 'waitTimeMin',
+  label: 'Wait time',
+  type: 'number',
+  required: false,
+  placeholder: 'e.g. 120',
+  help: 'Wait time recorded for the service bay. Measured in min. Allowed range 0 to 240.',
+  min: 0,
+  max: 240,
+  step: 1,
+  initial: () => '',
+  toValue(raw) {
+    if (typeof raw !== 'string' || raw.trim() === '') return undefined;
+    return Number(raw);
+  }
+};
+
 export const fieldTurnaroundHrs: FormFieldDef = {
   key: 'turnaroundHrs',
   label: 'Turnaround time',
@@ -221,70 +288,6 @@ export const fieldContactEmail: FormFieldDef = {
   }
 };
 
-export const fieldCity: FormFieldDef = {
-  key: 'city',
-  label: 'City',
-  type: 'text',
-  required: false,
-  placeholder: 'Enter city',
-  help: 'City recorded for the service bay.',
-  initial: () => '',
-  toValue(raw) {
-    if (typeof raw !== 'string') return undefined;
-    const trimmed = raw.trim();
-    return trimmed === '' ? undefined : trimmed;
-  }
-};
-
-export const fieldWaitTimeMin: FormFieldDef = {
-  key: 'waitTimeMin',
-  label: 'Wait time',
-  type: 'number',
-  required: false,
-  placeholder: 'e.g. 120',
-  help: 'Wait time recorded for the service bay. Measured in min. Allowed range 0 to 240.',
-  min: 0,
-  max: 240,
-  step: 1,
-  initial: () => '',
-  toValue(raw) {
-    if (typeof raw !== 'string' || raw.trim() === '') return undefined;
-    return Number(raw);
-  }
-};
-
-export const fieldCategory: FormFieldDef = {
-  key: 'category',
-  label: 'Category',
-  type: 'enum',
-  options: ['Standard', 'Premium', 'Fleet', 'Community'],
-  required: true,
-  placeholder: 'Enter category',
-  help: 'Category recorded for the service bay. Options: Standard, Premium, Fleet, Community.',
-  initial: () => 'Standard',
-  toValue(raw) {
-    if (typeof raw !== 'string') return undefined;
-    const trimmed = raw.trim();
-    return trimmed === '' ? undefined : trimmed;
-  }
-};
-
-export const fieldTier: FormFieldDef = {
-  key: 'tier',
-  label: 'Service tier',
-  type: 'enum',
-  options: ['Bronze', 'Silver', 'Gold', 'Platinum'],
-  required: true,
-  placeholder: 'Enter service tier',
-  help: 'Service tier recorded for the service bay. Options: Bronze, Silver, Gold, Platinum.',
-  initial: () => 'Bronze',
-  toValue(raw) {
-    if (typeof raw !== 'string') return undefined;
-    const trimmed = raw.trim();
-    return trimmed === '' ? undefined : trimmed;
-  }
-};
-
 export const fieldNotes: FormFieldDef = {
   key: 'notes',
   label: 'Notes',
@@ -308,6 +311,10 @@ export const formFields: FormFieldDef[] = [
   fieldPriority,
   fieldOwner,
   fieldCreatedOn,
+  fieldBayCount,
+  fieldUtilizationPct,
+  fieldBayType,
+  fieldWaitTimeMin,
   fieldTurnaroundHrs,
   fieldSetupCostInr,
   fieldScorePct,
@@ -315,9 +322,5 @@ export const formFields: FormFieldDef[] = [
   fieldPickupRequired,
   fieldServiceType,
   fieldContactEmail,
-  fieldCity,
-  fieldWaitTimeMin,
-  fieldCategory,
-  fieldTier,
   fieldNotes,
 ];
