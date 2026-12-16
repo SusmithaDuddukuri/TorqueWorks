@@ -53,87 +53,87 @@ export const docs: FieldDoc[] = [
     example: '2024-05-17'
   },
   {
+    key: 'setupCostInr',
+    label: 'Setup cost',
+    type: 'money',
+    description: 'Setup cost recorded for the franchise partner.',
+    example: '2118270'
+  },
+  {
+    key: 'headcount',
+    label: 'Team size',
+    type: 'number',
+    description: 'Team size recorded for the franchise partner.',
+    example: '2'
+  },
+  {
+    key: 'ownership',
+    label: 'Ownership',
+    type: 'enum',
+    description: 'Ownership recorded for the franchise partner. One of Owned, Leased, Franchise, Partner.',
+    example: 'Partner'
+  },
+  {
+    key: 'city',
+    label: 'City',
+    type: 'text',
+    description: 'City recorded for the franchise partner.',
+    example: 'Bhopal'
+  },
+  {
     key: 'turnaroundHrs',
     label: 'Turnaround time',
     type: 'number',
     description: 'Turnaround time recorded for the franchise partner. Measured in h.',
-    example: '50.7'
+    example: '109'
   },
   {
     key: 'totalInr',
     label: 'Total amount',
     type: 'money',
     description: 'Total amount recorded for the franchise partner.',
-    example: '1326'
+    example: '18206'
   },
   {
     key: 'scorePct',
     label: 'Audit score',
     type: 'percent',
     description: 'Audit score recorded for the franchise partner.',
-    example: '88.5'
+    example: '74.3'
   },
   {
     key: 'serviceDate',
     label: 'Service date',
     type: 'date',
     description: 'Service date recorded for the franchise partner.',
-    example: '2026-10-17'
+    example: '2026-10-26'
   },
   {
     key: 'urgent',
     label: 'Urgent',
     type: 'bool',
     description: 'Urgent recorded for the franchise partner.',
-    example: 'true'
+    example: 'false'
   },
   {
     key: 'category',
     label: 'Category',
     type: 'enum',
     description: 'Category recorded for the franchise partner. One of Standard, Premium, Fleet, Community.',
-    example: 'Fleet'
+    example: 'Community'
   },
   {
     key: 'contactEmail',
     label: 'Contact email',
     type: 'email',
     description: 'Contact email recorded for the franchise partner.',
-    example: 'sneha.pandey@torqueworks-partners.in'
-  },
-  {
-    key: 'model',
-    label: 'Model',
-    type: 'text',
-    description: 'Model recorded for the franchise partner.',
-    example: 'Rover 160'
-  },
-  {
-    key: 'serviceType',
-    label: 'Service type',
-    type: 'enum',
-    description: 'Service type recorded for the franchise partner. One of Periodic, Repair, Accident, Warranty, Custom.',
-    example: 'Custom'
-  },
-  {
-    key: 'waitTimeMin',
-    label: 'Wait time',
-    type: 'number',
-    description: 'Wait time recorded for the franchise partner. Measured in min.',
-    example: '87'
-  },
-  {
-    key: 'repeatVisitPct',
-    label: 'Repeat visit rate',
-    type: 'percent',
-    description: 'Repeat visit rate recorded for the franchise partner.',
-    example: '40.3'
+    example: 'aditya.kulkarni@torqueworks-partners.in'
   },
   {
     key: 'notes',
     label: 'Notes',
     type: 'longtext',
     description: 'Free-form remarks about the franchise partner.',
-    example: 'Warranty terms explained to the customer.'
+    example: 'Vehicle delivered after final wash and inspection.'
   },
 ];

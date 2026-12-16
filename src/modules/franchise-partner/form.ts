@@ -111,6 +111,71 @@ export const fieldCreatedOn: FormFieldDef = {
   }
 };
 
+export const fieldSetupCostInr: FormFieldDef = {
+  key: 'setupCostInr',
+  label: 'Setup cost',
+  type: 'money',
+  required: false,
+  placeholder: 'e.g. 2525000',
+  help: 'Setup cost recorded for the franchise partner. Allowed range 50000 to 5000000.',
+  min: 50000,
+  max: 5000000,
+  step: 1,
+  initial: () => '',
+  toValue(raw) {
+    if (typeof raw !== 'string' || raw.trim() === '') return undefined;
+    return Number(raw);
+  }
+};
+
+export const fieldHeadcount: FormFieldDef = {
+  key: 'headcount',
+  label: 'Team size',
+  type: 'number',
+  required: false,
+  placeholder: 'e.g. 31',
+  help: 'Team size recorded for the franchise partner. Allowed range 1 to 60.',
+  min: 1,
+  max: 60,
+  step: 1,
+  initial: () => '',
+  toValue(raw) {
+    if (typeof raw !== 'string' || raw.trim() === '') return undefined;
+    return Number(raw);
+  }
+};
+
+export const fieldOwnership: FormFieldDef = {
+  key: 'ownership',
+  label: 'Ownership',
+  type: 'enum',
+  options: ['Owned', 'Leased', 'Franchise', 'Partner'],
+  required: true,
+  placeholder: 'Enter ownership',
+  help: 'Ownership recorded for the franchise partner. Options: Owned, Leased, Franchise, Partner.',
+  initial: () => 'Owned',
+  toValue(raw) {
+    if (typeof raw !== 'string') return undefined;
+    const trimmed = raw.trim();
+    return trimmed === '' ? undefined : trimmed;
+  }
+};
+
+export const fieldCity: FormFieldDef = {
+  key: 'city',
+  label: 'City',
+  type: 'text',
+  required: false,
+  placeholder: 'Enter city',
+  help: 'City recorded for the franchise partner.',
+  initial: () => '',
+  toValue(raw) {
+    if (typeof raw !== 'string') return undefined;
+    const trimmed = raw.trim();
+    return trimmed === '' ? undefined : trimmed;
+  }
+};
+
 export const fieldTurnaroundHrs: FormFieldDef = {
   key: 'turnaroundHrs',
   label: 'Turnaround time',
@@ -221,71 +286,6 @@ export const fieldContactEmail: FormFieldDef = {
   }
 };
 
-export const fieldModel: FormFieldDef = {
-  key: 'model',
-  label: 'Model',
-  type: 'text',
-  required: false,
-  placeholder: 'Enter model',
-  help: 'Model recorded for the franchise partner.',
-  initial: () => '',
-  toValue(raw) {
-    if (typeof raw !== 'string') return undefined;
-    const trimmed = raw.trim();
-    return trimmed === '' ? undefined : trimmed;
-  }
-};
-
-export const fieldServiceType: FormFieldDef = {
-  key: 'serviceType',
-  label: 'Service type',
-  type: 'enum',
-  options: ['Periodic', 'Repair', 'Accident', 'Warranty', 'Custom'],
-  required: true,
-  placeholder: 'Enter service type',
-  help: 'Service type recorded for the franchise partner. Options: Periodic, Repair, Accident, Warranty, Custom.',
-  initial: () => 'Periodic',
-  toValue(raw) {
-    if (typeof raw !== 'string') return undefined;
-    const trimmed = raw.trim();
-    return trimmed === '' ? undefined : trimmed;
-  }
-};
-
-export const fieldWaitTimeMin: FormFieldDef = {
-  key: 'waitTimeMin',
-  label: 'Wait time',
-  type: 'number',
-  required: false,
-  placeholder: 'e.g. 120',
-  help: 'Wait time recorded for the franchise partner. Measured in min. Allowed range 0 to 240.',
-  min: 0,
-  max: 240,
-  step: 1,
-  initial: () => '',
-  toValue(raw) {
-    if (typeof raw !== 'string' || raw.trim() === '') return undefined;
-    return Number(raw);
-  }
-};
-
-export const fieldRepeatVisitPct: FormFieldDef = {
-  key: 'repeatVisitPct',
-  label: 'Repeat visit rate',
-  type: 'percent',
-  required: false,
-  placeholder: 'e.g. 30',
-  help: 'Repeat visit rate recorded for the franchise partner. Allowed range 0 to 60.',
-  min: 0,
-  max: 60,
-  step: 0.1,
-  initial: () => '',
-  toValue(raw) {
-    if (typeof raw !== 'string' || raw.trim() === '') return undefined;
-    return Number(raw);
-  }
-};
-
 export const fieldNotes: FormFieldDef = {
   key: 'notes',
   label: 'Notes',
@@ -309,6 +309,10 @@ export const formFields: FormFieldDef[] = [
   fieldPriority,
   fieldOwner,
   fieldCreatedOn,
+  fieldSetupCostInr,
+  fieldHeadcount,
+  fieldOwnership,
+  fieldCity,
   fieldTurnaroundHrs,
   fieldTotalInr,
   fieldScorePct,
@@ -316,9 +320,5 @@ export const formFields: FormFieldDef[] = [
   fieldUrgent,
   fieldCategory,
   fieldContactEmail,
-  fieldModel,
-  fieldServiceType,
-  fieldWaitTimeMin,
-  fieldRepeatVisitPct,
   fieldNotes,
 ];

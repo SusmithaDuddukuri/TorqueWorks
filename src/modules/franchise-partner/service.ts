@@ -14,9 +14,9 @@ export function searchText(row: FranchisePartnerRecord): string {
     row.region,
     row.priority,
     row.owner,
+    row.ownership,
+    row.city,
     row.category,
     row.contactEmail,
-    row.model,
-    row.serviceType,
   ].join(' ');
 }

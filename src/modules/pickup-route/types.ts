@@ -23,17 +23,17 @@ export type PickupRouteRecord = {
   priority: PriorityValue;
   owner: string;
   createdOn: string;
+  distanceKm?: number;
+  city?: string;
+  pincode?: string;
+  pickupRequired?: boolean;
   waitTimeMin?: number;
   totalInr?: number;
   scorePct?: number;
   nextServiceDue?: string;
-  pickupRequired?: boolean;
+  urgent?: boolean;
   bayType: BayTypeValue;
   contactEmail?: string;
-  pincode?: string;
-  serviceDate?: string;
-  contactPerson?: string;
-  openIssues?: number;
   notes?: string;
 };
 
@@ -47,17 +47,17 @@ export const FIELD_KEYS = [
   'priority',
   'owner',
   'createdOn',
+  'distanceKm',
+  'city',
+  'pincode',
+  'pickupRequired',
   'waitTimeMin',
   'totalInr',
   'scorePct',
   'nextServiceDue',
-  'pickupRequired',
+  'urgent',
   'bayType',
   'contactEmail',
-  'pincode',
-  'serviceDate',
-  'contactPerson',
-  'openIssues',
   'notes',
 ] as const;
 
