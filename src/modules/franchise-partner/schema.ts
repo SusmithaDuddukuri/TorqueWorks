@@ -66,6 +66,35 @@ export const meta: ModuleMeta = {
       required: true
     },
     {
+      key: 'setupCostInr',
+      label: 'Setup cost',
+      type: 'money',
+      min: 50000,
+      max: 5000000,
+      required: false
+    },
+    {
+      key: 'headcount',
+      label: 'Team size',
+      type: 'number',
+      min: 1,
+      max: 60,
+      required: false
+    },
+    {
+      key: 'ownership',
+      label: 'Ownership',
+      type: 'enum',
+      options: ['Owned', 'Leased', 'Franchise', 'Partner'],
+      required: true
+    },
+    {
+      key: 'city',
+      label: 'City',
+      type: 'text',
+      required: false
+    },
+    {
       key: 'turnaroundHrs',
       label: 'Turnaround time',
       type: 'number',
@@ -113,36 +142,6 @@ export const meta: ModuleMeta = {
       key: 'contactEmail',
       label: 'Contact email',
       type: 'email',
-      required: false
-    },
-    {
-      key: 'model',
-      label: 'Model',
-      type: 'text',
-      required: false
-    },
-    {
-      key: 'serviceType',
-      label: 'Service type',
-      type: 'enum',
-      options: ['Periodic', 'Repair', 'Accident', 'Warranty', 'Custom'],
-      required: true
-    },
-    {
-      key: 'waitTimeMin',
-      label: 'Wait time',
-      type: 'number',
-      unit: 'min',
-      min: 0,
-      max: 240,
-      required: false
-    },
-    {
-      key: 'repeatVisitPct',
-      label: 'Repeat visit rate',
-      type: 'percent',
-      min: 0,
-      max: 60,
       required: false
     },
     {
