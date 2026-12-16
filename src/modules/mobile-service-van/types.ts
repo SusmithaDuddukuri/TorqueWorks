@@ -11,6 +11,9 @@ export type RegionValue = (typeof REGION_OPTIONS)[number];
 export const PRIORITY_OPTIONS = ['Low', 'Medium', 'High', 'Critical'] as const;
 export type PriorityValue = (typeof PRIORITY_OPTIONS)[number];
 
+export const VEHICLE_TYPE_OPTIONS = ['Bicycle', 'Scooter', 'Motorcycle', 'E-bike', 'E-scooter'] as const;
+export type VehicleTypeValue = (typeof VEHICLE_TYPE_OPTIONS)[number];
+
 export const CHANNEL_OPTIONS = ['Walk-in', 'Phone', 'Mobile app', 'Website', 'Partner'] as const;
 export type ChannelValue = (typeof CHANNEL_OPTIONS)[number];
 
@@ -23,17 +26,17 @@ export type MobileServiceVanRecord = {
   priority: PriorityValue;
   owner: string;
   createdOn: string;
+  distanceKm?: number;
+  homeService?: boolean;
+  pickupRequired?: boolean;
+  vehicleType: VehicleTypeValue;
   bayCount?: number;
   totalInr?: number;
   repeatVisitPct?: number;
   serviceDate?: string;
-  homeService?: boolean;
+  verified?: boolean;
   channel: ChannelValue;
   contactEmail?: string;
-  pincode?: string;
-  pickupRequired?: boolean;
-  npsScore?: number;
-  waitTimeMin?: number;
   notes?: string;
 };
 
@@ -47,17 +50,17 @@ export const FIELD_KEYS = [
   'priority',
   'owner',
   'createdOn',
+  'distanceKm',
+  'homeService',
+  'pickupRequired',
+  'vehicleType',
   'bayCount',
   'totalInr',
   'repeatVisitPct',
   'serviceDate',
-  'homeService',
+  'verified',
   'channel',
   'contactEmail',
-  'pincode',
-  'pickupRequired',
-  'npsScore',
-  'waitTimeMin',
   'notes',
 ] as const;
 

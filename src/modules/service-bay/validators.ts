@@ -2,7 +2,7 @@
 
 import type { Primitive, Validator } from '../../core/types';
 import { isEmail, isIsoDate, isPhone, isUrl } from '../../core/format';
-import { STATUS_OPTIONS, REGION_OPTIONS, PRIORITY_OPTIONS, SERVICE_TYPE_OPTIONS, CATEGORY_OPTIONS, TIER_OPTIONS } from './types';
+import { STATUS_OPTIONS, REGION_OPTIONS, PRIORITY_OPTIONS, BAY_TYPE_OPTIONS, SERVICE_TYPE_OPTIONS } from './types';
 
 export function validateName(value: unknown): string | null {
   if (value === undefined || value === null || value === '') {
@@ -77,6 +77,46 @@ export function validateCreatedOn(value: unknown): string | null {
   return null;
 }
 
+export function validateBayCount(value: unknown): string | null {
+  if (value === undefined || value === null || value === '') {
+    return null;
+  }
+  if (typeof value !== 'number' || Number.isNaN(value)) return 'Service bays must be a number';
+  if (value < 1) return 'Service bays cannot be below 1';
+  if (value > 24) return 'Service bays cannot be above 24';
+  return null;
+}
+
+export function validateUtilizationPct(value: unknown): string | null {
+  if (value === undefined || value === null || value === '') {
+    return null;
+  }
+  if (typeof value !== 'number' || Number.isNaN(value)) return 'Bay utilization must be a number';
+  if (value < 0) return 'Bay utilization cannot be below 0';
+  if (value > 100) return 'Bay utilization cannot be above 100';
+  return null;
+}
+
+export function validateBayType(value: unknown): string | null {
+  if (value === undefined || value === null || value === '') {
+    return 'Bay type is required';
+  }
+  if (typeof value !== 'string' || !(BAY_TYPE_OPTIONS as readonly string[]).includes(value)) {
+    return 'Choose a valid bay type';
+  }
+  return null;
+}
+
+export function validateWaitTimeMin(value: unknown): string | null {
+  if (value === undefined || value === null || value === '') {
+    return null;
+  }
+  if (typeof value !== 'number' || Number.isNaN(value)) return 'Wait time must be a number';
+  if (value < 0) return 'Wait time cannot be below 0';
+  if (value > 240) return 'Wait time cannot be above 240';
+  return null;
+}
+
 export function validateTurnaroundHrs(value: unknown): string | null {
   if (value === undefined || value === null || value === '') {
     return null;
@@ -145,47 +185,6 @@ export function validateContactEmail(value: unknown): string | null {
   return null;
 }
 
-export function validateCity(value: unknown): string | null {
-  if (value === undefined || value === null || value === '') {
-    return null;
-  }
-  if (typeof value !== 'string') return 'City must be text';
-  const trimmed = value.trim();
-  if (trimmed.length < 2) return 'City must be at least 2 characters';
-  if (trimmed.length > 120) return 'City must be at most 120 characters';
-  return null;
-}
-
-export function validateWaitTimeMin(value: unknown): string | null {
-  if (value === undefined || value === null || value === '') {
-    return null;
-  }
-  if (typeof value !== 'number' || Number.isNaN(value)) return 'Wait time must be a number';
-  if (value < 0) return 'Wait time cannot be below 0';
-  if (value > 240) return 'Wait time cannot be above 240';
-  return null;
-}
-
-export function validateCategory(value: unknown): string | null {
-  if (value === undefined || value === null || value === '') {
-    return 'Category is required';
-  }
-  if (typeof value !== 'string' || !(CATEGORY_OPTIONS as readonly string[]).includes(value)) {
-    return 'Choose a valid category';
-  }
-  return null;
-}
-
-export function validateTier(value: unknown): string | null {
-  if (value === undefined || value === null || value === '') {
-    return 'Service tier is required';
-  }
-  if (typeof value !== 'string' || !(TIER_OPTIONS as readonly string[]).includes(value)) {
-    return 'Choose a valid service tier';
-  }
-  return null;
-}
-
 export function validateNotes(value: unknown): string | null {
   if (value === undefined || value === null || value === '') {
     return null;
@@ -204,6 +203,10 @@ export const validators: Record<string, Validator> = {
   priority: validatePriority,
   owner: validateOwner,
   createdOn: validateCreatedOn,
+  bayCount: validateBayCount,
+  utilizationPct: validateUtilizationPct,
+  bayType: validateBayType,
+  waitTimeMin: validateWaitTimeMin,
   turnaroundHrs: validateTurnaroundHrs,
   setupCostInr: validateSetupCostInr,
   scorePct: validateScorePct,
@@ -211,10 +214,6 @@ export const validators: Record<string, Validator> = {
   pickupRequired: validatePickupRequired,
   serviceType: validateServiceType,
   contactEmail: validateContactEmail,
-  city: validateCity,
-  waitTimeMin: validateWaitTimeMin,
-  category: validateCategory,
-  tier: validateTier,
   notes: validateNotes,
 };
 

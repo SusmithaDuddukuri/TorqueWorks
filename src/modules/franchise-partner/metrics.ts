@@ -87,6 +87,99 @@ export const metricCreatedOn: Metric<FranchisePartnerRecord> = {
   }
 };
 
+function valuesSetupCostInr(rows: FranchisePartnerRecord[]): number[] {
+  return rows.map((r) => r.setupCostInr).filter((v): v is number => typeof v === 'number' && !Number.isNaN(v));
+}
+
+export const metricSetupCostInr: Metric<FranchisePartnerRecord> = {
+  key: 'setupCostInr',
+  label: 'Setup cost distribution',
+  compute(rows) {
+    return { kind: 'histogram', data: histogram(valuesSetupCostInr(rows), 8) };
+  }
+};
+
+export const metricSetupCostInrStats: Metric<FranchisePartnerRecord> = {
+  key: 'setupCostInrStats',
+  label: 'Setup cost summary',
+  compute(rows) {
+    const list = valuesSetupCostInr(rows);
+    const fmt = (v: number) => fmtMoney(v);
+    if (!list.length) return { kind: 'stats', stats: [{ label: 'Records', value: '0' }] };
+    const sum = list.reduce((a, b) => a + b, 0);
+    return {
+      kind: 'stats',
+      stats: [
+        { label: 'Minimum', value: fmt(Math.min(...list)) },
+        { label: 'Maximum', value: fmt(Math.max(...list)) },
+        { label: 'Average', value: fmt(sum / list.length) },
+        { label: 'Median', value: fmt(median(list)) },
+        { label: '90th percentile', value: fmt(percentile(list, 90)) },
+        { label: 'Total', value: fmt(sum) }
+      ]
+    };
+  }
+};
+
+function valuesHeadcount(rows: FranchisePartnerRecord[]): number[] {
+  return rows.map((r) => r.headcount).filter((v): v is number => typeof v === 'number' && !Number.isNaN(v));
+}
+
+export const metricHeadcount: Metric<FranchisePartnerRecord> = {
+  key: 'headcount',
+  label: 'Team size distribution',
+  compute(rows) {
+    return { kind: 'histogram', data: histogram(valuesHeadcount(rows), 8) };
+  }
+};
+
+export const metricHeadcountStats: Metric<FranchisePartnerRecord> = {
+  key: 'headcountStats',
+  label: 'Team size summary',
+  compute(rows) {
+    const list = valuesHeadcount(rows);
+    const fmt = (v: number) => fmtNumber(v, 0);
+    if (!list.length) return { kind: 'stats', stats: [{ label: 'Records', value: '0' }] };
+    const sum = list.reduce((a, b) => a + b, 0);
+    return {
+      kind: 'stats',
+      stats: [
+        { label: 'Minimum', value: fmt(Math.min(...list)) },
+        { label: 'Maximum', value: fmt(Math.max(...list)) },
+        { label: 'Average', value: fmt(sum / list.length) },
+        { label: 'Median', value: fmt(median(list)) },
+        { label: '90th percentile', value: fmt(percentile(list, 90)) },
+        { label: 'Total', value: fmt(sum) }
+      ]
+    };
+  }
+};
+
+export const metricOwnership: Metric<FranchisePartnerRecord> = {
+  key: 'ownership',
+  label: 'Ownership breakdown',
+  compute(rows) {
+    return { kind: 'distribution', data: countBy(rows, (r) => String(r.ownership)) };
+  }
+};
+
+export const metricCity: Metric<FranchisePartnerRecord> = {
+  key: 'city',
+  label: 'City completeness',
+  compute(rows) {
+    const filled = rows.filter((r) => String(r.city ?? '').trim() !== '');
+    const unique = new Set(filled.map((r) => String(r.city)));
+    return {
+      kind: 'stats',
+      stats: [
+        { label: 'Filled', value: String(filled.length) },
+        { label: 'Empty', value: String(rows.length - filled.length) },
+        { label: 'Distinct', value: String(unique.size) }
+      ]
+    };
+  }
+};
+
 function valuesTurnaroundHrs(rows: FranchisePartnerRecord[]): number[] {
   return rows.map((r) => r.turnaroundHrs).filter((v): v is number => typeof v === 'number' && !Number.isNaN(v));
 }
@@ -230,99 +323,6 @@ export const metricContactEmail: Metric<FranchisePartnerRecord> = {
   }
 };
 
-export const metricModel: Metric<FranchisePartnerRecord> = {
-  key: 'model',
-  label: 'Model completeness',
-  compute(rows) {
-    const filled = rows.filter((r) => String(r.model ?? '').trim() !== '');
-    const unique = new Set(filled.map((r) => String(r.model)));
-    return {
-      kind: 'stats',
-      stats: [
-        { label: 'Filled', value: String(filled.length) },
-        { label: 'Empty', value: String(rows.length - filled.length) },
-        { label: 'Distinct', value: String(unique.size) }
-      ]
-    };
-  }
-};
-
-export const metricServiceType: Metric<FranchisePartnerRecord> = {
-  key: 'serviceType',
-  label: 'Service type breakdown',
-  compute(rows) {
-    return { kind: 'distribution', data: countBy(rows, (r) => String(r.serviceType)) };
-  }
-};
-
-function valuesWaitTimeMin(rows: FranchisePartnerRecord[]): number[] {
-  return rows.map((r) => r.waitTimeMin).filter((v): v is number => typeof v === 'number' && !Number.isNaN(v));
-}
-
-export const metricWaitTimeMin: Metric<FranchisePartnerRecord> = {
-  key: 'waitTimeMin',
-  label: 'Wait time distribution',
-  compute(rows) {
-    return { kind: 'histogram', data: histogram(valuesWaitTimeMin(rows), 8) };
-  }
-};
-
-export const metricWaitTimeMinStats: Metric<FranchisePartnerRecord> = {
-  key: 'waitTimeMinStats',
-  label: 'Wait time summary',
-  compute(rows) {
-    const list = valuesWaitTimeMin(rows);
-    const fmt = (v: number) => fmtNumber(v, 0);
-    if (!list.length) return { kind: 'stats', stats: [{ label: 'Records', value: '0' }] };
-    const sum = list.reduce((a, b) => a + b, 0);
-    return {
-      kind: 'stats',
-      stats: [
-        { label: 'Minimum', value: fmt(Math.min(...list)) },
-        { label: 'Maximum', value: fmt(Math.max(...list)) },
-        { label: 'Average', value: fmt(sum / list.length) },
-        { label: 'Median', value: fmt(median(list)) },
-        { label: '90th percentile', value: fmt(percentile(list, 90)) },
-        { label: 'Total', value: fmt(sum) }
-      ]
-    };
-  }
-};
-
-function valuesRepeatVisitPct(rows: FranchisePartnerRecord[]): number[] {
-  return rows.map((r) => r.repeatVisitPct).filter((v): v is number => typeof v === 'number' && !Number.isNaN(v));
-}
-
-export const metricRepeatVisitPct: Metric<FranchisePartnerRecord> = {
-  key: 'repeatVisitPct',
-  label: 'Repeat visit rate distribution',
-  compute(rows) {
-    return { kind: 'histogram', data: histogram(valuesRepeatVisitPct(rows), 8) };
-  }
-};
-
-export const metricRepeatVisitPctStats: Metric<FranchisePartnerRecord> = {
-  key: 'repeatVisitPctStats',
-  label: 'Repeat visit rate summary',
-  compute(rows) {
-    const list = valuesRepeatVisitPct(rows);
-    const fmt = (v: number) => fmtPercent(v);
-    if (!list.length) return { kind: 'stats', stats: [{ label: 'Records', value: '0' }] };
-    const sum = list.reduce((a, b) => a + b, 0);
-    return {
-      kind: 'stats',
-      stats: [
-        { label: 'Minimum', value: fmt(Math.min(...list)) },
-        { label: 'Maximum', value: fmt(Math.max(...list)) },
-        { label: 'Average', value: fmt(sum / list.length) },
-        { label: 'Median', value: fmt(median(list)) },
-        { label: '90th percentile', value: fmt(percentile(list, 90)) },
-        { label: 'Total', value: fmt(sum) }
-      ]
-    };
-  }
-};
-
 export const metricNotes: Metric<FranchisePartnerRecord> = {
   key: 'notes',
   label: 'Notes completeness',
@@ -348,6 +348,12 @@ export const metrics: Metric<FranchisePartnerRecord>[] = [
   metricPriority,
   metricOwner,
   metricCreatedOn,
+  metricSetupCostInr,
+  metricSetupCostInrStats,
+  metricHeadcount,
+  metricHeadcountStats,
+  metricOwnership,
+  metricCity,
   metricTurnaroundHrs,
   metricTurnaroundHrsStats,
   metricTotalInr,
@@ -358,11 +364,5 @@ export const metrics: Metric<FranchisePartnerRecord>[] = [
   metricUrgent,
   metricCategory,
   metricContactEmail,
-  metricModel,
-  metricServiceType,
-  metricWaitTimeMin,
-  metricWaitTimeMinStats,
-  metricRepeatVisitPct,
-  metricRepeatVisitPctStats,
   metricNotes,
 ];

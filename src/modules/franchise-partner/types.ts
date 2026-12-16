@@ -11,11 +11,11 @@ export type RegionValue = (typeof REGION_OPTIONS)[number];
 export const PRIORITY_OPTIONS = ['Low', 'Medium', 'High', 'Critical'] as const;
 export type PriorityValue = (typeof PRIORITY_OPTIONS)[number];
 
+export const OWNERSHIP_OPTIONS = ['Owned', 'Leased', 'Franchise', 'Partner'] as const;
+export type OwnershipValue = (typeof OWNERSHIP_OPTIONS)[number];
+
 export const CATEGORY_OPTIONS = ['Standard', 'Premium', 'Fleet', 'Community'] as const;
 export type CategoryValue = (typeof CATEGORY_OPTIONS)[number];
-
-export const SERVICE_TYPE_OPTIONS = ['Periodic', 'Repair', 'Accident', 'Warranty', 'Custom'] as const;
-export type ServiceTypeValue = (typeof SERVICE_TYPE_OPTIONS)[number];
 
 export type FranchisePartnerRecord = {
   id: string;
@@ -26,6 +26,10 @@ export type FranchisePartnerRecord = {
   priority: PriorityValue;
   owner: string;
   createdOn: string;
+  setupCostInr?: number;
+  headcount?: number;
+  ownership: OwnershipValue;
+  city?: string;
   turnaroundHrs?: number;
   totalInr?: number;
   scorePct?: number;
@@ -33,10 +37,6 @@ export type FranchisePartnerRecord = {
   urgent?: boolean;
   category: CategoryValue;
   contactEmail?: string;
-  model?: string;
-  serviceType: ServiceTypeValue;
-  waitTimeMin?: number;
-  repeatVisitPct?: number;
   notes?: string;
 };
 
@@ -50,6 +50,10 @@ export const FIELD_KEYS = [
   'priority',
   'owner',
   'createdOn',
+  'setupCostInr',
+  'headcount',
+  'ownership',
+  'city',
   'turnaroundHrs',
   'totalInr',
   'scorePct',
@@ -57,10 +61,6 @@ export const FIELD_KEYS = [
   'urgent',
   'category',
   'contactEmail',
-  'model',
-  'serviceType',
-  'waitTimeMin',
-  'repeatVisitPct',
   'notes',
 ] as const;
 

@@ -45,6 +45,30 @@ export function formatCreatedOn(row: PickupRouteRecord): string {
   return fmtDate(value);
 }
 
+export function formatDistanceKm(row: PickupRouteRecord): string {
+  const value = row.distanceKm;
+  if (typeof value !== 'number' || Number.isNaN(value)) return '-';
+  return fmtNumber(value, 1) + ' km';
+}
+
+export function formatCity(row: PickupRouteRecord): string {
+  const value = row.city;
+  if (!value) return '-';
+  return String(value);
+}
+
+export function formatPincode(row: PickupRouteRecord): string {
+  const value = row.pincode;
+  if (!value) return '-';
+  return String(value);
+}
+
+export function formatPickupRequired(row: PickupRouteRecord): string {
+  const value = row.pickupRequired;
+  if (typeof value !== 'boolean') return '-';
+  return value ? 'Yes' : 'No';
+}
+
 export function formatWaitTimeMin(row: PickupRouteRecord): string {
   const value = row.waitTimeMin;
   if (typeof value !== 'number' || Number.isNaN(value)) return '-';
@@ -69,8 +93,8 @@ export function formatNextServiceDue(row: PickupRouteRecord): string {
   return fmtDate(value);
 }
 
-export function formatPickupRequired(row: PickupRouteRecord): string {
-  const value = row.pickupRequired;
+export function formatUrgent(row: PickupRouteRecord): string {
+  const value = row.urgent;
   if (typeof value !== 'boolean') return '-';
   return value ? 'Yes' : 'No';
 }
@@ -87,30 +111,6 @@ export function formatContactEmail(row: PickupRouteRecord): string {
   return String(value);
 }
 
-export function formatPincode(row: PickupRouteRecord): string {
-  const value = row.pincode;
-  if (!value) return '-';
-  return String(value);
-}
-
-export function formatServiceDate(row: PickupRouteRecord): string {
-  const value = row.serviceDate;
-  if (!value) return '-';
-  return fmtDate(value);
-}
-
-export function formatContactPerson(row: PickupRouteRecord): string {
-  const value = row.contactPerson;
-  if (!value) return '-';
-  return String(value);
-}
-
-export function formatOpenIssues(row: PickupRouteRecord): string {
-  const value = row.openIssues;
-  if (typeof value !== 'number' || Number.isNaN(value)) return '-';
-  return fmtNumber(value, 0);
-}
-
 export function formatNotes(row: PickupRouteRecord): string {
   const value = row.notes;
   if (!value) return '-';
@@ -125,16 +125,16 @@ export const formatters: Record<string, (row: PickupRouteRecord) => string> = {
   priority: formatPriority,
   owner: formatOwner,
   createdOn: formatCreatedOn,
+  distanceKm: formatDistanceKm,
+  city: formatCity,
+  pincode: formatPincode,
+  pickupRequired: formatPickupRequired,
   waitTimeMin: formatWaitTimeMin,
   totalInr: formatTotalInr,
   scorePct: formatScorePct,
   nextServiceDue: formatNextServiceDue,
-  pickupRequired: formatPickupRequired,
+  urgent: formatUrgent,
   bayType: formatBayType,
   contactEmail: formatContactEmail,
-  pincode: formatPincode,
-  serviceDate: formatServiceDate,
-  contactPerson: formatContactPerson,
-  openIssues: formatOpenIssues,
   notes: formatNotes,
 };

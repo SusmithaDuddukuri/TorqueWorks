@@ -111,6 +111,66 @@ export const fieldCreatedOn: FormFieldDef = {
   }
 };
 
+export const fieldDistanceKm: FormFieldDef = {
+  key: 'distanceKm',
+  label: 'Distance',
+  type: 'number',
+  required: false,
+  placeholder: 'e.g. 41',
+  help: 'Distance recorded for the pickup route. Measured in km. Allowed range 1 to 80.',
+  min: 1,
+  max: 80,
+  step: 0.1,
+  initial: () => '',
+  toValue(raw) {
+    if (typeof raw !== 'string' || raw.trim() === '') return undefined;
+    return Number(raw);
+  }
+};
+
+export const fieldCity: FormFieldDef = {
+  key: 'city',
+  label: 'City',
+  type: 'text',
+  required: false,
+  placeholder: 'Enter city',
+  help: 'City recorded for the pickup route.',
+  initial: () => '',
+  toValue(raw) {
+    if (typeof raw !== 'string') return undefined;
+    const trimmed = raw.trim();
+    return trimmed === '' ? undefined : trimmed;
+  }
+};
+
+export const fieldPincode: FormFieldDef = {
+  key: 'pincode',
+  label: 'PIN code',
+  type: 'text',
+  required: false,
+  placeholder: 'Enter pin code',
+  help: 'PIN code recorded for the pickup route.',
+  initial: () => '',
+  toValue(raw) {
+    if (typeof raw !== 'string') return undefined;
+    const trimmed = raw.trim();
+    return trimmed === '' ? undefined : trimmed;
+  }
+};
+
+export const fieldPickupRequired: FormFieldDef = {
+  key: 'pickupRequired',
+  label: 'Pickup required',
+  type: 'bool',
+  required: false,
+  placeholder: 'Enter pickup required',
+  help: 'Pickup required recorded for the pickup route.',
+  initial: () => false,
+  toValue(raw) {
+    return Boolean(raw);
+  }
+};
+
 export const fieldWaitTimeMin: FormFieldDef = {
   key: 'waitTimeMin',
   label: 'Wait time',
@@ -177,13 +237,13 @@ export const fieldNextServiceDue: FormFieldDef = {
   }
 };
 
-export const fieldPickupRequired: FormFieldDef = {
-  key: 'pickupRequired',
-  label: 'Pickup required',
+export const fieldUrgent: FormFieldDef = {
+  key: 'urgent',
+  label: 'Urgent',
   type: 'bool',
   required: false,
-  placeholder: 'Enter pickup required',
-  help: 'Pickup required recorded for the pickup route.',
+  placeholder: 'Enter urgent',
+  help: 'Urgent recorded for the pickup route.',
   initial: () => false,
   toValue(raw) {
     return Boolean(raw);
@@ -221,68 +281,6 @@ export const fieldContactEmail: FormFieldDef = {
   }
 };
 
-export const fieldPincode: FormFieldDef = {
-  key: 'pincode',
-  label: 'PIN code',
-  type: 'text',
-  required: false,
-  placeholder: 'Enter pin code',
-  help: 'PIN code recorded for the pickup route.',
-  initial: () => '',
-  toValue(raw) {
-    if (typeof raw !== 'string') return undefined;
-    const trimmed = raw.trim();
-    return trimmed === '' ? undefined : trimmed;
-  }
-};
-
-export const fieldServiceDate: FormFieldDef = {
-  key: 'serviceDate',
-  label: 'Service date',
-  type: 'date',
-  required: false,
-  placeholder: 'YYYY-MM-DD',
-  help: 'Service date recorded for the pickup route.',
-  initial: () => '',
-  toValue(raw) {
-    if (typeof raw !== 'string') return undefined;
-    const trimmed = raw.trim();
-    return trimmed === '' ? undefined : trimmed;
-  }
-};
-
-export const fieldContactPerson: FormFieldDef = {
-  key: 'contactPerson',
-  label: 'Contact person',
-  type: 'text',
-  required: false,
-  placeholder: 'Enter contact person',
-  help: 'Contact person recorded for the pickup route.',
-  initial: () => '',
-  toValue(raw) {
-    if (typeof raw !== 'string') return undefined;
-    const trimmed = raw.trim();
-    return trimmed === '' ? undefined : trimmed;
-  }
-};
-
-export const fieldOpenIssues: FormFieldDef = {
-  key: 'openIssues',
-  label: 'Open issues',
-  type: 'number',
-  required: false,
-  placeholder: 'e.g. 20',
-  help: 'Open issues recorded for the pickup route. Allowed range 0 to 40.',
-  min: 0,
-  max: 40,
-  step: 1,
-  initial: () => '',
-  toValue(raw) {
-    if (typeof raw !== 'string' || raw.trim() === '') return undefined;
-    return Number(raw);
-  }
-};
-
 export const fieldNotes: FormFieldDef = {
   key: 'notes',
   label: 'Notes',
@@ -306,16 +304,16 @@ export const formFields: FormFieldDef[] = [
   fieldPriority,
   fieldOwner,
   fieldCreatedOn,
+  fieldDistanceKm,
+  fieldCity,
+  fieldPincode,
+  fieldPickupRequired,
   fieldWaitTimeMin,
   fieldTotalInr,
   fieldScorePct,
   fieldNextServiceDue,
-  fieldPickupRequired,
+  fieldUrgent,
   fieldBayType,
   fieldContactEmail,
-  fieldPincode,
-  fieldServiceDate,
-  fieldContactPerson,
-  fieldOpenIssues,
   fieldNotes,
 ];

@@ -79,6 +79,56 @@ export const filterCreatedOn: FilterDef<ServiceBayRecord> = {
   }
 };
 
+export const filterBayCount: FilterDef<ServiceBayRecord> = {
+  key: 'bayCount',
+  label: 'Service bays',
+  kind: 'range',
+  test(row, value) {
+    const v = row.bayCount;
+    if (typeof v !== 'number') return value.min === undefined && value.max === undefined;
+    if (value.min !== undefined && v < value.min) return false;
+    if (value.max !== undefined && v > value.max) return false;
+    return true;
+  }
+};
+
+export const filterUtilizationPct: FilterDef<ServiceBayRecord> = {
+  key: 'utilizationPct',
+  label: 'Bay utilization',
+  kind: 'range',
+  test(row, value) {
+    const v = row.utilizationPct;
+    if (typeof v !== 'number') return value.min === undefined && value.max === undefined;
+    if (value.min !== undefined && v < value.min) return false;
+    if (value.max !== undefined && v > value.max) return false;
+    return true;
+  }
+};
+
+export const filterBayType: FilterDef<ServiceBayRecord> = {
+  key: 'bayType',
+  label: 'Bay type',
+  kind: 'select',
+  options: ['Quick service', 'General repair', 'Electrical', 'Tyre and wheel', 'Body and paint'],
+  test(row, value) {
+    if (!value.selected) return true;
+    return row.bayType === value.selected;
+  }
+};
+
+export const filterWaitTimeMin: FilterDef<ServiceBayRecord> = {
+  key: 'waitTimeMin',
+  label: 'Wait time',
+  kind: 'range',
+  test(row, value) {
+    const v = row.waitTimeMin;
+    if (typeof v !== 'number') return value.min === undefined && value.max === undefined;
+    if (value.min !== undefined && v < value.min) return false;
+    if (value.max !== undefined && v > value.max) return false;
+    return true;
+  }
+};
+
 export const filterTurnaroundHrs: FilterDef<ServiceBayRecord> = {
   key: 'turnaroundHrs',
   label: 'Turnaround time',
@@ -162,51 +212,6 @@ export const filterContactEmail: FilterDef<ServiceBayRecord> = {
   }
 };
 
-export const filterCity: FilterDef<ServiceBayRecord> = {
-  key: 'city',
-  label: 'City',
-  kind: 'text',
-  test(row, value) {
-    if (!value.text) return true;
-    return String(row.city ?? '').toLowerCase().includes(value.text.toLowerCase());
-  }
-};
-
-export const filterWaitTimeMin: FilterDef<ServiceBayRecord> = {
-  key: 'waitTimeMin',
-  label: 'Wait time',
-  kind: 'range',
-  test(row, value) {
-    const v = row.waitTimeMin;
-    if (typeof v !== 'number') return value.min === undefined && value.max === undefined;
-    if (value.min !== undefined && v < value.min) return false;
-    if (value.max !== undefined && v > value.max) return false;
-    return true;
-  }
-};
-
-export const filterCategory: FilterDef<ServiceBayRecord> = {
-  key: 'category',
-  label: 'Category',
-  kind: 'select',
-  options: ['Standard', 'Premium', 'Fleet', 'Community'],
-  test(row, value) {
-    if (!value.selected) return true;
-    return row.category === value.selected;
-  }
-};
-
-export const filterTier: FilterDef<ServiceBayRecord> = {
-  key: 'tier',
-  label: 'Service tier',
-  kind: 'select',
-  options: ['Bronze', 'Silver', 'Gold', 'Platinum'],
-  test(row, value) {
-    if (!value.selected) return true;
-    return row.tier === value.selected;
-  }
-};
-
 export const filterNotes: FilterDef<ServiceBayRecord> = {
   key: 'notes',
   label: 'Notes',
@@ -225,6 +230,10 @@ export const filters: FilterDef<ServiceBayRecord>[] = [
   filterPriority,
   filterOwner,
   filterCreatedOn,
+  filterBayCount,
+  filterUtilizationPct,
+  filterBayType,
+  filterWaitTimeMin,
   filterTurnaroundHrs,
   filterSetupCostInr,
   filterScorePct,
@@ -232,8 +241,4 @@ export const filters: FilterDef<ServiceBayRecord>[] = [
   filterPickupRequired,
   filterServiceType,
   filterContactEmail,
-  filterCity,
-  filterWaitTimeMin,
-  filterCategory,
-  filterTier,
 ];

@@ -53,32 +53,60 @@ export const docs: FieldDoc[] = [
     example: '2023-05-05'
   },
   {
+    key: 'bayCount',
+    label: 'Service bays',
+    type: 'number',
+    description: 'Service bays recorded for the service bay.',
+    example: '5'
+  },
+  {
+    key: 'utilizationPct',
+    label: 'Bay utilization',
+    type: 'percent',
+    description: 'Bay utilization recorded for the service bay.',
+    example: '29.4'
+  },
+  {
+    key: 'bayType',
+    label: 'Bay type',
+    type: 'enum',
+    description: 'Bay type recorded for the service bay. One of Quick service, General repair, Electrical, Tyre and wheel, Body and paint.',
+    example: 'General repair'
+  },
+  {
+    key: 'waitTimeMin',
+    label: 'Wait time',
+    type: 'number',
+    description: 'Wait time recorded for the service bay. Measured in min.',
+    example: '121'
+  },
+  {
     key: 'turnaroundHrs',
     label: 'Turnaround time',
     type: 'number',
     description: 'Turnaround time recorded for the service bay. Measured in h.',
-    example: '20.8'
+    example: '108.6'
   },
   {
     key: 'setupCostInr',
     label: 'Setup cost',
     type: 'money',
     description: 'Setup cost recorded for the service bay.',
-    example: '1504170'
+    example: '2215423'
   },
   {
     key: 'scorePct',
     label: 'Audit score',
     type: 'percent',
     description: 'Audit score recorded for the service bay.',
-    example: '55.6'
+    example: '72.5'
   },
   {
     key: 'serviceDate',
     label: 'Service date',
     type: 'date',
     description: 'Service date recorded for the service bay.',
-    example: '2026-03-07'
+    example: '2025-12-05'
   },
   {
     key: 'pickupRequired',
@@ -92,48 +120,20 @@ export const docs: FieldDoc[] = [
     label: 'Service type',
     type: 'enum',
     description: 'Service type recorded for the service bay. One of Periodic, Repair, Accident, Warranty, Custom.',
-    example: 'Accident'
+    example: 'Repair'
   },
   {
     key: 'contactEmail',
     label: 'Contact email',
     type: 'email',
     description: 'Contact email recorded for the service bay.',
-    example: 'nisha.pillai@torqueworks-partners.in'
-  },
-  {
-    key: 'city',
-    label: 'City',
-    type: 'text',
-    description: 'City recorded for the service bay.',
-    example: 'Coimbatore'
-  },
-  {
-    key: 'waitTimeMin',
-    label: 'Wait time',
-    type: 'number',
-    description: 'Wait time recorded for the service bay. Measured in min.',
-    example: '81'
-  },
-  {
-    key: 'category',
-    label: 'Category',
-    type: 'enum',
-    description: 'Category recorded for the service bay. One of Standard, Premium, Fleet, Community.',
-    example: 'Fleet'
-  },
-  {
-    key: 'tier',
-    label: 'Service tier',
-    type: 'enum',
-    description: 'Service tier recorded for the service bay. One of Bronze, Silver, Gold, Platinum.',
-    example: 'Bronze'
+    example: 'manish.tiwari@torqueworks-partners.in'
   },
   {
     key: 'notes',
     label: 'Notes',
     type: 'longtext',
     description: 'Free-form remarks about the service bay.',
-    example: 'Mechanic recommended replacing tyres within a month.'
+    example: 'Awaiting spare part delivery from the supplier.'
   },
 ];

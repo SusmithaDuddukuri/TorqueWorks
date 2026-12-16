@@ -53,60 +53,18 @@ export const docs: FieldDoc[] = [
     example: '2023-01-20'
   },
   {
-    key: 'bayCount',
-    label: 'Service bays',
+    key: 'distanceKm',
+    label: 'Distance',
     type: 'number',
-    description: 'Service bays recorded for the mobile service van.',
-    example: '12'
-  },
-  {
-    key: 'totalInr',
-    label: 'Total amount',
-    type: 'money',
-    description: 'Total amount recorded for the mobile service van.',
-    example: '18932'
-  },
-  {
-    key: 'repeatVisitPct',
-    label: 'Repeat visit rate',
-    type: 'percent',
-    description: 'Repeat visit rate recorded for the mobile service van.',
-    example: '54.2'
-  },
-  {
-    key: 'serviceDate',
-    label: 'Service date',
-    type: 'date',
-    description: 'Service date recorded for the mobile service van.',
-    example: '2025-07-29'
+    description: 'Distance recorded for the mobile service van. Measured in km.',
+    example: '37.8'
   },
   {
     key: 'homeService',
     label: 'Home service',
     type: 'bool',
     description: 'Home service recorded for the mobile service van.',
-    example: 'false'
-  },
-  {
-    key: 'channel',
-    label: 'Channel',
-    type: 'enum',
-    description: 'Channel recorded for the mobile service van. One of Walk-in, Phone, Mobile app, Website, Partner.',
-    example: 'Phone'
-  },
-  {
-    key: 'contactEmail',
-    label: 'Contact email',
-    type: 'email',
-    description: 'Contact email recorded for the mobile service van.',
-    example: 'meera.reddy@torqueworks-partners.in'
-  },
-  {
-    key: 'pincode',
-    label: 'PIN code',
-    type: 'text',
-    description: 'PIN code recorded for the mobile service van.',
-    example: '154463'
+    example: 'true'
   },
   {
     key: 'pickupRequired',
@@ -116,18 +74,60 @@ export const docs: FieldDoc[] = [
     example: 'false'
   },
   {
-    key: 'npsScore',
-    label: 'Net promoter score',
-    type: 'number',
-    description: 'Net promoter score recorded for the mobile service van.',
-    example: '88'
+    key: 'vehicleType',
+    label: 'Vehicle type',
+    type: 'enum',
+    description: 'Vehicle type recorded for the mobile service van. One of Bicycle, Scooter, Motorcycle, E-bike, E-scooter.',
+    example: 'Bicycle'
   },
   {
-    key: 'waitTimeMin',
-    label: 'Wait time',
+    key: 'bayCount',
+    label: 'Service bays',
     type: 'number',
-    description: 'Wait time recorded for the mobile service van. Measured in min.',
-    example: '136'
+    description: 'Service bays recorded for the mobile service van.',
+    example: '16'
+  },
+  {
+    key: 'totalInr',
+    label: 'Total amount',
+    type: 'money',
+    description: 'Total amount recorded for the mobile service van.',
+    example: '35363'
+  },
+  {
+    key: 'repeatVisitPct',
+    label: 'Repeat visit rate',
+    type: 'percent',
+    description: 'Repeat visit rate recorded for the mobile service van.',
+    example: '16.4'
+  },
+  {
+    key: 'serviceDate',
+    label: 'Service date',
+    type: 'date',
+    description: 'Service date recorded for the mobile service van.',
+    example: '2025-07-21'
+  },
+  {
+    key: 'verified',
+    label: 'Verified',
+    type: 'bool',
+    description: 'Verified recorded for the mobile service van.',
+    example: 'false'
+  },
+  {
+    key: 'channel',
+    label: 'Channel',
+    type: 'enum',
+    description: 'Channel recorded for the mobile service van. One of Walk-in, Phone, Mobile app, Website, Partner.',
+    example: 'Partner'
+  },
+  {
+    key: 'contactEmail',
+    label: 'Contact email',
+    type: 'email',
+    description: 'Contact email recorded for the mobile service van.',
+    example: 'nisha.pillai@torqueworks-partners.in'
   },
   {
     key: 'notes',

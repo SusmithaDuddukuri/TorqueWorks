@@ -66,6 +66,33 @@ export const meta: ModuleMeta = {
       required: true
     },
     {
+      key: 'distanceKm',
+      label: 'Distance',
+      type: 'number',
+      unit: 'km',
+      min: 1,
+      max: 80,
+      required: false
+    },
+    {
+      key: 'city',
+      label: 'City',
+      type: 'text',
+      required: false
+    },
+    {
+      key: 'pincode',
+      label: 'PIN code',
+      type: 'text',
+      required: false
+    },
+    {
+      key: 'pickupRequired',
+      label: 'Pickup required',
+      type: 'bool',
+      required: false
+    },
+    {
       key: 'waitTimeMin',
       label: 'Wait time',
       type: 'number',
@@ -97,8 +124,8 @@ export const meta: ModuleMeta = {
       required: false
     },
     {
-      key: 'pickupRequired',
-      label: 'Pickup required',
+      key: 'urgent',
+      label: 'Urgent',
       type: 'bool',
       required: false
     },
@@ -113,32 +140,6 @@ export const meta: ModuleMeta = {
       key: 'contactEmail',
       label: 'Contact email',
       type: 'email',
-      required: false
-    },
-    {
-      key: 'pincode',
-      label: 'PIN code',
-      type: 'text',
-      required: false
-    },
-    {
-      key: 'serviceDate',
-      label: 'Service date',
-      type: 'date',
-      required: false
-    },
-    {
-      key: 'contactPerson',
-      label: 'Contact person',
-      type: 'text',
-      required: false
-    },
-    {
-      key: 'openIssues',
-      label: 'Open issues',
-      type: 'number',
-      min: 0,
-      max: 40,
       required: false
     },
     {

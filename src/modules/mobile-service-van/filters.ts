@@ -79,6 +79,50 @@ export const filterCreatedOn: FilterDef<MobileServiceVanRecord> = {
   }
 };
 
+export const filterDistanceKm: FilterDef<MobileServiceVanRecord> = {
+  key: 'distanceKm',
+  label: 'Distance',
+  kind: 'range',
+  test(row, value) {
+    const v = row.distanceKm;
+    if (typeof v !== 'number') return value.min === undefined && value.max === undefined;
+    if (value.min !== undefined && v < value.min) return false;
+    if (value.max !== undefined && v > value.max) return false;
+    return true;
+  }
+};
+
+export const filterHomeService: FilterDef<MobileServiceVanRecord> = {
+  key: 'homeService',
+  label: 'Home service',
+  kind: 'bool',
+  test(row, value) {
+    if (value.bool === undefined) return true;
+    return Boolean(row.homeService) === value.bool;
+  }
+};
+
+export const filterPickupRequired: FilterDef<MobileServiceVanRecord> = {
+  key: 'pickupRequired',
+  label: 'Pickup required',
+  kind: 'bool',
+  test(row, value) {
+    if (value.bool === undefined) return true;
+    return Boolean(row.pickupRequired) === value.bool;
+  }
+};
+
+export const filterVehicleType: FilterDef<MobileServiceVanRecord> = {
+  key: 'vehicleType',
+  label: 'Vehicle type',
+  kind: 'select',
+  options: ['Bicycle', 'Scooter', 'Motorcycle', 'E-bike', 'E-scooter'],
+  test(row, value) {
+    if (!value.selected) return true;
+    return row.vehicleType === value.selected;
+  }
+};
+
 export const filterBayCount: FilterDef<MobileServiceVanRecord> = {
   key: 'bayCount',
   label: 'Service bays',
@@ -131,13 +175,13 @@ export const filterServiceDate: FilterDef<MobileServiceVanRecord> = {
   }
 };
 
-export const filterHomeService: FilterDef<MobileServiceVanRecord> = {
-  key: 'homeService',
-  label: 'Home service',
+export const filterVerified: FilterDef<MobileServiceVanRecord> = {
+  key: 'verified',
+  label: 'Verified',
   kind: 'bool',
   test(row, value) {
     if (value.bool === undefined) return true;
-    return Boolean(row.homeService) === value.bool;
+    return Boolean(row.verified) === value.bool;
   }
 };
 
@@ -162,52 +206,6 @@ export const filterContactEmail: FilterDef<MobileServiceVanRecord> = {
   }
 };
 
-export const filterPincode: FilterDef<MobileServiceVanRecord> = {
-  key: 'pincode',
-  label: 'PIN code',
-  kind: 'text',
-  test(row, value) {
-    if (!value.text) return true;
-    return String(row.pincode ?? '').toLowerCase().includes(value.text.toLowerCase());
-  }
-};
-
-export const filterPickupRequired: FilterDef<MobileServiceVanRecord> = {
-  key: 'pickupRequired',
-  label: 'Pickup required',
-  kind: 'bool',
-  test(row, value) {
-    if (value.bool === undefined) return true;
-    return Boolean(row.pickupRequired) === value.bool;
-  }
-};
-
-export const filterNpsScore: FilterDef<MobileServiceVanRecord> = {
-  key: 'npsScore',
-  label: 'Net promoter score',
-  kind: 'range',
-  test(row, value) {
-    const v = row.npsScore;
-    if (typeof v !== 'number') return value.min === undefined && value.max === undefined;
-    if (value.min !== undefined && v < value.min) return false;
-    if (value.max !== undefined && v > value.max) return false;
-    return true;
-  }
-};
-
-export const filterWaitTimeMin: FilterDef<MobileServiceVanRecord> = {
-  key: 'waitTimeMin',
-  label: 'Wait time',
-  kind: 'range',
-  test(row, value) {
-    const v = row.waitTimeMin;
-    if (typeof v !== 'number') return value.min === undefined && value.max === undefined;
-    if (value.min !== undefined && v < value.min) return false;
-    if (value.max !== undefined && v > value.max) return false;
-    return true;
-  }
-};
-
 export const filterNotes: FilterDef<MobileServiceVanRecord> = {
   key: 'notes',
   label: 'Notes',
@@ -226,15 +224,15 @@ export const filters: FilterDef<MobileServiceVanRecord>[] = [
   filterPriority,
   filterOwner,
   filterCreatedOn,
+  filterDistanceKm,
+  filterHomeService,
+  filterPickupRequired,
+  filterVehicleType,
   filterBayCount,
   filterTotalInr,
   filterRepeatVisitPct,
   filterServiceDate,
-  filterHomeService,
+  filterVerified,
   filterChannel,
   filterContactEmail,
-  filterPincode,
-  filterPickupRequired,
-  filterNpsScore,
-  filterWaitTimeMin,
 ];

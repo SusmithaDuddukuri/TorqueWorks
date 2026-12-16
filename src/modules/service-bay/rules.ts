@@ -22,6 +22,39 @@ export const rulePriority: Rule<ServiceBayRecord> = {
   }
 };
 
+export const ruleBayCount: Rule<ServiceBayRecord> = {
+  key: 'bayCount',
+  label: 'Service bays near upper limit',
+  severity: 'info',
+  test(row) {
+    const v = row.bayCount;
+    if (typeof v !== 'number') return null;
+    return v > 22 ? 'Service bays is ' + v + ', above the watch level of 22.' : null;
+  }
+};
+
+export const ruleUtilizationPct: Rule<ServiceBayRecord> = {
+  key: 'utilizationPct',
+  label: 'Bay utilization is very high',
+  severity: 'warn',
+  test(row) {
+    const v = row.utilizationPct;
+    if (typeof v !== 'number') return null;
+    return v > 90 ? 'Bay utilization is ' + v + '%, beyond the upper threshold of 90%.' : null;
+  }
+};
+
+export const ruleWaitTimeMin: Rule<ServiceBayRecord> = {
+  key: 'waitTimeMin',
+  label: 'Wait time near upper limit',
+  severity: 'info',
+  test(row) {
+    const v = row.waitTimeMin;
+    if (typeof v !== 'number') return null;
+    return v > 221 ? 'Wait time is ' + v + ', above the watch level of 221.' : null;
+  }
+};
+
 export const ruleTurnaroundHrs: Rule<ServiceBayRecord> = {
   key: 'turnaroundHrs',
   label: 'Turnaround time near upper limit',
@@ -44,21 +77,12 @@ export const ruleScorePct: Rule<ServiceBayRecord> = {
   }
 };
 
-export const ruleWaitTimeMin: Rule<ServiceBayRecord> = {
-  key: 'waitTimeMin',
-  label: 'Wait time near upper limit',
-  severity: 'info',
-  test(row) {
-    const v = row.waitTimeMin;
-    if (typeof v !== 'number') return null;
-    return v > 221 ? 'Wait time is ' + v + ', above the watch level of 221.' : null;
-  }
-};
-
 export const rules: Rule<ServiceBayRecord>[] = [
   ruleStatus,
   rulePriority,
+  ruleBayCount,
+  ruleUtilizationPct,
+  ruleWaitTimeMin,
   ruleTurnaroundHrs,
   ruleScorePct,
-  ruleWaitTimeMin,
 ];

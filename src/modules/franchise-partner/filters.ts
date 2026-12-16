@@ -79,6 +79,53 @@ export const filterCreatedOn: FilterDef<FranchisePartnerRecord> = {
   }
 };
 
+export const filterSetupCostInr: FilterDef<FranchisePartnerRecord> = {
+  key: 'setupCostInr',
+  label: 'Setup cost',
+  kind: 'range',
+  test(row, value) {
+    const v = row.setupCostInr;
+    if (typeof v !== 'number') return value.min === undefined && value.max === undefined;
+    if (value.min !== undefined && v < value.min) return false;
+    if (value.max !== undefined && v > value.max) return false;
+    return true;
+  }
+};
+
+export const filterHeadcount: FilterDef<FranchisePartnerRecord> = {
+  key: 'headcount',
+  label: 'Team size',
+  kind: 'range',
+  test(row, value) {
+    const v = row.headcount;
+    if (typeof v !== 'number') return value.min === undefined && value.max === undefined;
+    if (value.min !== undefined && v < value.min) return false;
+    if (value.max !== undefined && v > value.max) return false;
+    return true;
+  }
+};
+
+export const filterOwnership: FilterDef<FranchisePartnerRecord> = {
+  key: 'ownership',
+  label: 'Ownership',
+  kind: 'select',
+  options: ['Owned', 'Leased', 'Franchise', 'Partner'],
+  test(row, value) {
+    if (!value.selected) return true;
+    return row.ownership === value.selected;
+  }
+};
+
+export const filterCity: FilterDef<FranchisePartnerRecord> = {
+  key: 'city',
+  label: 'City',
+  kind: 'text',
+  test(row, value) {
+    if (!value.text) return true;
+    return String(row.city ?? '').toLowerCase().includes(value.text.toLowerCase());
+  }
+};
+
 export const filterTurnaroundHrs: FilterDef<FranchisePartnerRecord> = {
   key: 'turnaroundHrs',
   label: 'Turnaround time',
@@ -162,53 +209,6 @@ export const filterContactEmail: FilterDef<FranchisePartnerRecord> = {
   }
 };
 
-export const filterModel: FilterDef<FranchisePartnerRecord> = {
-  key: 'model',
-  label: 'Model',
-  kind: 'text',
-  test(row, value) {
-    if (!value.text) return true;
-    return String(row.model ?? '').toLowerCase().includes(value.text.toLowerCase());
-  }
-};
-
-export const filterServiceType: FilterDef<FranchisePartnerRecord> = {
-  key: 'serviceType',
-  label: 'Service type',
-  kind: 'select',
-  options: ['Periodic', 'Repair', 'Accident', 'Warranty', 'Custom'],
-  test(row, value) {
-    if (!value.selected) return true;
-    return row.serviceType === value.selected;
-  }
-};
-
-export const filterWaitTimeMin: FilterDef<FranchisePartnerRecord> = {
-  key: 'waitTimeMin',
-  label: 'Wait time',
-  kind: 'range',
-  test(row, value) {
-    const v = row.waitTimeMin;
-    if (typeof v !== 'number') return value.min === undefined && value.max === undefined;
-    if (value.min !== undefined && v < value.min) return false;
-    if (value.max !== undefined && v > value.max) return false;
-    return true;
-  }
-};
-
-export const filterRepeatVisitPct: FilterDef<FranchisePartnerRecord> = {
-  key: 'repeatVisitPct',
-  label: 'Repeat visit rate',
-  kind: 'range',
-  test(row, value) {
-    const v = row.repeatVisitPct;
-    if (typeof v !== 'number') return value.min === undefined && value.max === undefined;
-    if (value.min !== undefined && v < value.min) return false;
-    if (value.max !== undefined && v > value.max) return false;
-    return true;
-  }
-};
-
 export const filterNotes: FilterDef<FranchisePartnerRecord> = {
   key: 'notes',
   label: 'Notes',
@@ -227,6 +227,10 @@ export const filters: FilterDef<FranchisePartnerRecord>[] = [
   filterPriority,
   filterOwner,
   filterCreatedOn,
+  filterSetupCostInr,
+  filterHeadcount,
+  filterOwnership,
+  filterCity,
   filterTurnaroundHrs,
   filterTotalInr,
   filterScorePct,
@@ -234,8 +238,4 @@ export const filters: FilterDef<FranchisePartnerRecord>[] = [
   filterUrgent,
   filterCategory,
   filterContactEmail,
-  filterModel,
-  filterServiceType,
-  filterWaitTimeMin,
-  filterRepeatVisitPct,
 ];

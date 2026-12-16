@@ -14,9 +14,9 @@ export function searchText(row: PickupRouteRecord): string {
     row.region,
     row.priority,
     row.owner,
+    row.city,
+    row.pincode,
     row.bayType,
     row.contactEmail,
-    row.pincode,
-    row.contactPerson,
   ].join(' ');
 }

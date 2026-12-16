@@ -11,14 +11,11 @@ export type RegionValue = (typeof REGION_OPTIONS)[number];
 export const PRIORITY_OPTIONS = ['Low', 'Medium', 'High', 'Critical'] as const;
 export type PriorityValue = (typeof PRIORITY_OPTIONS)[number];
 
+export const BAY_TYPE_OPTIONS = ['Quick service', 'General repair', 'Electrical', 'Tyre and wheel', 'Body and paint'] as const;
+export type BayTypeValue = (typeof BAY_TYPE_OPTIONS)[number];
+
 export const SERVICE_TYPE_OPTIONS = ['Periodic', 'Repair', 'Accident', 'Warranty', 'Custom'] as const;
 export type ServiceTypeValue = (typeof SERVICE_TYPE_OPTIONS)[number];
-
-export const CATEGORY_OPTIONS = ['Standard', 'Premium', 'Fleet', 'Community'] as const;
-export type CategoryValue = (typeof CATEGORY_OPTIONS)[number];
-
-export const TIER_OPTIONS = ['Bronze', 'Silver', 'Gold', 'Platinum'] as const;
-export type TierValue = (typeof TIER_OPTIONS)[number];
 
 export type ServiceBayRecord = {
   id: string;
@@ -29,6 +26,10 @@ export type ServiceBayRecord = {
   priority: PriorityValue;
   owner: string;
   createdOn: string;
+  bayCount?: number;
+  utilizationPct?: number;
+  bayType: BayTypeValue;
+  waitTimeMin?: number;
   turnaroundHrs?: number;
   setupCostInr?: number;
   scorePct?: number;
@@ -36,10 +37,6 @@ export type ServiceBayRecord = {
   pickupRequired?: boolean;
   serviceType: ServiceTypeValue;
   contactEmail?: string;
-  city?: string;
-  waitTimeMin?: number;
-  category: CategoryValue;
-  tier: TierValue;
   notes?: string;
 };
 
@@ -53,6 +50,10 @@ export const FIELD_KEYS = [
   'priority',
   'owner',
   'createdOn',
+  'bayCount',
+  'utilizationPct',
+  'bayType',
+  'waitTimeMin',
   'turnaroundHrs',
   'setupCostInr',
   'scorePct',
@@ -60,10 +61,6 @@ export const FIELD_KEYS = [
   'pickupRequired',
   'serviceType',
   'contactEmail',
-  'city',
-  'waitTimeMin',
-  'category',
-  'tier',
   'notes',
 ] as const;
 
