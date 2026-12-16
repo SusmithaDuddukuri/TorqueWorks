@@ -79,6 +79,49 @@ export const filterCreatedOn: FilterDef<PickupRouteRecord> = {
   }
 };
 
+export const filterDistanceKm: FilterDef<PickupRouteRecord> = {
+  key: 'distanceKm',
+  label: 'Distance',
+  kind: 'range',
+  test(row, value) {
+    const v = row.distanceKm;
+    if (typeof v !== 'number') return value.min === undefined && value.max === undefined;
+    if (value.min !== undefined && v < value.min) return false;
+    if (value.max !== undefined && v > value.max) return false;
+    return true;
+  }
+};
+
+export const filterCity: FilterDef<PickupRouteRecord> = {
+  key: 'city',
+  label: 'City',
+  kind: 'text',
+  test(row, value) {
+    if (!value.text) return true;
+    return String(row.city ?? '').toLowerCase().includes(value.text.toLowerCase());
+  }
+};
+
+export const filterPincode: FilterDef<PickupRouteRecord> = {
+  key: 'pincode',
+  label: 'PIN code',
+  kind: 'text',
+  test(row, value) {
+    if (!value.text) return true;
+    return String(row.pincode ?? '').toLowerCase().includes(value.text.toLowerCase());
+  }
+};
+
+export const filterPickupRequired: FilterDef<PickupRouteRecord> = {
+  key: 'pickupRequired',
+  label: 'Pickup required',
+  kind: 'bool',
+  test(row, value) {
+    if (value.bool === undefined) return true;
+    return Boolean(row.pickupRequired) === value.bool;
+  }
+};
+
 export const filterWaitTimeMin: FilterDef<PickupRouteRecord> = {
   key: 'waitTimeMin',
   label: 'Wait time',
@@ -131,13 +174,13 @@ export const filterNextServiceDue: FilterDef<PickupRouteRecord> = {
   }
 };
 
-export const filterPickupRequired: FilterDef<PickupRouteRecord> = {
-  key: 'pickupRequired',
-  label: 'Pickup required',
+export const filterUrgent: FilterDef<PickupRouteRecord> = {
+  key: 'urgent',
+  label: 'Urgent',
   kind: 'bool',
   test(row, value) {
     if (value.bool === undefined) return true;
-    return Boolean(row.pickupRequired) === value.bool;
+    return Boolean(row.urgent) === value.bool;
   }
 };
 
@@ -162,52 +205,6 @@ export const filterContactEmail: FilterDef<PickupRouteRecord> = {
   }
 };
 
-export const filterPincode: FilterDef<PickupRouteRecord> = {
-  key: 'pincode',
-  label: 'PIN code',
-  kind: 'text',
-  test(row, value) {
-    if (!value.text) return true;
-    return String(row.pincode ?? '').toLowerCase().includes(value.text.toLowerCase());
-  }
-};
-
-export const filterServiceDate: FilterDef<PickupRouteRecord> = {
-  key: 'serviceDate',
-  label: 'Service date',
-  kind: 'dates',
-  test(row, value) {
-    const v = row.serviceDate;
-    if (!v) return !value.from && !value.to;
-    if (value.from && v < value.from) return false;
-    if (value.to && v > value.to) return false;
-    return true;
-  }
-};
-
-export const filterContactPerson: FilterDef<PickupRouteRecord> = {
-  key: 'contactPerson',
-  label: 'Contact person',
-  kind: 'text',
-  test(row, value) {
-    if (!value.text) return true;
-    return String(row.contactPerson ?? '').toLowerCase().includes(value.text.toLowerCase());
-  }
-};
-
-export const filterOpenIssues: FilterDef<PickupRouteRecord> = {
-  key: 'openIssues',
-  label: 'Open issues',
-  kind: 'range',
-  test(row, value) {
-    const v = row.openIssues;
-    if (typeof v !== 'number') return value.min === undefined && value.max === undefined;
-    if (value.min !== undefined && v < value.min) return false;
-    if (value.max !== undefined && v > value.max) return false;
-    return true;
-  }
-};
-
 export const filterNotes: FilterDef<PickupRouteRecord> = {
   key: 'notes',
   label: 'Notes',
@@ -226,15 +223,15 @@ export const filters: FilterDef<PickupRouteRecord>[] = [
   filterPriority,
   filterOwner,
   filterCreatedOn,
+  filterDistanceKm,
+  filterCity,
+  filterPincode,
+  filterPickupRequired,
   filterWaitTimeMin,
   filterTotalInr,
   filterScorePct,
   filterNextServiceDue,
-  filterPickupRequired,
+  filterUrgent,
   filterBayType,
   filterContactEmail,
-  filterPincode,
-  filterServiceDate,
-  filterContactPerson,
-  filterOpenIssues,
 ];

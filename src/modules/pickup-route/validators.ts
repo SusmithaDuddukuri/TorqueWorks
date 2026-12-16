@@ -77,6 +77,47 @@ export function validateCreatedOn(value: unknown): string | null {
   return null;
 }
 
+export function validateDistanceKm(value: unknown): string | null {
+  if (value === undefined || value === null || value === '') {
+    return null;
+  }
+  if (typeof value !== 'number' || Number.isNaN(value)) return 'Distance must be a number';
+  if (value < 1) return 'Distance cannot be below 1';
+  if (value > 80) return 'Distance cannot be above 80';
+  return null;
+}
+
+export function validateCity(value: unknown): string | null {
+  if (value === undefined || value === null || value === '') {
+    return null;
+  }
+  if (typeof value !== 'string') return 'City must be text';
+  const trimmed = value.trim();
+  if (trimmed.length < 2) return 'City must be at least 2 characters';
+  if (trimmed.length > 120) return 'City must be at most 120 characters';
+  return null;
+}
+
+export function validatePincode(value: unknown): string | null {
+  if (value === undefined || value === null || value === '') {
+    return null;
+  }
+  if (typeof value !== 'string') return 'PIN code must be text';
+  const trimmed = value.trim();
+  if (trimmed.length < 2) return 'PIN code must be at least 2 characters';
+  if (trimmed.length > 120) return 'PIN code must be at most 120 characters';
+  if (!/^\d{6}$/.test(trimmed)) return 'PIN code must have 6 digits';
+  return null;
+}
+
+export function validatePickupRequired(value: unknown): string | null {
+  if (value === undefined || value === null || value === '') {
+    return null;
+  }
+  if (typeof value !== 'boolean') return 'Pickup required must be yes or no';
+  return null;
+}
+
 export function validateWaitTimeMin(value: unknown): string | null {
   if (value === undefined || value === null || value === '') {
     return null;
@@ -116,11 +157,11 @@ export function validateNextServiceDue(value: unknown): string | null {
   return null;
 }
 
-export function validatePickupRequired(value: unknown): string | null {
+export function validateUrgent(value: unknown): string | null {
   if (value === undefined || value === null || value === '') {
     return null;
   }
-  if (typeof value !== 'boolean') return 'Pickup required must be yes or no';
+  if (typeof value !== 'boolean') return 'Urgent must be yes or no';
   return null;
 }
 
@@ -145,48 +186,6 @@ export function validateContactEmail(value: unknown): string | null {
   return null;
 }
 
-export function validatePincode(value: unknown): string | null {
-  if (value === undefined || value === null || value === '') {
-    return null;
-  }
-  if (typeof value !== 'string') return 'PIN code must be text';
-  const trimmed = value.trim();
-  if (trimmed.length < 2) return 'PIN code must be at least 2 characters';
-  if (trimmed.length > 120) return 'PIN code must be at most 120 characters';
-  if (!/^\d{6}$/.test(trimmed)) return 'PIN code must have 6 digits';
-  return null;
-}
-
-export function validateServiceDate(value: unknown): string | null {
-  if (value === undefined || value === null || value === '') {
-    return null;
-  }
-  if (typeof value !== 'string' || !isIsoDate(value)) return 'Service date must be a valid date';
-  if (value < '2000-01-01' || value > '2100-12-31') return 'Service date must be between 2000 and 2100';
-  return null;
-}
-
-export function validateContactPerson(value: unknown): string | null {
-  if (value === undefined || value === null || value === '') {
-    return null;
-  }
-  if (typeof value !== 'string') return 'Contact person must be text';
-  const trimmed = value.trim();
-  if (trimmed.length < 2) return 'Contact person must be at least 2 characters';
-  if (trimmed.length > 120) return 'Contact person must be at most 120 characters';
-  return null;
-}
-
-export function validateOpenIssues(value: unknown): string | null {
-  if (value === undefined || value === null || value === '') {
-    return null;
-  }
-  if (typeof value !== 'number' || Number.isNaN(value)) return 'Open issues must be a number';
-  if (value < 0) return 'Open issues cannot be below 0';
-  if (value > 40) return 'Open issues cannot be above 40';
-  return null;
-}
-
 export function validateNotes(value: unknown): string | null {
   if (value === undefined || value === null || value === '') {
     return null;
@@ -205,17 +204,17 @@ export const validators: Record<string, Validator> = {
   priority: validatePriority,
   owner: validateOwner,
   createdOn: validateCreatedOn,
+  distanceKm: validateDistanceKm,
+  city: validateCity,
+  pincode: validatePincode,
+  pickupRequired: validatePickupRequired,
   waitTimeMin: validateWaitTimeMin,
   totalInr: validateTotalInr,
   scorePct: validateScorePct,
   nextServiceDue: validateNextServiceDue,
-  pickupRequired: validatePickupRequired,
+  urgent: validateUrgent,
   bayType: validateBayType,
   contactEmail: validateContactEmail,
-  pincode: validatePincode,
-  serviceDate: validateServiceDate,
-  contactPerson: validateContactPerson,
-  openIssues: validateOpenIssues,
   notes: validateNotes,
 };
 
